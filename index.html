@@ -5,23 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="Dr. Raj Kumar Bajiya, B.N.Y.S. — Consultant Naturopathy Physician in Rajasthan, India. Spine, joint and pain care through naturopathy, Ayurveda therapies, acupuncture and physiotherapy." />
-<link rel="icon" type="image/png" href="favicon.png" />
-<link rel="apple-touch-icon" href="favicon.png" />
-<meta name="theme-color" content="#0a3c2d" />
-<link rel="canonical" href="https://itsdrraj.github.io/DrRaj/" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Dr. Raj Kumar Bajiya" />
-<meta property="og:title" content="Dr. Raj Kumar Bajiya — Consultant Naturopathy Physician" />
-<meta property="og:description" content="Dr. Raj Kumar Bajiya, B.N.Y.S. — Consultant Naturopathy Physician in Rajasthan, India. Spine, joint and pain care through naturopathy, Ayurveda therapies, acupuncture and physiotherapy." />
-<meta property="og:url" content="https://itsdrraj.github.io/DrRaj/" />
-<meta property="og:image" content="https://itsdrraj.github.io/DrRaj/og-image.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Dr. Raj Kumar Bajiya, B.N.Y.S., Consultant Naturopathy Physician" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Dr. Raj Kumar Bajiya — Consultant Naturopathy Physician" />
-<meta name="twitter:description" content="Spine, joint and pain care through naturopathy, Ayurveda therapies, acupuncture and physiotherapy in Rajasthan, India." />
-<meta name="twitter:image" content="https://itsdrraj.github.io/DrRaj/og-image.jpg" />
+<link rel="icon" href="data:," />
 <title>Dr. Raj Kumar Bajiya — Consultant Naturopathy Physician</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -334,6 +318,13 @@
   .mail-btn{background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line)}
   .mail-btn:hover{border-color:var(--teal);color:var(--teal-deep)}
   .mail-btn .t2{color:var(--muted);opacity:1}
+  .save-btn{
+    font:inherit;text-align:left;cursor:pointer;width:100%;
+    background:var(--leaf-soft);color:var(--ink);border:1.5px solid var(--line);
+  }
+  .save-btn:hover{border-color:var(--teal);color:var(--teal-deep)}
+  .save-btn .t2{color:var(--muted);opacity:1}
+  .save-btn svg{color:var(--teal-deep);flex:0 0 auto}
   .loc-row{
     display:flex;align-items:center;gap:12px;
     border:1.5px dashed var(--line);border-radius:18px;padding:16px 20px;
@@ -365,8 +356,6 @@
       <a href="#about">About</a>
       <a href="#expertise">Expertise</a>
       <a href="#experience">Experience</a>
-      <a href="#certificates">Certificates</a>
-      <a href="#reviews">Reviews</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </nav>
   </div>
@@ -584,52 +573,6 @@
     </div>
   </section>
 
-  <!-- Certificates -->
-  <section id="certificates" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">Certificates</span>
-        <h2>Experience certificates</h2>
-        <p>My hospital experience, verified by the institutions where I have worked.</p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:560px">
-        <figure class="reveal" style="margin:0;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)">
-          <a href="experience-hyderabad.jpg" target="_blank" rel="noopener" aria-label="View Hyderabad experience certificate in full size">
-            <img src="experience-hyderabad.jpg" alt="Experience certificate from Shree Venktesh Hospital and Research Center, Hyderabad" loading="lazy" style="width:100%;display:block" />
-          </a>
-          <figcaption style="padding:18px 20px">
-            <strong style="display:block;font-size:1.05rem;margin-bottom:4px">Shree Venktesh Hospital &amp; Research Center, Hyderabad</strong>
-            <span style="color:var(--ink-2)">Consultant Naturopathy Physician<br />2 May 2024 &ndash; 30 May 2025</span>
-            <div class="btn-row" style="margin-top:14px">
-              <a class="btn btn-ghost" href="experience-hyderabad.jpg" target="_blank" rel="noopener">View Certificate</a>
-            </div>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Reviews -->
-  <section id="reviews" style="padding-top:0">
-    <div class="wrap">
-      <div class="contact-card reveal" style="text-align:left">
-        <div>
-          <span class="kicker" style="display:inline-flex;font-weight:800;font-size:.85rem;color:var(--teal);margin-bottom:10px">Patient Reviews</span>
-          <div aria-hidden="true" style="color:var(--gold);font-size:1.6rem;letter-spacing:4px;margin-bottom:8px">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <h2>Your experience matters</h2>
-          <p>
-            If you have taken treatment or guidance from me, please share your honest
-            experience. Genuine patient reviews, shared with permission, will be
-            featured here.
-          </p>
-          <div class="btn-row" style="margin-top:20px">
-            <a class="btn btn-primary" href="https://wa.me/918619796593?text=Namaste%20Doctor%20sahab%2C%20main%20apna%20review%20dena%20chahta%20hoon.%20Mera%20anubhav%3A%20" target="_blank" rel="noopener">Write a Review on WhatsApp</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Contact -->
   <section id="contact" style="padding-top:0">
     <div class="wrap">
@@ -652,7 +595,7 @@
             </span>
             <span class="arrow" aria-hidden="true">&rarr;</span>
           </a>
-          <a class="contact-btn wa-btn" href="https://wa.me/918619796593" target="_blank" rel="noopener" aria-label="Message Dr. Raj Kumar Bajiya on WhatsApp">
+          <a class="contact-btn wa-btn" href="https://wa.me/918619796593?text=Namaste%20Dr.%20Raj%2C%20mujhe%20appointment%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" aria-label="Message Dr. Raj Kumar Bajiya on WhatsApp">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87Zm8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41Z"/></svg>
             <span>
               <span class="t1">WhatsApp</span><br />
@@ -668,6 +611,14 @@
             </span>
             <span class="arrow" aria-hidden="true">&rarr;</span>
           </a>
+          <button class="contact-btn save-btn" id="saveContactBtn" type="button" aria-label="Save Dr. Raj Kumar Bajiya's contact to your phone">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+            <span>
+              <span class="t1">Save Contact</span><br />
+              <span class="t2">Tap to save name, number &amp; email</span>
+            </span>
+            <span class="arrow" aria-hidden="true">&darr;</span>
+          </button>
           <a class="insta-btn" href="https://www.instagram.com/its_dr_rajbajiya" target="_blank" rel="noopener" aria-label="Follow Dr. Raj Kumar Bajiya on Instagram, its_dr_rajbajiya">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
             <span>
@@ -775,6 +726,32 @@
     b.addEventListener("click", function(){ applyFilter(b.getAttribute("data-filter")); });
   });
   applyFilter("all");
+
+  var saveBtn = document.getElementById("saveContactBtn");
+  if (saveBtn) {
+    saveBtn.addEventListener("click", function(){
+      var vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Bajiya;Raj Kumar;;Dr.;",
+        "FN:Dr. Raj Kumar Bajiya",
+        "TITLE:Consultant Naturopathy Physician (B.N.Y.S.)",
+        "TEL;TYPE=CELL:+918619796593",
+        "EMAIL;TYPE=INTERNET:bajiyaraj7@gmail.com",
+        "URL:https://itsdrraj.github.io/DrRaj/",
+        "END:VCARD"
+      ].join("\r\n");
+      var blob = new Blob([vcard], {type: "text/vcard;charset=utf-8"});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "Dr-Raj-Kumar-Bajiya.vcf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    });
+  }
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
