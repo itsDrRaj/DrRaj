@@ -4,15 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Dr Raj Yoga Library — ghar par surakshit yoga aur vyayam, har asan ki aasan Hindi mein step-by-step jaankari, fayde, saans ka tareeka aur savdhani ke saath.">
+<meta name="description" content="25 yoga asan aur 20 diet, Hindi mein. Profile, dashboard aur Doctor se Salah - Dr. Raj Kumar Bajiya, B.N.Y.S.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dr Raj Yoga Library">
-<meta property="og:description" content="Ghar baithe yoga seekhein — 25 asan aur vyayam, aasan Hindi mein step-by-step guide, ready routine aur practice timer ke saath.">
+<meta property="og:title" content="Dr Raj Yoga + Diet Library">
+<meta property="og:description" content="25 yoga asan aur 20 diet, Hindi mein. Profile, dashboard aur Doctor se Salah - Dr. Raj Kumar Bajiya, B.N.Y.S.">
 <meta property="og:url" content="https://itsdrraj.github.io/DrRaj/yoga.html">
-<meta property="og:image" content="https://itsdrraj.github.io/DrRaj/og-connect.jpg">
+<meta property="og:image" content="https://itsdrraj.github.io/DrRaj/og-yoga.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dr Raj Yoga + Diet Library">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dr Raj Yoga + Diet Library">
+<meta name="twitter:description" content="25 yoga asan aur 20 diet, Hindi mein. Profile, dashboard aur Doctor se Salah - Dr. Raj Kumar Bajiya, B.N.Y.S.">
+<meta name="twitter:image" content="https://itsdrraj.github.io/DrRaj/og-yoga.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3d2e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d4af37' font-family='Georgia,serif' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
-<title>Dr Raj Yoga Library — Hindi mein Yoga Asan Guide</title>
+<title>Dr Raj Yoga &amp; Diet Library — Hindi mein Yoga aur Diet Guide</title>
 <style>
 :root{
   --green:#0b3d2e; --green2:#10503c; --green3:#176b52;
@@ -46,6 +52,15 @@ a{color:var(--green3)}
 .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
   border:2px solid rgba(212,175,55,.35);box-shadow:0 0 0 26px rgba(212,175,55,.08),0 0 0 58px rgba(212,175,55,.05)}
 .hero .wrap{position:relative;z-index:1}
+.hero-head{display:flex;align-items:center;gap:22px}
+.hero-head-text{min-width:0}
+.hero-photo{flex:none;width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:top center;
+  border:4px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 6px rgba(212,175,55,.16);
+  background:rgba(255,255,255,.12)}
+@media(max-width:560px){
+  .hero-head{gap:14px;align-items:flex-start}
+  .hero-photo{width:88px;height:88px;border-width:3px;margin-top:2px}
+}
 .hero .doc{color:var(--gold2);font-weight:700;letter-spacing:.04em;font-size:.92rem;margin:0 0 6px}
 .hero h1{margin:0;font-size:clamp(2rem,7vw,3.4rem);line-height:1.08;font-weight:700}
 .hero h1 .gold{color:var(--gold2)}
@@ -65,7 +80,7 @@ a{color:var(--green3)}
 
 /* ---------- Search + chips (sticky) ---------- */
 .toolbar{background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
-.searchbox{position:sticky;top:10px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--card);
+.searchbox{position:sticky;top:64px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--card);
   border:2px solid var(--line);border-radius:999px;padding:4px 6px 4px 18px;box-shadow:var(--shadow)}
 .searchbox:focus-within{border-color:var(--gold)}
 .searchbox svg{flex:none}
@@ -85,6 +100,7 @@ a{color:var(--green3)}
 
 /* ---------- Cards ---------- */
 section{padding:26px 0 6px}
+section[id],.toolbar[id]{scroll-margin-top:72px}
 .sec-head h2{margin:0;font-size:clamp(1.5rem,4.5vw,2.1rem)}
 .sec-head p{margin:6px 0 0;color:var(--muted);max-width:680px}
 .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
@@ -262,6 +278,63 @@ fieldset.field{border:0;padding:0;margin:0}
   font-weight:800;font-size:1.02rem;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
 .btn-wa:active,.btn-mail:active{transform:scale(.98)}
 
+/* ---------- Switch nav (Yoga / Diet) ---------- */
+.switch-nav{position:sticky;top:0;z-index:40;background:var(--bg);
+  border-bottom:1px solid var(--line);padding:8px 0}
+.switch-nav .wrap{display:flex;gap:8px;flex-wrap:nowrap;align-items:center}
+.switch-nav a{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:800;
+  border:2px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:9px 12px;min-height:44px;display:inline-flex;
+  align-items:center;justify-content:center;font-size:.95rem;white-space:nowrap}
+.switch-nav a.main{background:var(--green);border-color:var(--green);color:#f3f7ee}
+.switch-nav a:active{transform:scale(.98)}
+@media(max-width:560px){.switch-nav a{font-size:.88rem;padding:8px 8px}}
+
+/* ---------- Diet Library ---------- */
+.diet-toolbar{margin-top:18px}
+.diet-toolbar .searchbox{top:64px}
+.diet-note{background:var(--soft);border:1px solid var(--gold);border-radius:14px;
+  padding:14px 16px;margin-top:16px}
+.diet-note p{margin:0}
+.diet-note .form-actions{margin-top:12px}
+.card.for-you{outline:3px solid var(--gold);outline-offset:-3px}
+.card.flash{outline:4px solid var(--gold);outline-offset:2px}
+.badge.for-you-badge{background:var(--gold);border-color:var(--gold);color:#23300f}
+.diet-rows{display:grid;gap:10px;margin-top:2px}
+.diet-row{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.diet-row b{display:block;font-size:.86rem;letter-spacing:.02em;color:var(--green3);margin-bottom:2px}
+@media(prefers-color-scheme:dark){.diet-row b{color:var(--gold2)}}
+.diet-row p{margin:0;font-size:.95rem;color:var(--ink)}
+.diet-row.avoid b{color:var(--danger)}
+.diet-row.warn-row{background:var(--warn-bg);border-color:var(--gold)}
+.diet-row.warn-row b{color:var(--warn-ink)}
+.diet-row.warn-row p{color:var(--warn-ink)}
+.plan-wrap{margin-top:18px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.plan-wrap h3{margin:0;font-size:1.45rem}
+.plan-wrap>p{color:var(--muted);margin:6px 0 0}
+.plan-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.94rem}
+.plan-table th,.plan-table td{border:1px solid var(--line);padding:10px 12px;
+  text-align:left;vertical-align:top}
+.plan-table thead th{background:var(--green);color:#f3f7ee}
+.plan-table tbody th{background:var(--soft);white-space:nowrap}
+@media(max-width:760px){
+  .plan-table,.plan-table tbody,.plan-table tr,.plan-table th,.plan-table td{display:block;width:100%}
+  .plan-table thead{display:none}
+  .plan-table tr{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+  .plan-table tbody th{background:var(--green);color:#f3f7ee;border:0;font-size:1.05rem}
+  .plan-table td{border:0;border-top:1px solid var(--line);display:grid;
+    grid-template-columns:92px 1fr;gap:10px}
+  .plan-table td::before{content:attr(data-label);font-weight:800;color:var(--green3)}
+}
+@media(max-width:760px) and (prefers-color-scheme:dark){
+  .plan-table td::before{color:var(--gold2)}
+}
+.diet-disclaimer{background:var(--warn-bg);border:1px solid var(--gold);color:var(--warn-ink);
+  border-radius:var(--radius);padding:18px 20px;margin-top:22px}
+.diet-disclaimer h3{margin:0 0 8px;font-size:1.2rem}
+.diet-disclaimer ul{margin:0;padding-left:20px;display:grid;gap:5px}
+
 /* ---------- Safety / footer ---------- */
 .safety{background:var(--warn-bg);border:1px solid var(--gold);border-radius:var(--radius);
   padding:20px;margin-top:26px;color:var(--warn-ink)}
@@ -307,17 +380,27 @@ footer .f-note{color:#b9cfb6;font-size:.9rem;margin:18px 0 0}
 
 <header class="hero">
   <div class="wrap">
-    <p class="doc">Dr. Raj Kumar Bajiya &nbsp;•&nbsp; B.N.Y.S. &nbsp;•&nbsp; Consultant Naturopathy Physician</p>
-    <h1>Dr Raj <span class="gold">Yoga Library</span></h1>
-    <p class="lead">Ghar baithe surakshit yoga aur vyayam seekhein. Har asan ki aasan Hindi mein
-      step-by-step jaankari — fayde, saans ka sahi tareeka aur savdhani ke saath. Apni takleef ke
-      hisaab se search karein ya ready routine chunein.</p>
+    <div class="hero-head">
+      <img class="hero-photo" src="https://itsdrraj.github.io/DrRaj/raj-photo.jpg"
+        alt="Dr. Raj Kumar Bajiya" width="132" height="132" loading="eager" decoding="async"
+        onerror="this.style.display='none'">
+      <div class="hero-head-text">
+        <p class="doc">Dr. Raj Kumar Bajiya &nbsp;•&nbsp; B.N.Y.S. &nbsp;•&nbsp; Consultant Naturopathy Physician</p>
+        <h1>Dr Raj <span class="gold">Yoga &amp; Diet Library</span></h1>
+      </div>
+    </div>
+    <p class="lead">Ghar baithe surakshit yoga, vyayam aur santulit khana seekhein. Har asan aur
+      diet ki aasan Hindi mein jaankari — fayde, sahi tareeka aur savdhani ke saath. Apni takleef
+      ke hisaab se search karein, ready routine chunein ya 7-din ka halka diet plan dekhein.</p>
     <div class="hero-stats">
       <div><b id="statCount">25</b>Asan aur vyayam</div>
+      <div><b id="dietStatCount">20</b>Diet card</div>
       <div><b>4</b>Ready routine</div>
-      <div><b>Hindi</b>Aasan bhasha mein guide</div>
+      <div><b>7 Din</b>Halka ghar-khana plan</div>
     </div>
     <nav class="hero-actions" aria-label="Health features">
+      <a href="#yoga">🧘 Yoga Library</a>
+      <a href="#diet">🥗 Diet Library</a>
       <a href="#profile">Meri Profile</a>
       <a href="#dashboard">Mera Dashboard</a>
       <a class="primary" href="#ask-doctor">Doctor se Salah</a>
@@ -326,7 +409,16 @@ footer .f-note{color:#b9cfb6;font-size:.9rem;margin:18px 0 0}
   </div>
 </header>
 
-<div class="toolbar">
+<nav class="switch-nav" aria-label="Yoga aur Diet ke beech chunein">
+  <div class="wrap">
+    <a class="main" href="#yoga" aria-label="Yoga Library par jayein">🧘 Yoga</a>
+    <a class="main" href="#diet" aria-label="Diet Library par jayein">🥗 Diet</a>
+    <a href="#dashboard" aria-label="Mera Dashboard par jayein">Dashboard</a>
+    <a href="#ask-doctor" aria-label="Doctor se Salah par jayein">Doctor</a>
+  </div>
+</nav>
+
+<div class="toolbar" id="yoga">
   <div class="wrap">
     <div class="searchbox">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -387,6 +479,67 @@ footer .f-note{color:#b9cfb6;font-size:.9rem;margin:18px 0 0}
         <p class="timer-note">Salah: naye asan mein pehle 20–30 second se shuru karein. Dard ya
           chakkar aaye to turant ruk jayein — zor zabardasti kabhi na karein.</p>
       </div>
+    </div>
+  </section>
+
+  <section id="diet" aria-label="Diet library">
+    <div class="sec-head">
+      <h2>🥗 Diet Library — Sahi Khana, Aasan Hindi Mein</h2>
+      <p>Roz ke ghar ke khane se sehat ka khyaal kaise rakhein — kya khayein, kya kam karein,
+        kab khayein aur kya savdhani rakhein. Apni samasya ya khane ke naam se search karein,
+        ya category chunein. Pasandeeda diet par ♥ ka nishan lagayein.</p>
+    </div>
+    <div class="diet-toolbar">
+      <div class="searchbox">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="#c9a227" stroke-width="2.4"/>
+          <path d="M16.5 16.5 21 21" stroke="#c9a227" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <input id="dietSearch" type="search" placeholder="Diet search karein — jaise: wajan, sugar, gas, protein, nashta…"
+          aria-label="Diet search karein" autocomplete="off">
+        <button class="clear-btn" id="clearDietSearch" aria-label="Diet search saaf karein">✕</button>
+      </div>
+      <div class="chips" id="dietChips" role="group" aria-label="Diet category chunein"></div>
+      <p class="result-count" id="dietResultCount" aria-live="polite"></p>
+    </div>
+    <div class="diet-note" id="dietProfileNote" hidden></div>
+    <div class="grid" id="dietGrid"></div>
+    <div class="empty" id="dietEmpty" hidden>
+      <b>Koi diet nahi mila</b>
+      Dusra shabd try karein — jaise “wajan”, “pet”, “sugar”, “protein” ya khane ka naam.
+      <br><button id="resetDietFilters" type="button">Sab diet dikhayein</button>
+    </div>
+
+    <div class="plan-wrap" id="dietPlan">
+      <h3>7-Din ka Halka Ghar-Khana Plan</h3>
+      <p>Shakahari, ghar par aasani se banne wala halka plan. Ye sirf ek aam udaharan hai —
+        matra apni bhookh, umar aur kaam ke hisaab se rakhein. Koi cheez suit na kare to usi
+        jaisi dusri cheez le lein. Sugar, BP, thyroid, garbhavastha ya gurde ki bimari mein
+        ye plan shuru karne se pehle doctor/dietitian se salah lein.</p>
+      <table class="plan-table">
+        <thead>
+          <tr><th scope="col">Din</th><th scope="col">Subah uthkar</th><th scope="col">Nashta</th>
+          <th scope="col">Dopahar</th><th scope="col">Shaam</th><th scope="col">Raat</th></tr>
+        </thead>
+        <tbody id="planBody"></tbody>
+      </table>
+      <p style="margin-top:14px"><b>Roz ke niyam:</b> khana dheere-dheere chaba kar khayein,
+        pet bharne se thoda pehle ruk jayein, khane ke baad 10 minute halki sair karein,
+        aur din bhar mein paryapt paani piyen. Raat ka khana sone se 2–3 ghante pehle kha lein.</p>
+    </div>
+
+    <div class="diet-disclaimer" role="note">
+      <h3>Diet ke baare mein zaroori baat</h3>
+      <ul>
+        <li>Ye sirf <b>general diet jaankari</b> hai, kisi bimari ka ilaaj nahi hai. Isse kisi
+          bimari ke theek hone ka dawa nahi kiya jata.</li>
+        <li><b>Sugar, BP, thyroid, garbhavastha, gurde (kidney) ki bimari</b>, ya koi purani
+          bimari ho to doctor/dietitian ki salah ke bina apni diet na badlein.</li>
+        <li>Chal rahi <b>dawa kabhi band na karein</b> aur dawa ki matra khud na badlein-ghatayein.</li>
+        <li>Kisi khane se allergy, tez pet dard, ulti ya chakkar ho to woh cheez band karke
+          doctor ko dikhayein.</li>
+        <li>Wajan kam ya zyada karne ka koi pakka vaada nahi hai — asar har vyakti par alag hota hai.</li>
+      </ul>
     </div>
   </section>
 
@@ -502,7 +655,7 @@ footer .f-note{color:#b9cfb6;font-size:.9rem;margin:18px 0 0}
           </div>
           <div class="field full">
             <label for="afProblem">Apni health samasya detail mein likhein *</label>
-            <textarea id="afProblem" name="samasya" placeholder="Jaise: Meri kamar ke neeche ke hisse mein dard rehta hai, zyada der baithne par badh jata hai…"></textarea>
+            <textarea id="afProblem" name="samasya" placeholder="Jaise: Meri kamar ke neeche ke hisse mein dard rehta hai… ya — Mujhe wajan/sugar ke liye sahi diet ki salah chahiye…"></textarea>
           </div>
           <div class="field">
             <label for="afSince">Ye samasya kab se hai?</label>
@@ -563,6 +716,7 @@ footer .f-note{color:#b9cfb6;font-size:.9rem;margin:18px 0 0}
       <li>Abhyas ke dauraan dard badhe, saans phoolne lage ya chakkar aaye to <b>turant ruk jayein</b>.</li>
       <li>Khana khane ke turant baad asan na karein — kam se kam 2 ghante ka antar rakhein.</li>
       <li>Har asan ke neeche di gayi “kisey nahi karna chahiye” wali jaankari dhyaan se padhein.</li>
+      <li>Diet Library ki jaankari bhi general hai — sugar, BP, thyroid, garbhavastha ya gurde ki bimari mein doctor/dietitian ki salah ke bina diet na badlein aur dawa band na karein.</li>
     </ul>
   </div>
 </main>
@@ -575,7 +729,7 @@ footer .f-note{color:#b9cfb6;font-size:.9rem;margin:18px 0 0}
       <a href="https://itsdrraj.github.io/DrRaj/">Meri Website Dekhein</a>
       <a href="https://itsdrraj.github.io/DrRaj/connect.html">Connect Menu — WhatsApp, Call, Instagram</a>
     </div>
-    <p class="f-note">Roz thoda abhyas, sahi tareeke se — yahi sehat ki asli kunji hai. Apna khyaal rakhein.</p>
+    <p class="f-note">Roz thoda abhyas, sahi khana aur sahi tareeka — yahi sehat ki asli kunji hai. Apna khyaal rakhein.</p>
   </div>
 </footer>
 
@@ -1251,8 +1405,8 @@ function wireProfile(){
     profile={naam:naam,umar:umar,ling:$("pfGender").value,wajan:wajan,lambai:lambai,
       mobile:mobile,issues:Object.keys(pfIssueSel),goal:pfGoalSel};
     store(PROFILE_KEY,profile);
-    showProfileView("Profile save ho gayi. Neeche dashboard mein aapka BMI aur sujhaye gaye asan dekhein.");
-    renderDashboard();prefillAsk();
+    showProfileView("Profile save ho gayi. Neeche dashboard mein aapka BMI, sujhaye gaye asan aur diet dekhein.");
+    renderDashboard();renderDiet();prefillAsk();
   });
   $("editProfileBtn").addEventListener("click",function(){
     fillProfileForm(profile);
@@ -1279,7 +1433,7 @@ function wireProfile(){
     try{localStorage.removeItem(PROFILE_KEY);}catch(e){}
     $("cancelProfileBtn").hidden=true;
     $("saveProfileBtn").textContent="Profile Save Karein";
-    showProfileView("");renderDashboard();
+    showProfileView("");renderDashboard();renderDiet();
   });
   showProfileView("");
 }
@@ -1349,6 +1503,29 @@ function renderDashboard(){
       +'<p>'+esc(p.benefit)+'</p>'
       +'<button type="button" data-open="'+p.id+'">Guide Dekhein →</button></div>';
   }).join("")+'</div>';
+  var diets=suggestedDiets(),dietFavCount=Object.keys(dietFavs).length;
+  html+='<h3 class="dash-sub">🥗 Aapke liye sujhaya diet</h3>'
+    +'<p class="dash-note">'
+    +(profile&&diets.length
+      ?"Aapki profile ke hisaab se chune gaye diet card. Poori jaankari ke liye card kholein."
+      :"Profile banane par yahan aapki samasya ke hisaab se diet sujhaya jayega. Tab tak "
+        +'<a href="#diet">Diet Library</a> mein sab diet card dekhein.')
+    +'</p>';
+  if(diets.length){
+    html+='<div class="suggest-grid">'+diets.map(function(d){
+      return '<div class="suggest"><h4>'+esc(d.hi)+'</h4>'
+        +'<div class="badges">'+d.cats.map(function(c){
+            return '<span class="badge">'+esc(dietCatLabel(c))+'</span>';}).join("")+'</div>'
+        +'<p>'+esc(d.fayde)+'</p>'
+        +'<button type="button" data-goto-diet="'+d.id+'">Diet Card Dekhein →</button></div>';
+    }).join("")+'</div>';
+  }
+  html+='<div class="form-actions">'
+    +'<a class="btn-main" href="#diet">🥗 Poori Diet Library Dekhein</a>'
+    +(dietFavCount
+      ?'<button type="button" class="btn-ghost" id="dashDietFavBtn">♥ Pasandeeda diet ('+dietFavCount+')</button>'
+      :"")
+    +'</div>';
   var din=["Ravivar","Somvar","Mangalvar","Budhvar","Guruvar","Shukravar","Shanivar"];
   var mahine=["Janvari","Farvari","March","April","May","June","July","August","September","October","November","December"];
   var now=new Date();
@@ -1445,10 +1622,399 @@ function wireAsk(){
   });
 }
 
+/* ================= Diet Library ================= */
+var DIET_CATS=[
+ {id:"sab",label:"Sab"},
+ {id:"wajan",label:"Wajan Kam"},
+ {id:"pet",label:"Pet / Pachan"},
+ {id:"sugar",label:"Sugar"},
+ {id:"bp",label:"BP"},
+ {id:"neend",label:"Neend"},
+ {id:"urja",label:"Urja"},
+ {id:"buzurg",label:"Buzurg"},
+ {id:"jod",label:"Kamar / Jod Dard"},
+ {id:"fav",label:"♥ Mere Pasandeeda"}
+];
+function dietCatLabel(id){
+  for(var i=0;i<DIET_CATS.length;i++)if(DIET_CATS[i].id===id)return DIET_CATS[i].label;
+  return id;
+}
+var DIETS=[
+{id:"garam-paani",hi:"Subah Garam Paani",en:"Din ki halki shuruaat",cats:["pet","urja","buzurg"],icon:"glass",
+ keys:"subah paani garam neembu pet kabz uthkar",
+ khayein:"Uthne ke baad 1 glass halka garam (gunkuna) paani dheere-dheere piyen. Suit kare to kuch boondein neembu mila sakte hain.",
+ kam:"Bahut tez garam paani, khali pet zyada chai-coffee aur subah uthte hi bhari nashta kam karein.",
+ samay:"Subah uthne ke 10–15 minute ke andar, nashta se pehle.",
+ fayde:"Pet ko jagane aur subah ki bhari-pan wali feeling kam karne mein madad mil sakti hai.",
+ savdhani:"Acidity zyada ho to neembu na milayein. Gurde ya dil ki bimari mein paani ki matra doctor se poochhein."},
+{id:"nashta",hi:"Sehatmand Nashta Options",en:"Subah ka santulit nashta",cats:["urja","wajan","sugar"],icon:"bowl",
+ keys:"nashta subah poha upma daliya moong chilla idli oats",
+ khayein:"Moong dal chilla, sabzi wala poha/upma, daliya, idli-sambhar, ya dahi ke saath bhuna chana — roz badal-badal kar lein.",
+ kam:"Roz-roz tala hua nashta (pakode, samosa), zyada meethi chai aur sirf biscuit-namkeen wala nashta kam karein.",
+ samay:"Uthne ke 1–2 ghante ke andar, subah 7–9 baje ke aas-paas.",
+ fayde:"Din bhar ki urja banaye rakhne aur dopahar tak bhookh sambhalne mein madad mil sakti hai.",
+ savdhani:"Sugar ho to nashta mein protein/fiber rakhein aur meetha kam karein; apni dawa ke samay ka dhyaan rakhein."},
+{id:"dopahar-thali",hi:"Dopahar ki Santulit Thali",en:"Ghar ki poori thali",cats:["urja","wajan","buzurg"],icon:"thali",
+ keys:"dopahar thali roti sabzi dal chawal salad dahi lunch",
+ khayein:"2 roti ya chhoti katori chawal, 1 katori dal, 1–2 katori sabzi, salad aur chahein to dahi/chaas. Thali mein rang-birangi sabzi rakhein.",
+ kam:"Ek saath zyada roti-chawal, zyada ghee-tel, achaar-papad aur khane ke saath meetha/cold drink kam karein.",
+ samay:"Dopahar 12:30–2 baje ke beech, roz lagbhag ek hi samay par.",
+ fayde:"Shareer ko protein, fiber aur urja santulit roop mein milne mein madad mil sakti hai.",
+ savdhani:"Matra apni bhookh aur kaam ke hisaab se rakhein. Pet bharne se thoda pehle ruk jana acchi aadat hai."},
+{id:"shaam-snack",hi:"Shaam ka Halka Snack",en:"Chai ke saath sahi chunav",cats:["wajan","sugar","urja"],icon:"snack",
+ keys:"shaam snack chana makhana fal chai bhookh",
+ khayein:"Bhuna chana, makhana (halka namak), ek fal, chaas, ya sprouts ki chhoti katori lein.",
+ kam:"Namkeen, biscuit, bakery item, samosa-pakode aur meethi chai roz lena kam karein.",
+ samay:"Shaam 4–6 baje, dopahar aur raat ke khane ke beech mein.",
+ fayde:"Raat ke khane mein zyada khane se bachne aur urja banaye rakhne mein madad mil sakti hai.",
+ savdhani:"Sugar ho to fal ki matra aur samay doctor/dietitian ki salah se rakhein; juice ki jagah poora fal behtar hai."},
+{id:"raat-halka",hi:"Raat ka Halka Khana",en:"Sone se pehle halka pet",cats:["neend","pet","wajan"],icon:"moon",
+ keys:"raat khana halka dinner sone pehle khichdi soup",
+ khayein:"Moong dal khichdi, sabzi-dal soup ke saath 1–2 roti, ya halki sabzi aur dal. Raat ko dopahar se kam matra rakhein.",
+ kam:"Raat ko bhari, tala hua, zyada masaledar khana aur sone se turant pehle meetha kam karein.",
+ samay:"Sone se 2–3 ghante pehle, koshish karein raat 7–9 baje tak kha lein.",
+ fayde:"Pet halka rehne se neend aur subah ki taazgi mein madad mil sakti hai.",
+ savdhani:"Acidity/reflux ho to khana aur jaldi khayein aur khate hi na letein. Sugar ki dawa/insulin ka samay doctor se confirm rakhein."},
+{id:"wajan-kam",hi:"Wajan Kam Karne ki Diet",en:"Dheere-dheere, bina bhookhe rahe",cats:["wajan"],icon:"salad",
+ keys:"wajan kam weight loss motapa diet patla",
+ khayein:"Har khane mein sabzi-salad zyada, dal/chana/paneer/dahi jaisa protein, aur roti-chawal ki matra thodi kam rakhein. Khana dheere chaba kar khayein.",
+ kam:"Meetha, cold drink, tala-bhuna, bakery, baar-baar snacking aur raat ka bhari khana kam karein.",
+ samay:"Roz 3 samay ka khana aur 1 halka snack; khana chhodna (skip karna) sahi tareeka nahi hai.",
+ fayde:"Santulit khana aur roz ki sair/yoga ke saath wajan dheere-dheere sambhalne mein madad mil sakti hai.",
+ savdhani:"Bahut kam khana ya crash diet na karein. Thyroid, PCOS, sugar ya koi bimari ho to doctor/dietitian se plan banwayein."},
+{id:"pet-gas-kabz",hi:"Pet, Gas aur Kabz ki Diet",en:"Pachan ke liye halka khana",cats:["pet"],icon:"dahi",
+ keys:"pet gas kabz pachan acidity afra dahi chaas fiber",
+ khayein:"Dahi/chaas (suit kare to), papita, bhindi, lauki, moong dal, daliya aur paryapt paani. Khana samay par aur dheere khayein.",
+ kam:"Zyada tala-masaledar khana, zyada chai-coffee, cold drink, aur raat ko der se bhari khana kam karein.",
+ samay:"Khana roz lagbhag ek samay par; raat ka khana jaldi aur halka rakhein.",
+ fayde:"Pet ki gas, bhari-pan aur kabz ki takleef kam karne mein madad mil sakti hai.",
+ savdhani:"Pet dard tez ho, khoon aaye, wajan bina wajah ghate ya kabz lambe samay rahe to doctor ko zarur dikhayein."},
+{id:"sugar-diet",hi:"Sugar-Friendly Diet",en:"Meetha kam, fiber zyada",cats:["sugar","wajan"],icon:"sugar",
+ keys:"sugar diabetes meetha glycemic fiber dal sabzi",
+ khayein:"Dal, chana, sabzi, salad, dahi aur poora anaj (gehun, jowar, bajra) rakhein. Khane mein pehle salad-sabzi, phir dal, phir roti-chawal lein.",
+ kam:"Cheeni, gud-shahad ki zyada matra, mithai, juice, cold drink, maida aur safed chawal ki badi matra kam karein.",
+ samay:"Khana samay par lein, lambe samay bhookha na rahein; dawa ke samay ke hisaab se khana rakhein.",
+ fayde:"Khane ke baad sugar ke tez utaar-chadhaav ko sambhalne mein madad mil sakti hai.",
+ savdhani:"Ye general jaankari hai. Sugar ki dawa/insulin band na karein aur diet badalne se pehle apne doctor se salah lein."},
+{id:"bp-kam-namak",hi:"BP-Friendly Kam Namak Diet",en:"Namak kam, taaza khana zyada",cats:["bp","buzurg"],icon:"salt",
+ keys:"bp blood pressure namak kam achaar papad",
+ khayein:"Taaza ghar ka khana, dal, sabzi, fal, dahi aur bina namak wale bhune chane-makhane lein. Swaad ke liye neembu, hara dhaniya, jeera use karein.",
+ kam:"Upar se namak, achaar, papad, namkeen, sauce, processed/packet wala khana aur zyada chai-coffee kam karein.",
+ samay:"Har khane mein namak kam rakhein; poore din ka khana taaza aur halka rakhein.",
+ fayde:"Kam namak wala santulit khana BP sambhalne ki koshish mein madad kar sakta hai.",
+ savdhani:"BP ki dawa band na karein. Gurde ki bimari ho to namak/potassium wale khane par doctor ki salah zarur lein."},
+{id:"neend-diet",hi:"Neend ke liye Raat ki Diet",en:"Shaant raat, halka pet",cats:["neend"],icon:"cup",
+ keys:"neend raat doodh haldi sone pehle insomnia",
+ khayein:"Raat ko halka khana; sone se pehle suit kare to chhota glass gunkuna doodh (bina ya bahut kam meetha) le sakte hain.",
+ kam:"Shaam ke baad chai-coffee, raat ko bhari-masaledar khana, zyada meetha aur der raat snacking kam karein.",
+ samay:"Raat ka khana sone se 2–3 ghante pehle; doodh lena ho to sone se 30–60 minute pehle.",
+ fayde:"Pet halka aur mann shaant rehne se neend aane mein madad mil sakti hai.",
+ savdhani:"Doodh suit na kare ya acidity badhe to na lein. Neend ki goli/dawa doctor ki salah bina na badlein."},
+{id:"urja-diet",hi:"Urja ke liye Diet",en:"Thakan kam, taazgi zyada",cats:["urja","buzurg"],icon:"fruit",
+ keys:"urja thakan energy fal doodh khajoor badam",
+ khayein:"Samay par santulit khana, ek fal, doodh/dahi, bhuna chana, aur mutthi bhar bhige badam-akhrot (suit kare to) lein.",
+ kam:"Sirf chai-biscuit par din nikalna, khana skip karna aur zyada meetha/cold drink kam karein.",
+ samay:"Nashta samay par, dopahar halka-santulit, shaam ko chhota protein wala snack.",
+ fayde:"Din bhar urja aur dhyaan banaye rakhne mein madad mil sakti hai.",
+ savdhani:"Lagatar thakan, chakkar ya kamzori ho to khoon ki kami/thyroid jaisi jaanch ke liye doctor ko dikhayein."},
+{id:"buzurg-diet",hi:"Buzurgon ke liye Diet",en:"Naram, halka aur poshtik",cats:["buzurg","pet","bp"],icon:"soup",
+ keys:"buzurg budha umar naram khichdi soup dal doodh",
+ khayein:"Naram khichdi, dal, achhi paki sabzi, dahi, doodh, soup aur naram fal. Thoda-thoda karke din mein 4–5 baar khayein.",
+ kam:"Bahut sakht, tala hua, zyada masaledar aur zyada namak-meetha wala khana kam karein.",
+ samay:"Subah nashta, dopahar halka khana, shaam snack aur raat jaldi halka khana.",
+ fayde:"Pachan aasan rehne aur shareer ko poshan milne mein madad mil sakti hai.",
+ savdhani:"Daant, nigalne, sugar, BP ya gurde ki samasya ho to khana doctor/dietitian ki salah se rakhein."},
+{id:"jod-dard",hi:"Kamar aur Jod Dard ki Diet",en:"Haddi-jod ke liye poshan",cats:["jod","buzurg"],icon:"haldi",
+ keys:"kamar jod dard ghutna haddi calcium protein haldi doodh",
+ khayein:"Doodh-dahi-paneer, dal-chana, til, ragi, hari sabzi aur fal rakhein. Wajan zyada ho to halka santulit khana rakhein taaki ghutno par bojh kam ho.",
+ kam:"Zyada tala-bhuna, meetha, cold drink aur baar-baar packet wala khana kam karein.",
+ samay:"Har khane mein protein ka ek srot rakhein; raat ko halka khana khayein.",
+ fayde:"Haddi aur manspeshiyon ke poshan mein madad mil sakti hai; sahi wajan jodon par bojh kam kar sakta hai.",
+ savdhani:"Dard tez ho, soojan ho ya chot lagi ho to sirf diet par na rukein, doctor ko dikhayein. Calcium/vitamin ki goli doctor ki salah se lein."},
+{id:"protein",hi:"Protein ke Shakahari Srot",en:"Bina maans ke protein",cats:["urja","wajan","jod","buzurg"],icon:"dal",
+ keys:"protein shakahari dal chana rajma soya paneer doodh sprouts",
+ khayein:"Dal, chana, rajma, soya, paneer, dahi, doodh, sprouts aur bhuna chana — har khane mein inmein se ek rakhein.",
+ kam:"Sirf roti-chawal-sabzi par rehna aur protein wala khana roz chhodna kam karein.",
+ samay:"Nashta, dopahar aur raat — teeno khano mein thoda protein rakhein.",
+ fayde:"Manspeshiyon ki majbooti aur pet bhara mehsoos karne mein madad mil sakti hai.",
+ savdhani:"Gurde ki bimari mein protein ki matra doctor se poochhein. Soya/paneer suit na kare to dusra srot chunein."},
+{id:"paani",hi:"Paani Kitna Piyen",en:"Din bhar thoda-thoda paani",cats:["pet","urja","buzurg","bp"],icon:"bottle",
+ keys:"paani kitna hydration garmi peshab",
+ khayein:"Din bhar thoda-thoda paani piyen. Aam taur par bade vyakti ke liye lagbhag 6–8 glass paani din bhar mein theek rehta hai; garmi aur paseene mein zyada lag sakta hai.",
+ kam:"Ek saath bahut zyada paani, khane ke saath bahut zyada paani, aur paani ki jagah cold drink/juice kam karein.",
+ samay:"Subah uthkar, khano ke beech mein aur vyayam ke baad paani piyen. Pyaas lage to intezaar na karein.",
+ fayde:"Shareer mein paani ki kami se hone wali thakan aur kabz kam karne mein madad mil sakti hai.",
+ savdhani:"Gurde ya dil ki bimari mein paani ki matra doctor ki salah se hi rakhein. Peshab bahut kam ya gehra peela ho to doctor ko dikhayein."},
+{id:"chai-coffee",hi:"Chai-Coffee Kam Karna",en:"Aadat dheere-dheere badlein",cats:["neend","pet","bp"],icon:"chai",
+ keys:"chai coffee caffeine acidity neend kam karna",
+ khayein:"Chai leni ho to din mein 1–2 chhote cup, kam meethi rakhein. Uske badle chaas, neembu paani (bina zyada meetha) ya gunkuna paani lein.",
+ kam:"Khali pet chai, raat ko chai-coffee, aur din mein baar-baar kadak chai kam karein.",
+ samay:"Chai nashta ke baad ya shaam ko jaldi lein; sone se kam se kam 6 ghante pehle band kar dein.",
+ fayde:"Acidity, ghabrahat aur neend ki takleef kam karne mein madad mil sakti hai.",
+ savdhani:"Ekdam band karne se sir dard ho sakta hai — dheere-dheere kam karein. BP/sugar ho to meethi chai khaas taur par kam rakhein."},
+{id:"meetha-kam",hi:"Meetha Kam Karna",en:"Mithaas par niyantran",cats:["sugar","wajan"],icon:"meetha",
+ keys:"meetha cheeni mithai sugar kam gud shahad",
+ khayein:"Meetha mann kare to poora fal, khajoor ki chhoti matra (sugar na ho to), ya bina meetha dahi lein. Chai mein cheeni dheere-dheere aadhi karein.",
+ kam:"Roz mithai, cold drink, packet juice, meetha biscuit-cake aur gud-shahad ko 'sehatmand' samajhkar zyada lena kam karein.",
+ samay:"Meetha khali pet na lein; lena ho to khane ke baad bahut chhoti matra mein kabhi-kabhi lein.",
+ fayde:"Wajan aur sugar sambhalne ki koshish mein madad mil sakti hai, daanton ke liye bhi accha hai.",
+ savdhani:"Sugar ho to gud, shahad aur khajoor bhi sugar badha sakte hain — matra doctor/dietitian se poochhein."},
+{id:"tala-bhuna",hi:"Tala-Bhuna Kam Karna",en:"Tel kam, swaad barkarar",cats:["wajan","bp","pet","sugar"],icon:"tala",
+ keys:"tala bhuna tel samosa pakode fried kam",
+ khayein:"Khana bhunne ki jagah ubla, bhuna (kam tel mein), sekha hua ya air-fry jaisa halka tareeka rakhein. Snack mein makhana, bhuna chana lein.",
+ kam:"Samosa, pakode, poori, namkeen, chips aur baar-baar garam kiya hua tel kam karein.",
+ samay:"Tala khana roz ki aadat na banayein; kabhi-kabhi chhoti matra mein, dopahar mein lein, raat ko nahi.",
+ fayde:"Pet ki bhari-pan, wajan aur BP sambhalne ki koshish mein madad mil sakti hai.",
+ savdhani:"Dil, BP, sugar ya pet ki bimari ho to tala khana aur kam rakhein aur doctor ki salah lein."},
+{id:"salad-fiber",hi:"Salad aur Fiber",en:"Pet saaf, bhookh santulit",cats:["pet","wajan","sugar"],icon:"salad",
+ keys:"salad fiber kheera gajar kabz sabzi kachcha",
+ khayein:"Dopahar-raat ke khane se pehle kheera, gajar, tamatar, band gobhi jaisa salad lein. Dal, sabzi aur poora anaj bhi fiber dete hain.",
+ kam:"Salad par zyada namak, chat masala ki zyada matra aur cream wala dressing kam karein.",
+ samay:"Khana shuru karne se pehle ya khane ke saath, roz dono samay.",
+ fayde:"Kabz kam karne aur pet bhara mehsoos karne mein madad mil sakti hai.",
+ savdhani:"Salad achhi tarah dho kar khayein. Pet bahut nazuk ho ya dast ho to kachcha salad kam karke paki sabzi lein."},
+{id:"fal",hi:"Fal Kab aur Kaise Khayein",en:"Poora fal, juice nahi",cats:["urja","pet","buzurg"],icon:"fruit",
+ keys:"fal fruit seb papita amrud kela juice",
+ khayein:"Roz 1–2 mausami fal — seb, amrud, papita, santra, nashpati. Fal ko achhi tarah dho kar, chhilke ke saath kha sakte hain jahan mumkin ho.",
+ kam:"Fal ka juice, dibba band fal, zyada meetha fal ek saath bahut zyada, aur raat ko der se fal kam karein.",
+ samay:"Subah nashta ke saath ya shaam ke snack mein; khane ke turant baad zyada fal na lein.",
+ fayde:"Fiber, vitamin aur taazgi milne mein madad mil sakti hai.",
+ savdhani:"Sugar ho to fal ki kism aur matra doctor/dietitian se poochhein. Koi fal suit na kare to use chhod dein."}
+];
+
+var WEEK_PLAN=[
+["Somvar","1 glass gunkuna paani","Moong dal chilla + dahi","2 roti, dal, bhindi sabzi, salad","Bhuna chana + kam meethi chai","Moong dal khichdi + chaas"],
+["Mangalvar","1 glass gunkuna paani","Sabzi wala poha + ek fal","2 roti, chana dal, lauki sabzi, salad","Makhana (halka namak)","Sabzi-dal soup + 1–2 roti"],
+["Budhvar","1 glass gunkuna paani","Daliya (sabzi wala) + doodh","Chhoti katori chawal, rajma, salad, dahi","Sprouts ki katori","2 roti, moong dal, mix sabzi"],
+["Guruvar","1 glass gunkuna paani","Idli-sambhar (2–3 idli)","2 roti, arhar dal, gajar-matar sabzi, salad","Ek fal (seb/amrud)","Khichdi + paki sabzi"],
+["Shukravar","1 glass gunkuna paani","Upma + bhuna chana","2 roti, soya sabzi, dal, salad","Chaas + makhana","Dal soup + 1–2 roti, sabzi"],
+["Shanivar","1 glass gunkuna paani","Moong sprouts + dahi + fal","2 roti, chole (halke masale), salad","Bhuna chana ya fal","Halki khichdi + dahi"],
+["Ravivar","1 glass gunkuna paani","Sabzi paratha (kam tel, 1) + dahi","2 roti, dal, mausami sabzi, salad","Halka snack — makhana/fal","Soup + halki sabzi-roti"]
+];
+
+var DIET_FAV_KEY="dr-raj-diet-favourites";
+var dietFavs={};
+try{
+  var dsaved=JSON.parse(localStorage.getItem(DIET_FAV_KEY)||"[]");
+  if(Array.isArray(dsaved))dsaved.forEach(function(id){dietFavs[id]=true;});
+}catch(e){dietFavs={};}
+function saveDietFavs(){
+  try{localStorage.setItem(DIET_FAV_KEY,JSON.stringify(Object.keys(dietFavs)));}catch(e){}
+}
+var dietCat="sab",dietQuery="",dietProfileOnly=false;
+
+var ISSUE_DIET={
+ "Kamar dard":["jod-dard","protein","paani","dopahar-thali"],
+ "Gardan-kandha dard":["jod-dard","protein","urja-diet","paani"],
+ "Pet / pachan":["pet-gas-kabz","garam-paani","salad-fiber","raat-halka","paani"],
+ "Wajan zyada":["wajan-kam","salad-fiber","meetha-kam","tala-bhuna","shaam-snack"],
+ "Wajan kam":["protein","urja-diet","nashta","dopahar-thali","fal"],
+ "Neend / tanav":["neend-diet","raat-halka","chai-coffee","garam-paani"],
+ "BP":["bp-kam-namak","tala-bhuna","paani","salad-fiber","chai-coffee"],
+ "Sugar":["sugar-diet","meetha-kam","salad-fiber","nashta","shaam-snack"],
+ "Thyroid":["dopahar-thali","protein","paani","nashta","urja-diet"],
+ "Ghutne dard":["jod-dard","protein","wajan-kam","paani"],
+ "Koi nahi":["dopahar-thali","nashta","salad-fiber","paani","fal"]
+};
+var GOAL_DIET={
+ "Wajan kam karna":ISSUE_DIET["Wajan zyada"],
+ "Dard kam karna":ISSUE_DIET["Kamar dard"],
+ "Neend acchi karna":ISSUE_DIET["Neend / tanav"],
+ "Urja badhana":["urja-diet","nashta","protein","fal","paani"],
+ "Lacheelapan badhana":["protein","jod-dard","paani","salad-fiber"]
+};
+function dietById(id){for(var i=0;i<DIETS.length;i++)if(DIETS[i].id===id)return DIETS[i];return null;}
+function suggestedDietIds(limit){
+  var ids=[],seen={};
+  function add(list){(list||[]).forEach(function(id){
+    if(!seen[id]&&dietById(id)){seen[id]=true;ids.push(id);}});}
+  if(profile&&profile.issues&&profile.issues.length){
+    profile.issues.forEach(function(i){add(ISSUE_DIET[i]);});
+  }else if(profile&&profile.goal&&GOAL_DIET[profile.goal]){
+    add(GOAL_DIET[profile.goal]);
+  }
+  return ids.slice(0,limit||8);
+}
+function suggestedDiets(){return suggestedDietIds(4).map(dietById);}
+
+function dietSVG(d){
+  var cols=["#e8873a","#3d9970","#c9a227","#d95f4b","#7fb069"];
+  var seed=0;for(var i=0;i<d.id.length;i++)seed+=d.id.charCodeAt(i);
+  var c1=cols[seed%cols.length],c2=cols[(seed+2)%cols.length],c3=cols[(seed+3)%cols.length];
+  var inner="";
+  if(d.icon==="glass"||d.icon==="bottle"){
+    inner='<path d="M82 38 h36 l-5 66 a6 6 0 0 1 -6 5 h-14 a6 6 0 0 1 -6 -5 z" fill="#ffffff" stroke="#10503c" stroke-width="4"/>'
+      +'<path d="M85 58 h30 l-3 44 h-24 z" fill="#7fc4d9"/>'
+      +'<path d="M88 70 q12 -7 24 0" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>';
+  }else if(d.icon==="cup"||d.icon==="chai"||d.icon==="haldi"){
+    var fill=d.icon==="haldi"?"#e3c565":(d.icon==="chai"?"#b5713d":"#ffffff");
+    inner='<path d="M66 56 h58 v34 a18 18 0 0 1 -18 18 h-22 a18 18 0 0 1 -18 -18 z" fill="'+fill+'" stroke="#10503c" stroke-width="4"/>'
+      +'<path d="M124 64 q22 4 0 26" fill="none" stroke="#10503c" stroke-width="5"/>'
+      +'<path d="M84 44 q6 -8 0 -16 M102 44 q6 -8 0 -16" fill="none" stroke="#c9a227" stroke-width="4" stroke-linecap="round"/>';
+  }else if(d.icon==="moon"){
+    inner='<path d="M124 30 a42 42 0 1 0 22 66 a34 34 0 0 1 -22 -66z" fill="#e3c565" stroke="#10503c" stroke-width="4"/>'
+      +'<circle cx="150" cy="36" r="4" fill="#c9a227"/><circle cx="164" cy="58" r="3" fill="#c9a227"/>';
+  }else if(d.icon==="fruit"){
+    inner='<circle cx="100" cy="76" r="34" fill="'+c1+'" stroke="#10503c" stroke-width="4"/>'
+      +'<path d="M100 44 q2 -14 14 -18" fill="none" stroke="#10503c" stroke-width="5" stroke-linecap="round"/>'
+      +'<ellipse cx="122" cy="30" rx="14" ry="7" fill="#3d9970" transform="rotate(-24 122 30)"/>'
+      +'<circle cx="86" cy="64" r="7" fill="#ffffff" opacity="0.55"/>';
+  }else if(d.icon==="salad"){
+    inner='<ellipse cx="100" cy="88" rx="52" ry="16" fill="#ffffff" stroke="#10503c" stroke-width="4"/>'
+      +'<ellipse cx="78" cy="70" rx="22" ry="13" fill="#3d9970" transform="rotate(-18 78 70)"/>'
+      +'<ellipse cx="108" cy="62" rx="24" ry="14" fill="#7fb069" transform="rotate(14 108 62)"/>'
+      +'<circle cx="92" cy="76" r="9" fill="#d95f4b"/><circle cx="122" cy="78" r="8" fill="#e8873a"/>';
+  }else if(d.icon==="tala"){
+    inner='<path d="M100 34 L142 100 L58 100 Z" fill="#e0a458" stroke="#10503c" stroke-width="4" stroke-linejoin="round"/>'
+      +'<circle cx="100" cy="78" r="6" fill="#b5713d"/><circle cx="84" cy="92" r="5" fill="#b5713d"/><circle cx="118" cy="92" r="5" fill="#b5713d"/>'
+      +'<path d="M58 30 L146 108" stroke="#b3261e" stroke-width="6" stroke-linecap="round"/>';
+  }else if(d.icon==="meetha"||d.icon==="sugar"||d.icon==="salt"){
+    inner='<circle cx="82" cy="80" r="24" fill="'+c1+'" stroke="#10503c" stroke-width="4"/>'
+      +'<circle cx="118" cy="80" r="24" fill="'+c2+'" stroke="#10503c" stroke-width="4"/>'
+      +'<circle cx="100" cy="54" r="22" fill="'+c3+'" stroke="#10503c" stroke-width="4"/>'
+      +'<path d="M54 28 L148 112" stroke="#b3261e" stroke-width="6" stroke-linecap="round"/>';
+  }else{
+    /* thali / bowl / snack / dahi / soup / dal */
+    inner='<ellipse cx="100" cy="92" rx="58" ry="17" fill="#ffffff" stroke="#10503c" stroke-width="4"/>'
+      +'<path d="M52 84 a48 30 0 0 0 96 0 z" fill="'+c2+'" stroke="#10503c" stroke-width="4"/>'
+      +'<circle cx="76" cy="70" r="13" fill="'+c1+'"/><circle cx="104" cy="62" r="15" fill="'+c3+'"/>'
+      +'<circle cx="126" cy="72" r="11" fill="'+c1+'"/>'
+      +'<ellipse cx="96" cy="50" rx="15" ry="7" fill="#3d9970" transform="rotate(-16 96 50)"/>';
+  }
+  return '<svg viewBox="0 0 200 132" role="img" aria-label="'+esc(d.hi)+' ka chitra">'
+    +'<circle cx="172" cy="24" r="11" fill="#e3c565" opacity="0.85"/>'
+    +'<circle cx="172" cy="24" r="17" fill="none" stroke="#c9a227" stroke-width="1.6" opacity="0.55"/>'
+    +'<ellipse cx="100" cy="120" rx="82" ry="7" fill="#c9a227" opacity="0.35"/>'
+    +inner+'</svg>';
+}
+
+function dietMatches(d,forYou){
+  if(dietProfileOnly&&forYou.indexOf(d.id)===-1)return false;
+  if(dietCat==="fav"&&!dietFavs[d.id])return false;
+  if(dietCat!=="sab"&&dietCat!=="fav"&&d.cats.indexOf(dietCat)===-1)return false;
+  if(!dietQuery)return true;
+  var hay=(d.hi+" "+d.en+" "+d.khayein+" "+d.kam+" "+d.fayde+" "+d.keys+" "
+    +d.cats.map(dietCatLabel).join(" ")).toLowerCase();
+  return dietQuery.toLowerCase().split(/\s+/).every(function(w){return hay.indexOf(w)!==-1;});
+}
+function dietCardHTML(d,forYou){
+  var on=!!dietFavs[d.id],mine=forYou.indexOf(d.id)!==-1;
+  var badges=d.cats.map(function(c){
+    return '<span class="badge">'+esc(dietCatLabel(c))+'</span>';}).join("");
+  if(mine)badges='<span class="badge for-you-badge">★ Aapke liye</span>'+badges;
+  return '<article class="card'+(mine?" for-you":"")+'" id="diet-card-'+d.id+'">'
+    +'<div class="art">'+dietSVG(d)
+    +'<button type="button" class="fav-btn'+(on?" on":"")+'" data-diet-fav="'+d.id+'" aria-pressed="'+on+'" aria-label="'+esc(d.hi)+' ko pasandeeda mein '+(on?"se hatayein":"jodein")+'">'+(on?"♥":"♡")+'</button>'
+    +'</div><div class="body">'
+    +'<h3>'+esc(d.hi)+'</h3><div class="eng">'+esc(d.en)+'</div>'
+    +'<div class="badges">'+badges+'</div>'
+    +'<div class="diet-rows">'
+    +'<div class="diet-row"><b>Kya khayein</b><p>'+esc(d.khayein)+'</p></div>'
+    +'<div class="diet-row avoid"><b>Kya na khayein / kam karein</b><p>'+esc(d.kam)+'</p></div>'
+    +'<div class="diet-row"><b>Samay — kab khayein</b><p>'+esc(d.samay)+'</p></div>'
+    +'<div class="diet-row"><b>Fayde</b><p>'+esc(d.fayde)+'</p></div>'
+    +'<div class="diet-row warn-row"><b>Savdhaani</b><p>'+esc(d.savdhani)+'</p></div>'
+    +'</div></div></article>';
+}
+function renderDiet(){
+  var grid=$("dietGrid");if(!grid)return;
+  var forYou=suggestedDietIds(8);
+  if(!forYou.length)dietProfileOnly=false;
+  var list=DIETS.filter(function(d){return dietMatches(d,forYou);});
+  grid.innerHTML=list.map(function(d){return dietCardHTML(d,forYou);}).join("");
+  $("dietEmpty").hidden=list.length>0;
+  grid.style.display=list.length?"":"none";
+  $("dietResultCount").textContent=list.length+" diet card dikh rahe hain"
+    +(dietCat!=="sab"?" • "+dietCatLabel(dietCat):"")
+    +(dietProfileOnly?" • Sirf aapke liye sujhaye gaye":"")
+    +(dietQuery?' • "'+dietQuery+'" ke liye':"");
+  var chips=$("dietChips").children;
+  for(var i=0;i<chips.length;i++)
+    chips[i].setAttribute("aria-pressed",chips[i].getAttribute("data-diet-cat")===dietCat?"true":"false");
+  var note=$("dietProfileNote");
+  if(profile&&forYou.length){
+    var why=(profile.issues&&profile.issues.length)
+      ?"aapki profile ki samasya ("+profile.issues.join(", ")+")"
+      :"aapke goal ("+(profile.goal||"")+")";
+    note.hidden=false;
+    note.innerHTML="<p><b>"+esc(profile.naam)+", ye diet aapke liye khaas hai:</b> "
+      +esc(why)+" ke hisaab se sujhaye gaye card par <b>★ Aapke liye</b> ka nishan laga hai.</p>"
+      +'<div class="form-actions"><button type="button" class="btn-main" id="dietProfileToggle">'
+      +(dietProfileOnly?"Sab diet dikhayein":"Sirf mere liye sujhaya diet dikhayein")
+      +'</button></div>';
+    $("dietProfileToggle").addEventListener("click",function(){
+      dietProfileOnly=!dietProfileOnly;renderDiet();
+    });
+  }else{
+    note.hidden=false;
+    note.innerHTML="<p><b>Apne hisaab se diet chahte hain?</b> Neeche "
+      +'<a href="#profile">Meri Profile</a> bharein — aapki health samasya ke hisaab se '
+      +"sujhaye gaye diet card yahan ★ nishan ke saath highlight ho jayenge aur dashboard mein bhi dikhenge.</p>";
+  }
+}
+function buildDiet(){
+  $("dietChips").innerHTML=DIET_CATS.map(function(c){
+    var label=c.id==="fav"?'<span class="heart">♥</span> Mere Pasandeeda':esc(c.label);
+    return '<button type="button" class="chip" data-diet-cat="'+c.id+'" aria-pressed="false">'+label+'</button>';
+  }).join("");
+  $("dietChips").addEventListener("click",function(e){
+    var b=e.target.closest("[data-diet-cat]");if(!b)return;
+    dietCat=b.getAttribute("data-diet-cat");renderDiet();
+  });
+  $("dietSearch").addEventListener("input",function(){
+    dietQuery=this.value.trim();
+    $("clearDietSearch").classList.toggle("show",!!dietQuery);
+    renderDiet();
+  });
+  $("clearDietSearch").addEventListener("click",function(){
+    $("dietSearch").value="";dietQuery="";
+    this.classList.remove("show");renderDiet();$("dietSearch").focus();
+  });
+  $("resetDietFilters").addEventListener("click",function(){
+    $("dietSearch").value="";dietQuery="";dietCat="sab";dietProfileOnly=false;
+    $("clearDietSearch").classList.remove("show");renderDiet();
+  });
+  $("dietGrid").addEventListener("click",function(e){
+    var b=e.target.closest("[data-diet-fav]");if(!b)return;
+    var id=b.getAttribute("data-diet-fav");
+    if(dietFavs[id])delete dietFavs[id];else dietFavs[id]=true;
+    saveDietFavs();renderDiet();renderDashboard();
+  });
+  var labels=["Subah","Nashta","Dopahar","Shaam","Raat"];
+  $("planBody").innerHTML=WEEK_PLAN.map(function(row){
+    return "<tr><th scope=\"row\">"+esc(row[0])+"</th>"
+      +row.slice(1).map(function(cell,i){
+        return '<td data-label="'+labels[i]+'">'+esc(cell)+"</td>";}).join("")
+      +"</tr>";
+  }).join("");
+}
+document.addEventListener("click",function(e){
+  var go=e.target.closest("[data-goto-diet]");
+  if(go){
+    var id=go.getAttribute("data-goto-diet");
+    dietCat="sab";dietQuery="";dietProfileOnly=false;
+    var inp=$("dietSearch");if(inp)inp.value="";
+    var clr=$("clearDietSearch");if(clr)clr.classList.remove("show");
+    renderDiet();
+    var card=document.getElementById("diet-card-"+id);
+    if(card){
+      card.scrollIntoView({behavior:"smooth",block:"center"});
+      card.classList.add("flash");
+      setTimeout(function(){card.classList.remove("flash");},2200);
+    }
+    return;
+  }
+  if(e.target.closest("#dashDietFavBtn")){
+    dietCat="fav";dietProfileOnly=false;renderDiet();
+    document.getElementById("diet").scrollIntoView({behavior:"smooth"});
+  }
+});
+
 /* ================= Init ================= */
 $("statCount").textContent=POSES.length;
-buildChips();buildRoutines();buildToday();buildPresets();
-wireProfile();wireDashboard();wireAsk();renderDashboard();
+$("dietStatCount").textContent=DIETS.length;
+buildChips();buildRoutines();buildToday();buildPresets();buildDiet();
+wireProfile();wireDashboard();wireAsk();renderDashboard();renderDiet();
 setTimer(60);render();
 </script>
 </body>
