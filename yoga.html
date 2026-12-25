@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Dr Raj Yoga Library — ghar par surakshit yoga aur vyayam, har asan ki aasan Hindi mein step-by-step jaankari, fayde, saans ka tareeka aur savdhani ke saath.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dr Raj Yoga Library">
+<meta property="og:description" content="Ghar baithe yoga seekhein — 25 asan aur vyayam, aasan Hindi mein step-by-step guide, ready routine aur practice timer ke saath.">
+<meta property="og:url" content="https://itsdrraj.github.io/DrRaj/yoga.html">
+<meta property="og:image" content="https://itsdrraj.github.io/DrRaj/og-connect.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3d2e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d4af37' font-family='Georgia,serif' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
+<title>Dr Raj Yoga Library — Hindi mein Yoga Asan Guide</title>
+<style>
+:root{
+  --green:#0b3d2e; --green2:#10503c; --green3:#176b52;
+  --gold:#c9a227; --gold2:#e3c565;
+  --bg:#eef3ec; --card:#ffffff; --ink:#17352a; --muted:#5c7268;
+  --line:#d8e2d6; --soft:#e2eee0; --warn-bg:#fdf3e0; --warn-ink:#7a5a12;
+  --shadow:0 10px 30px rgba(11,61,46,.12);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#071f17; --card:#0d2f23; --ink:#e9f2e8; --muted:#a9c0b2;
+    --line:#1d4a38; --soft:#123a2b; --warn-bg:#3a2f14; --warn-ink:#f0d48a;
+    --shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+button{font:inherit;cursor:pointer;min-height:44px}
+a{color:var(--green3)}
+@media (prefers-color-scheme:dark){a{color:var(--gold2)}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* ---------- Hero ---------- */
+.hero{background:radial-gradient(120% 160% at 85% -20%,#1d7a5c 0%,var(--green2) 45%,var(--green) 100%);
+  color:#f3f7ee;padding:34px 0 26px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+  border:2px solid rgba(212,175,55,.35);box-shadow:0 0 0 26px rgba(212,175,55,.08),0 0 0 58px rgba(212,175,55,.05)}
+.hero .wrap{position:relative;z-index:1}
+.hero .doc{color:var(--gold2);font-weight:700;letter-spacing:.04em;font-size:.92rem;margin:0 0 6px}
+.hero h1{margin:0;font-size:clamp(2rem,7vw,3.4rem);line-height:1.08;font-weight:700}
+.hero h1 .gold{color:var(--gold2)}
+.hero p.lead{margin:12px 0 0;max-width:640px;color:#dcead9;font-size:1.05rem}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero-stats div{background:rgba(255,255,255,.09);border:1px solid rgba(212,175,55,.4);
+  border-radius:14px;padding:8px 14px;font-size:.9rem}
+.hero-stats b{color:var(--gold2);font-size:1.15rem;display:block;line-height:1.2}
+.today{margin-top:18px;background:rgba(255,255,255,.1);border:1px solid rgba(212,175,55,.45);
+  border-radius:var(--radius);padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.today .t-label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.today .t-name{font-size:1.25rem;font-weight:700}
+.today p{margin:2px 0 0;color:#dcead9;font-size:.95rem}
+.today button{margin-left:auto;background:var(--gold);color:#23300f;border:0;border-radius:999px;
+  padding:10px 20px;font-weight:800}
+.today button:active{transform:scale(.97)}
+
+/* ---------- Search + chips (sticky) ---------- */
+.toolbar{background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.searchbox{position:sticky;top:10px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--card);
+  border:2px solid var(--line);border-radius:999px;padding:4px 6px 4px 18px;box-shadow:var(--shadow)}
+.searchbox:focus-within{border-color:var(--gold)}
+.searchbox svg{flex:none}
+.searchbox input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;
+  font-size:1.02rem;min-height:44px;outline:none;min-width:0}
+.searchbox input::placeholder{color:var(--muted)}
+.clear-btn{flex:none;border:0;background:var(--soft);color:var(--ink);border-radius:999px;
+  width:44px;height:44px;font-size:1.1rem;display:none;align-items:center;justify-content:center}
+.clear-btn.show{display:flex}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 2px 4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:8px 16px;font-weight:700;font-size:.94rem;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#f3f7ee}
+.chip[aria-pressed="true"] .heart{color:#ff8fa3}
+.result-count{color:var(--muted);font-size:.92rem;margin:8px 2px 0}
+
+/* ---------- Cards ---------- */
+section{padding:26px 0 6px}
+.sec-head h2{margin:0;font-size:clamp(1.5rem,4.5vw,2.1rem)}
+.sec-head p{margin:6px 0 0;color:var(--muted);max-width:680px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card .art{background:linear-gradient(160deg,var(--soft),transparent);padding:10px 10px 0;position:relative}
+.card .art svg{width:100%;height:auto;display:block}
+.fav-btn{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;
+  border:2px solid var(--line);background:var(--card);font-size:1.25rem;line-height:1;
+  display:flex;align-items:center;justify-content:center;color:var(--muted);padding:0}
+.fav-btn.on{color:#d93a55;border-color:#f3b7c2;background:#fdeef1}
+@media(prefers-color-scheme:dark){.fav-btn.on{background:#3d1a22}}
+.card .body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:1.28rem;line-height:1.2}
+.card .eng{color:var(--muted);font-size:.92rem;margin-top:-4px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{background:var(--soft);border:1px solid var(--line);border-radius:999px;
+  padding:3px 10px;font-size:.8rem;font-weight:700}
+.badge.level-asan{color:#1c6b45}.badge.level-madhyam{color:#96690a}.badge.level-kathin{color:#b03a2e}
+@media(prefers-color-scheme:dark){.badge.level-asan{color:#7fd6a8}.badge.level-madhyam{color:#f0d48a}.badge.level-kathin{color:#ff9d92}}
+.card .benefit{margin:0;color:var(--muted);font-size:.97rem;flex:1}
+.open-btn{background:var(--green);color:#f3f7ee;border:0;border-radius:12px;
+  padding:12px 16px;font-weight:800;width:100%}
+.open-btn:active{transform:scale(.98)}
+.empty{background:var(--card);border:2px dashed var(--line);border-radius:var(--radius);
+  padding:34px 20px;text-align:center;color:var(--muted);margin-top:18px}
+.empty b{color:var(--ink);font-size:1.15rem;display:block;margin-bottom:6px}
+.empty button{background:var(--gold);border:0;border-radius:999px;padding:10px 22px;font-weight:800;color:#23300f;margin-top:12px}
+
+/* ---------- Routines ---------- */
+.routine-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+@media(min-width:760px){.routine-grid{grid-template-columns:repeat(2,1fr)}}
+.routine{background:linear-gradient(155deg,var(--green2),var(--green));color:#eef5ea;
+  border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid rgba(212,175,55,.35)}
+.routine h3{margin:0;font-size:1.35rem}
+.routine .r-meta{color:var(--gold2);font-weight:700;font-size:.9rem;margin:4px 0 10px}
+.routine ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.routine li{font-size:.98rem}
+.routine li span{color:#cfe0cb}
+.routine li button{background:none;border:0;color:#fff;font-weight:700;padding:2px 0;min-height:32px;
+  text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;text-align:left}
+.routine .r-start{margin-top:16px;background:var(--gold);color:#23300f;border:0;border-radius:999px;
+  padding:11px 22px;font-weight:800;width:100%}
+.routine .r-start:active{transform:scale(.98)}
+
+/* ---------- Timer ---------- */
+.timer-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px;margin-top:18px;display:grid;gap:18px}
+@media(min-width:760px){.timer-box{grid-template-columns:auto 1fr;align-items:center}}
+.ring-wrap{position:relative;width:210px;height:210px;margin:0 auto}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--soft);stroke-width:12}
+.ring-fg{fill:none;stroke:var(--gold);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-time{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.ring-label{color:var(--muted);font-size:.9rem;margin-top:6px;text-align:center;padding:0 24px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.preset{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:8px 16px;font-weight:700}
+.preset[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#f3f7ee}
+.timer-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.t-main{background:var(--green);color:#f3f7ee;border:0;border-radius:999px;padding:12px 30px;font-weight:800;font-size:1.05rem}
+.t-reset{background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:12px 24px;font-weight:700}
+.timer-note{color:var(--muted);font-size:.93rem;margin:12px 0 0}
+.done-msg{display:none;background:var(--soft);border:1px solid var(--gold);border-radius:12px;
+  padding:12px 16px;font-weight:700;margin-top:14px}
+.done-msg.show{display:block}
+
+/* ---------- Hero actions ---------- */
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-actions a{background:rgba(255,255,255,.1);border:1px solid rgba(212,175,55,.55);color:#fff;
+  text-decoration:none;border-radius:999px;padding:11px 20px;font-weight:800;display:inline-flex;
+  align-items:center;min-height:44px}
+.hero-actions a.primary{background:var(--gold);color:#23300f;border-color:var(--gold)}
+.hero-actions a:active{transform:scale(.97)}
+
+/* ---------- Profile / Dashboard / Ask Doctor ---------- */
+:root{--danger:#b3261e;--wa:#128c4a}
+@media (prefers-color-scheme:dark){:root{--danger:#ff9d92}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px;margin-top:18px}
+.form-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:680px){.form-grid{grid-template-columns:1fr 1fr}.field.full{grid-column:1/-1}}
+.field label,.field legend{display:block;font-weight:800;margin-bottom:6px;font-size:.97rem}
+.field .hint{color:var(--muted);font-size:.88rem;margin:4px 0 0;font-weight:400}
+.field input,.field select,.field textarea{width:100%;border:2px solid var(--line);border-radius:12px;
+  background:var(--bg);color:var(--ink);font:inherit;padding:12px 14px;min-height:48px}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.field [aria-invalid="true"]{border-color:var(--danger)}
+fieldset.field{border:0;padding:0;margin:0}
+.pick-chips{display:flex;gap:8px;flex-wrap:wrap}
+.pick{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;
+  padding:8px 16px;font-weight:700;font-size:.94rem;min-height:44px}
+.pick[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#f3f7ee}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn-main{background:var(--green);color:#f3f7ee;border:0;border-radius:999px;padding:12px 28px;
+  font-weight:800;font-size:1.02rem;text-decoration:none;display:inline-flex;align-items:center;
+  justify-content:center;min-height:48px}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:999px;
+  padding:12px 24px;font-weight:700;min-height:48px}
+.btn-danger{background:transparent;color:var(--danger);border:2px solid var(--danger);
+  border-radius:999px;padding:12px 24px;font-weight:800;min-height:48px}
+.btn-main:active,.btn-ghost:active,.btn-danger:active{transform:scale(.98)}
+.form-error{display:none;background:var(--warn-bg);border:1px solid var(--danger);color:var(--danger);
+  border-radius:12px;padding:12px 16px;font-weight:700;margin-top:16px}
+.form-error.show{display:block}
+.form-ok{display:none;background:var(--soft);border:1px solid var(--gold);border-radius:12px;
+  padding:12px 16px;font-weight:700;margin-top:16px}
+.form-ok.show{display:block}
+.privacy-note{background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin-top:18px;font-size:.95rem}
+.privacy-note p{margin:0 0 6px}.privacy-note p:last-child{margin:0}
+.emergency{background:var(--warn-bg);border:1px solid var(--gold);color:var(--warn-ink);
+  border-radius:12px;padding:14px 16px;margin-top:12px;font-weight:700}
+.profile-summary{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.avatar{flex:none;width:64px;height:64px;border-radius:50%;background:var(--green);color:var(--gold2);
+  display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;
+  font-size:1.7rem;font-weight:700;border:2px solid var(--gold)}
+.profile-summary h3{margin:0;font-size:1.4rem}
+.profile-summary p{margin:2px 0 0;color:var(--muted)}
+.issue-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.dash-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+@media(min-width:760px){.dash-stats{grid-template-columns:repeat(4,1fr)}}
+.stat-tile{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.stat-tile b{display:block;font-size:1.7rem;line-height:1.15;color:var(--green3)}
+@media(prefers-color-scheme:dark){.stat-tile b{color:var(--gold2)}}
+.stat-tile span{color:var(--muted);font-size:.9rem;font-weight:700}
+.bmi-box{margin-top:20px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.bmi-box h3{margin:0 0 4px;font-size:1.25rem}
+.bmi-box p{margin:6px 0 0;color:var(--muted)}
+.bmi-bar{position:relative;display:flex;height:14px;border-radius:999px;overflow:visible;margin:26px 0 8px}
+.bmi-bar i{flex:1}.bmi-bar i:first-child{border-radius:999px 0 0 999px;background:#7fb3d5}
+.bmi-bar i:nth-child(2){background:#3d9970}.bmi-bar i:nth-child(3){background:#e3c565}
+.bmi-bar i:last-child{border-radius:0 999px 999px 0;background:#d97b6c}
+.bmi-marker{position:absolute;top:-22px;transform:translateX(-50%);font-weight:800;font-size:.92rem;
+  white-space:nowrap}
+.bmi-marker::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
+  border:6px solid transparent;border-top-color:var(--ink)}
+.bmi-labels{display:flex;font-size:.82rem;color:var(--muted);font-weight:700}
+.bmi-labels span{flex:1;text-align:center}
+.dash-sub{margin:24px 0 4px;font-size:1.3rem}
+.dash-note{color:var(--muted);margin:4px 0 0}
+.suggest-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:680px){.suggest-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.suggest-grid{grid-template-columns:repeat(3,1fr)}}
+.suggest{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;
+  display:flex;flex-direction:column;gap:6px}
+.suggest h4{margin:0;font-size:1.12rem}
+.suggest p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.suggest button{background:var(--green);color:#f3f7ee;border:0;border-radius:10px;
+  padding:10px 14px;font-weight:800;width:100%}
+.check-list{display:grid;gap:10px;margin-top:14px}
+.check-item{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);
+  border-radius:14px;padding:12px 16px;cursor:pointer;min-height:56px}
+.check-item input{width:26px;height:26px;flex:none;accent-color:var(--green3)}
+.check-item .c-name{font-weight:800}
+.check-item .c-meta{color:var(--muted);font-size:.9rem}
+.check-item.done .c-name{text-decoration:line-through;color:var(--muted)}
+.check-item .c-open{margin-left:auto;flex:none;background:none;border:0;color:var(--green3);
+  font-weight:800;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:6px}
+@media(prefers-color-scheme:dark){.check-item .c-open{color:var(--gold2)}}
+.msg-preview{display:none;margin-top:20px;background:var(--bg);border:2px solid var(--gold);
+  border-radius:14px;padding:18px}
+.msg-preview.show{display:block}
+.msg-preview h3{margin:0 0 10px;font-size:1.25rem}
+.msg-preview pre{white-space:pre-wrap;word-break:break-word;font:inherit;margin:0 0 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.send-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-wa{background:var(--wa);color:#fff;border:0;border-radius:999px;padding:13px 28px;font-weight:800;
+  font-size:1.02rem;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.btn-mail{background:var(--gold);color:#23300f;border:0;border-radius:999px;padding:13px 28px;
+  font-weight:800;font-size:1.02rem;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.btn-wa:active,.btn-mail:active{transform:scale(.98)}
+
+/* ---------- Safety / footer ---------- */
+.safety{background:var(--warn-bg);border:1px solid var(--gold);border-radius:var(--radius);
+  padding:20px;margin-top:26px;color:var(--warn-ink)}
+.safety h2{margin:0 0 8px;font-size:1.3rem}
+.safety ul{margin:0;padding-left:20px;display:grid;gap:5px}
+footer{margin-top:34px;background:var(--green);color:#dcead9;padding:30px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .f-name{font-family:Georgia,serif;font-size:1.4rem;color:#fff;margin:0}
+footer .f-sub{color:var(--gold2);margin:4px 0 16px;font-weight:600}
+footer .f-links{display:flex;gap:10px;flex-wrap:wrap}
+footer .f-links a{background:rgba(255,255,255,.1);border:1px solid rgba(212,175,55,.5);color:#fff;
+  text-decoration:none;border-radius:999px;padding:11px 20px;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+footer .f-note{color:#b9cfb6;font-size:.9rem;margin:18px 0 0}
+
+/* ---------- Detail sheet ---------- */
+.sheet-back{position:fixed;inset:0;background:rgba(4,26,18,.62);z-index:60;display:none;
+  align-items:flex-end;justify-content:center}
+.sheet-back.open{display:flex}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:720px;max-height:92dvh;overflow-y:auto;
+  border-radius:24px 24px 0 0;padding:0 0 calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:760px){.sheet-back{align-items:center;padding:24px}.sheet{border-radius:24px}}
+.sheet .art{background:linear-gradient(160deg,var(--soft),transparent);padding:14px 14px 0;position:relative}
+.sheet .art svg{width:100%;height:auto;display:block;max-height:260px}
+.sheet-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:1.15rem;display:flex;align-items:center;justify-content:center;padding:0}
+.sheet .inner{padding:16px 22px 0}
+.sheet h2{margin:0;font-size:1.9rem;line-height:1.15}
+.sheet .eng{color:var(--muted);margin:2px 0 12px}
+.sheet h4{margin:20px 0 8px;font-size:1.05rem;color:var(--green3)}
+@media(prefers-color-scheme:dark){.sheet h4{color:var(--gold2)}}
+.sheet ol.steps{margin:0;padding-left:22px;display:grid;gap:7px}
+.sheet p{margin:0}
+.sheet .warn{background:var(--warn-bg);border:1px solid var(--gold);color:var(--warn-ink);
+  border-radius:12px;padding:12px 14px}
+.sheet .sheet-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.sheet .sheet-actions .open-btn{width:auto;flex:1;min-width:180px}
+.sheet .fav-wide{background:transparent;border:2px solid var(--line);color:var(--ink);border-radius:12px;
+  padding:12px 18px;font-weight:800}
+.sheet .fav-wide.on{color:#d93a55;border-color:#f3b7c2}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="doc">Dr. Raj Kumar Bajiya &nbsp;•&nbsp; B.N.Y.S. &nbsp;•&nbsp; Consultant Naturopathy Physician</p>
+    <h1>Dr Raj <span class="gold">Yoga Library</span></h1>
+    <p class="lead">Ghar baithe surakshit yoga aur vyayam seekhein. Har asan ki aasan Hindi mein
+      step-by-step jaankari — fayde, saans ka sahi tareeka aur savdhani ke saath. Apni takleef ke
+      hisaab se search karein ya ready routine chunein.</p>
+    <div class="hero-stats">
+      <div><b id="statCount">25</b>Asan aur vyayam</div>
+      <div><b>4</b>Ready routine</div>
+      <div><b>Hindi</b>Aasan bhasha mein guide</div>
+    </div>
+    <nav class="hero-actions" aria-label="Health features">
+      <a href="#profile">Meri Profile</a>
+      <a href="#dashboard">Mera Dashboard</a>
+      <a class="primary" href="#ask-doctor">Doctor se Salah</a>
+    </nav>
+    <div class="today" id="todayBox"></div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="searchbox">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="#c9a227" stroke-width="2.4"/>
+        <path d="M16.5 16.5 21 21" stroke="#c9a227" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <input id="search" type="search" placeholder="Search karein — jaise: kamar dard, pet, neend, Bhujangasana…"
+        aria-label="Asan search karein" autocomplete="off">
+      <button class="clear-btn" id="clearSearch" aria-label="Search saaf karein">✕</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Category chunein"></div>
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="library" aria-label="Yoga asan library">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <b>Koi asan nahi mila</b>
+      Dusra shabd try karein — jaise “kamar”, “pet”, “gardan” ya asan ka naam.
+      <br><button id="resetFilters" type="button">Sab asan dikhayein</button>
+    </div>
+  </section>
+
+  <section id="routines" aria-label="Ready routine">
+    <div class="sec-head">
+      <h2>Ready Routine</h2>
+      <p>Samajh nahi aa raha kahan se shuru karein? Apne samay aur zarurat ke hisaab se ek routine
+        chunein. Kisi asan ke naam par tap karke uski poori jaankari dekhein.</p>
+    </div>
+    <div class="routine-grid" id="routineGrid"></div>
+  </section>
+
+  <section id="timer" aria-label="Practice timer">
+    <div class="sec-head">
+      <h2>Practice Timer</h2>
+      <p>Asan rokne ya poori routine ke liye samay set karein. Samay pura hone par halki si ghanti bajegi.</p>
+    </div>
+    <div class="timer-box">
+      <div class="ring-wrap">
+        <svg width="210" height="210" viewBox="0 0 210 210" aria-hidden="true">
+          <circle class="ring-bg" cx="105" cy="105" r="92"></circle>
+          <circle class="ring-fg" id="ringFg" cx="105" cy="105" r="92"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-time" id="ringTime">01:00</div>
+          <div class="ring-label" id="ringLabel">Samay chunein aur shuru karein</div>
+        </div>
+      </div>
+      <div>
+        <div class="presets" id="presets" role="group" aria-label="Timer ka samay chunein"></div>
+        <div class="timer-btns">
+          <button class="t-main" id="timerToggle" type="button">▶ Shuru karein</button>
+          <button class="t-reset" id="timerReset" type="button">Reset</button>
+        </div>
+        <div class="done-msg" id="doneMsg">Samay pura ho gaya. Dheere se asan chhodein aur kuch gehri saansein lein.</div>
+        <p class="timer-note">Salah: naye asan mein pehle 20–30 second se shuru karein. Dard ya
+          chakkar aaye to turant ruk jayein — zor zabardasti kabhi na karein.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile" aria-label="Meri profile">
+    <div class="sec-head">
+      <h2>Meri Profile</h2>
+      <p>Apni health jaankari bharkar profile banayein. Isi ke hisaab se dashboard par aapke liye
+        sahi asan sujhaye jayenge. Profile sirf aapke phone mein save hoti hai.</p>
+    </div>
+    <div class="panel">
+      <div id="profileView" hidden>
+        <div class="profile-summary">
+          <div class="avatar" id="profileAvatar" aria-hidden="true">R</div>
+          <div>
+            <h3 id="profileViewName"></h3>
+            <p id="profileViewMeta"></p>
+          </div>
+        </div>
+        <div class="issue-tags" id="profileViewIssues"></div>
+        <div class="form-ok" id="profileSavedOk" role="status"></div>
+        <div class="form-actions">
+          <button type="button" class="btn-main" id="editProfileBtn">Profile Badlein (Edit)</button>
+          <button type="button" class="btn-danger" id="deleteProfileBtn">Profile Delete Karein</button>
+        </div>
+      </div>
+      <form id="profileForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="pfName">Aapka naam *</label>
+            <input id="pfName" name="naam" type="text" autocomplete="name" placeholder="Jaise: Ramesh Kumar">
+          </div>
+          <div class="field">
+            <label for="pfAge">Umar (saal) *</label>
+            <input id="pfAge" name="umar" type="number" inputmode="numeric" min="3" max="120" placeholder="Jaise: 35">
+          </div>
+          <div class="field">
+            <label for="pfGender">Ling</label>
+            <select id="pfGender" name="ling">
+              <option value="">Chunein (optional)</option>
+              <option value="Purush">Purush</option>
+              <option value="Mahila">Mahila</option>
+              <option value="Anya">Anya</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pfMobile">Mobile number (optional)</label>
+            <input id="pfMobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="10 ank ka number">
+          </div>
+          <div class="field">
+            <label for="pfWeight">Wajan (kg) *</label>
+            <input id="pfWeight" name="wajan" type="number" inputmode="decimal" min="10" max="300" step="0.1" placeholder="Jaise: 68">
+          </div>
+          <div class="field">
+            <label for="pfHeight">Lambai (cm) *</label>
+            <input id="pfHeight" name="lambai" type="number" inputmode="numeric" min="80" max="250" placeholder="Jaise: 170 (5 feet 7 inch ≈ 170 cm)">
+          </div>
+          <fieldset class="field full">
+            <legend>Aapki health samasyaayein (jo lagu hon, sab chunein)</legend>
+            <div class="pick-chips" id="pfIssues"></div>
+          </fieldset>
+          <fieldset class="field full">
+            <legend>Aapka goal (lakshya)</legend>
+            <div class="pick-chips" id="pfGoal"></div>
+          </fieldset>
+        </div>
+        <div class="form-error" id="profileError" role="alert"></div>
+        <div class="form-ok" id="profileOk" role="status"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-main" id="saveProfileBtn">Profile Save Karein</button>
+          <button type="button" class="btn-ghost" id="cancelProfileBtn" hidden>Cancel</button>
+        </div>
+      </form>
+      <div class="privacy-note">
+        <p><b>Privacy:</b> Aapki profile sirf aapke phone (isi browser) mein save hoti hai.
+          Ye jaankari website ya kisi server par nahi bheji jaati.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboard" aria-label="Mera dashboard">
+    <div class="sec-head">
+      <h2>Mera Dashboard</h2>
+      <p>Apna BMI, apni samasya ke hisaab se sujhaye gaye asan aur roz ka abhyas — sab ek jagah.</p>
+    </div>
+    <div class="panel" id="dashboardPanel"></div>
+  </section>
+
+  <section id="ask-doctor" aria-label="Doctor se salah">
+    <div class="sec-head">
+      <h2>Doctor se Salah — Ask Doctor</h2>
+      <p>Apni health samasya likhkar Dr. Raj Kumar Bajiya ko bhejein. Form bharne ke baad aap
+        apna message WhatsApp ya email se bhej sakte hain.</p>
+    </div>
+    <div class="panel">
+      <form id="askForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="afName">Aapka naam *</label>
+            <input id="afName" name="naam" type="text" autocomplete="name" placeholder="Apna poora naam">
+          </div>
+          <div class="field">
+            <label for="afAge">Umar (saal) *</label>
+            <input id="afAge" name="umar" type="number" inputmode="numeric" min="3" max="120" placeholder="Jaise: 35">
+          </div>
+          <div class="field">
+            <label for="afMobile">Mobile / WhatsApp number *</label>
+            <input id="afMobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="10 ank ka number">
+            <p class="hint">Doctor isi number par aapse sampark kar sakenge.</p>
+          </div>
+          <div class="field">
+            <label for="afCity">Sheher / Gaon</label>
+            <input id="afCity" name="sheher" type="text" autocomplete="address-level2" placeholder="Jaise: Sikar, Rajasthan">
+          </div>
+          <div class="field full">
+            <label for="afProblem">Apni health samasya detail mein likhein *</label>
+            <textarea id="afProblem" name="samasya" placeholder="Jaise: Meri kamar ke neeche ke hisse mein dard rehta hai, zyada der baithne par badh jata hai…"></textarea>
+          </div>
+          <div class="field">
+            <label for="afSince">Ye samasya kab se hai?</label>
+            <select id="afSince" name="kabse">
+              <option value="">Chunein</option>
+              <option>1 hafte se kam</option>
+              <option>1–4 hafte</option>
+              <option>1–3 mahine</option>
+              <option>3–12 mahine</option>
+              <option>1 saal se zyada</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="afTime">Baat karne ka pasandeeda samay</label>
+            <select id="afTime" name="samay">
+              <option value="">Chunein</option>
+              <option>Subah</option>
+              <option>Dopahar</option>
+              <option>Shaam</option>
+              <option>Koi bhi samay</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="afMedicine">Koi dawa chal rahi hai kya? (hai to naam likhein)</label>
+            <input id="afMedicine" name="dawa" type="text" placeholder="Jaise: BP ki dawa roz subah, ya — Koi dawa nahi">
+          </div>
+        </div>
+        <div class="form-error" id="askError" role="alert"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-main">Message Taiyaar Karein</button>
+        </div>
+      </form>
+      <div class="msg-preview" id="msgPreview" aria-live="polite">
+        <h3>Aapka message taiyaar hai</h3>
+        <pre id="msgText"></pre>
+        <div class="send-btns">
+          <a class="btn-wa" id="sendWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp par Bhejein</a>
+          <a class="btn-mail" id="sendEmail" href="#">Email Karein</a>
+        </div>
+        <p class="dash-note" style="margin-top:12px">Button dabane par WhatsApp ya email app khulega —
+          wahan “Send” dabate hi aapka message Dr. Raj tak pahunch jayega.</p>
+      </div>
+      <div class="privacy-note">
+        <p><b>Privacy:</b> Aapki jaankari sirf Dr. Raj tak jayegi, website par save nahi hoti.</p>
+        <p>Ye form sirf salah ke liye hai — isse koi bimari pakki taur par nahi batayi ja sakti.
+          Sahi jaanch ke liye doctor se milna zaruri ho sakta hai.</p>
+      </div>
+      <div class="emergency" role="alert">Emergency: Tez dard, seene mein dard ya saans ki takleef ho to
+        form ka intezaar na karein — turant nazdeeki hospital jayein.</div>
+    </div>
+  </section>
+
+  <div class="safety" role="note">
+    <h2>Savdhani — pehle ye padhein</h2>
+    <ul>
+      <li>Ye page sirf <b>general jaankari</b> ke liye hai, ilaaj ka vikalp nahi hai.</li>
+      <li>Tez dard, purani bimari, haal ki surgery/chot, ya <b>garbhavastha</b> mein yoga shuru karne se pehle apne doctor se salah zarur lein.</li>
+      <li>Abhyas ke dauraan dard badhe, saans phoolne lage ya chakkar aaye to <b>turant ruk jayein</b>.</li>
+      <li>Khana khane ke turant baad asan na karein — kam se kam 2 ghante ka antar rakhein.</li>
+      <li>Har asan ke neeche di gayi “kisey nahi karna chahiye” wali jaankari dhyaan se padhein.</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="f-name">Dr. Raj Kumar Bajiya</p>
+    <p class="f-sub">B.N.Y.S. • Consultant Naturopathy Physician</p>
+    <div class="f-links">
+      <a href="https://itsdrraj.github.io/DrRaj/">Meri Website Dekhein</a>
+      <a href="https://itsdrraj.github.io/DrRaj/connect.html">Connect Menu — WhatsApp, Call, Instagram</a>
+    </div>
+    <p class="f-note">Roz thoda abhyas, sahi tareeke se — yahi sehat ki asli kunji hai. Apna khyaal rakhein.</p>
+  </div>
+</footer>
+
+<div class="sheet-back" id="sheetBack" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+"use strict";
+/* ================= Data =================
+   fig: [headX, headY, [polyline points...]] — saral rekha-chitra (inline SVG) */
+var POSES = [
+{id:"tadasana",hi:"Tadasana",en:"Mountain Pose — Pahad jaisi sthiti",level:"Aasan",time:"30–60 second",secs:45,
+ cats:["urja","buzurg"],keys:"khada santulan posture reedh lamba height subah",
+ benefit:"Shareer ka santulan aur posture sudharne mein madad mil sakti hai. Din ki shuruaat ke liye sabse saral asan.",
+ fig:[100,26,["100,38 100,78","100,46 82,66","100,46 118,66","100,78 92,116","100,78 108,116"]],
+ steps:["Seedhe khade ho jayein, dono pair saath rakhein, edi aur panje zameen par jamayein.","Haath shareer ke dono taraf rakhein, hatheli jaangh ki taraf.","Reedh ko lamba karein — jaise sir ke upar se koi halka sa kheench raha ho.","Kandhe neeche aur peeche rakhein, seena khula rakhein, thuddi halki si andar.","Aankhein saamne ek bindu par tikayein aur shaant khade rahein."],
+ breath:"Naak se dheere-dheere gehri saans lein aur chhodein. Har saans ke saath shareer aur lamba mehsoos karein.",
+ warn:"Chakkar aane ki samasya ho to deewar ke sahare karein. Ghutno ko zyada kas kar lock na karein."},
+
+{id:"vrikshasana",hi:"Vrikshasana",en:"Tree Pose — Ped jaisi sthiti",level:"Madhyam",time:"30 second har pair",secs:30,
+ cats:["urja","buzurg"],keys:"santulan balance pair ek taang focus dhyaan",
+ benefit:"Santulan, dhyaan (focus) aur pairon ki majbooti mein madad mil sakti hai.",
+ fig:[100,24,["100,36 100,76","100,44 100,14","100,44 88,20","100,44 112,20","100,76 100,116","100,76 76,92 94,98"]],
+ steps:["Tadasana mein khade hon, deewar ke paas khade hon to sahara milega.","Dahine pair ka talwa baayein jaangh ke andar ki taraf rakhein (ghutne par nahi).","Haath jodkar seene ke saamne rakhein, santulan bane to haath sir ke upar le jayein.","Saamne ek bindu par nazar tikayein.","30 second ruk kar dheere se pair neeche layein, phir dusre pair se karein."],
+ breath:"Saans aam rakhein, rokna nahi hai. Saans ke saath shareer ko sthir mehsoos karein.",
+ warn:"Ghutne ya takhne mein chot ho, ya chakkar aata ho to deewar ka sahara lein ya ye asan chhod dein."},
+
+{id:"trikonasana",hi:"Trikonasana",en:"Triangle Pose — Trikon sthiti",level:"Madhyam",time:"20–30 second har taraf",secs:30,
+ cats:["kamar","wajan","pet"],keys:"kamar side stretch jaangh pet kamar dard",
+ benefit:"Kamar ke side, jaangh aur reedh ko stretch milta hai; kamar ki akad mein aaram mil sakta hai.",
+ fig:[72,34,["84,44 108,74","84,44 66,18","84,44 96,72","108,74 78,116","108,74 140,116"]],
+ steps:["Pairon ko lagbhag 3 feet door rakhein, dahina panja bahar ki taraf ghumayein.","Dono haath kandhe ki unchai par side mein phailayein.","Saans chhodte hue kamar se dahine taraf jhukein, dahina haath pindli ya zameen ki taraf.","Baaya haath aasmaan ki taraf, nazar upar wale haath par (gardan mein dard ho to saamne dekhein).","Kuch saans ruk kar saans lete hue upar aayein, dusri taraf karein."],
+ breath:"Jhukte samay saans chhodein, rukne par aam saans lete rahein, upar aate samay saans lein.",
+ warn:"Kamar mein tez dard, slip disc ya gardan ki samasya ho to zyada na jhukein; doctor ki salah lein."},
+
+{id:"bhujangasana",hi:"Bhujangasana",en:"Cobra Pose — Naag sthiti",level:"Aasan",time:"20–30 second, 3 baar",secs:30,
+ cats:["kamar","gardan"],keys:"kamar dard reedh seena pet ke bal letkar back pain",
+ benefit:"Reedh aur kamar ko majbooti mil sakti hai, seena khulta hai. Zyada baithne walon ke liye upyogi.",
+ fig:[66,58,["76,66 112,102","76,66 84,102","84,102 84,114","112,102 168,114"]],
+ steps:["Pet ke bal letein, pair peeche seedhe, panje zameen par.","Hatheli kandho ke neeche rakhein, kohni shareer ke paas.","Saans lete hue sir aur seena dheere se upar uthayein, naabhi zameen par rahe.","Kandhe kaanon se door rakhein, nazar saamne ya halki upar.","Saans chhodte hue dheere se neeche aayein. 3 baar dohrayein."],
+ breath:"Uthte samay saans lein, rukne par aam saans, neeche aate samay saans chhodein.",
+ warn:"Garbhavastha, pet ki haal ki surgery, hernia ya kamar ke tez dard mein na karein."},
+
+{id:"setu",hi:"Setu Bandhasana",en:"Bridge Pose — Pul sthiti",level:"Aasan",time:"30–45 second, 3 baar",secs:40,
+ cats:["kamar","neend","buzurg"],keys:"kamar dard kulha glutes peeth letkar bridge",
+ benefit:"Kamar, kulhe aur jaangh ke peeche ke hisse ko majbooti mil sakti hai; kamar dard mein aaram mil sakta hai.",
+ fig:[44,100,["56,102 104,78","56,102 74,114","104,78 128,80 132,114","104,78 84,110"]],
+ steps:["Peeth ke bal letein, ghutne modein, pair kulho ki chaudaai par zameen par.","Haath shareer ke side mein, hatheli neeche.","Saans lete hue kulhe upar uthayein, jaangh aur seena ek seedh mein layein.","Thuddi halki andar, gardan par zor na dein.","30–45 second ruk kar saans chhodte hue dheere-dheere reedh neeche layein."],
+ breath:"Uthte samay saans lein, upar aam saans lete rahein, neeche aate samay saans chhodein.",
+ warn:"Gardan mein chot ya tez kamar dard ho to na karein. Garbhavastha mein doctor ki salah se hi karein."},
+
+{id:"marjariasana",hi:"Marjariasana (Billi-Gaay)",en:"Cat-Cow Pose",level:"Aasan",time:"1–2 minute, dheere-dheere",secs:60,
+ cats:["kamar","gardan","buzurg"],keys:"kamar dard reedh gardan akad subah cat cow",
+ benefit:"Reedh aur gardan ki akad door karne mein madad mil sakti hai. Subah uthkar karne ke liye bahut accha.",
+ fig:[52,62,["64,66 118,60","64,66 62,104","118,60 122,104","118,60 152,88"]],
+ steps:["Ghutno aur hatheliyon par aayein — kandhe hatheli ke upar, kulhe ghutno ke upar.","Saans lete hue pet neeche karein, sir halka upar (Gaay sthiti).","Saans chhodte hue peeth gol karein, thuddi seene ki taraf (Billi sthiti).","Saans ke saath dheere-dheere 8–10 baar aage-peeche karein.","Ghutno mein dard ho to neeche naram towel rakhein."],
+ breath:"Saans lena = pet neeche, sir upar. Saans chhodna = peeth gol. Saans aur harkat ek saath rakhein.",
+ warn:"Ghutne ya kalai mein tez dard ho to sahara lekar karein ya chhod dein."},
+
+{id:"balasana",hi:"Balasana",en:"Child's Pose — Bacche ki sthiti",level:"Aasan",time:"1–2 minute",secs:60,
+ cats:["neend","kamar","gardan"],keys:"aaram tanav neend kamar kandha relax",
+ benefit:"Shareer aur mann ko aaram milta hai; kamar aur kandho ka tanav kam ho sakta hai.",
+ fig:[140,96,["130,100 84,104","130,100 168,110","84,104 66,114","84,104 100,114"]],
+ steps:["Ghutno par baithein, bade panje mile hue, ghutne halke door rakhein.","Saans chhodte hue aage jhukein, maattha zameen ya takiye par rakhein.","Haath aage phailayein ya shareer ke side mein rakhein.","Shareer ko dheela chhod dein, kamar mein halka stretch mehsoos karein.","Uthte samay haathon ka sahara lekar dheere se baithein."],
+ breath:"Gehri, dheemi saans peeth ki taraf bhejne ki kalpana karein. Har saans chhodne par shareer aur dheela karein.",
+ warn:"Ghutne ki chot, garbhavastha ke baad ke mahino, ya dast/ulti ki sthiti mein na karein."},
+
+{id:"pawanmuktasana",hi:"Pawanmuktasana",en:"Wind-Relieving Pose — Gas mukti sthiti",level:"Aasan",time:"30 second har pair",secs:30,
+ cats:["pet","kamar","buzurg"],keys:"pet gas kabz pachan acidity letkar",
+ benefit:"Pet ki gas aur bhari-pan mein aaram mil sakta hai, pachan ko sahara mil sakta hai.",
+ fig:[46,96,["58,100 96,98","58,100 66,116","96,98 104,72 78,70 84,96","96,98 168,112"]],
+ steps:["Peeth ke bal letein, pair seedhe.","Saans chhodte hue dahina ghutna seene ki taraf layein, dono haathon se pakdein.","Sir zameen par rakhein (gardan theek ho to maattha ghutne ki taraf halka uthayein).","30 second rukein, phir pair badlein. Chahein to dono ghutne saath bhi la sakte hain."],
+ breath:"Ghutna laate samay saans chhodein, rukne par aam gehri saans lete rahein.",
+ warn:"Garbhavastha, pet ki surgery ya hernia mein na karein. Kamar mein tez dard ho to ek-ek pair hi karein."},
+
+{id:"vajrasana",hi:"Vajrasana",en:"Thunderbolt Pose — Ghutno par baithna",level:"Aasan",time:"2–5 minute",secs:120,
+ cats:["pet","buzurg"],keys:"pachan khana ke baad pet baithna ghutna",
+ benefit:"Khana khane ke baad baithne se pachan mein madad mil sakti hai. Dhyaan ke liye bhi acchi sthiti hai.",
+ fig:[100,30,["100,42 100,80","100,50 86,76 94,84","100,50 114,76 106,84","100,80 78,104 128,110","100,80 122,104 72,110"]],
+ steps:["Ghutno par baithein, pair peeche, bade panje mile hue, edi halki door.","Kulhe dono ediyon ke beech rakhein, reedh seedhi.","Haath jaangho par rakhein, kandhe dheele.","Khana khane ke baad 5 minute tak baithe reh sakte hain.","Pair sunn ho to sthiti badal lein, zabardasti na baithein."],
+ breath:"Aam, shaant saans. Pet ko dheela rakhein, saans ke saath pet halka phoolne-sikudne dein.",
+ warn:"Ghutne ya takhne mein dard/chot ho to na karein; neeche takiya rakhkar ya kursi par baithein."},
+
+{id:"paschimottanasana",hi:"Paschimottanasana",en:"Seated Forward Bend — Baithkar aage jhukna",level:"Madhyam",time:"30–60 second",secs:45,
+ cats:["pet","neend","kamar"],keys:"pet kamar peeche stretch baithkar jhukna kabz",
+ benefit:"Peeth, kamar aur pairon ke peeche stretch milta hai; pet ke angon ko halki malish jaisa asar mil sakta hai.",
+ fig:[66,44,["74,54 92,88","74,54 128,96","92,88 170,104","92,88 164,112"]],
+ steps:["Pair aage seedhe karke baithein, panje apni taraf kheenchein.","Saans lete hue reedh lambi karein, haath upar uthayein.","Saans chhodte hue kulho se aage jhukein, peeth seedhi rakhne ki koshish karein.","Haath pindli, takhne ya panje jahan aaram se pahunche wahan rakhein.","Zor na lagayein; jahan stretch aaramdayak ho wahi rukein."],
+ breath:"Har saans chhodne par halka sa aur aage jhukein. Saans rokna nahi hai.",
+ warn:"Slip disc, kamar ka tez dard, asthma ya garbhavastha mein na karein."},
+
+{id:"dhanurasana",hi:"Dhanurasana",en:"Bow Pose — Dhanush sthiti",level:"Kathin",time:"15–20 second, 2–3 baar",secs:20,
+ cats:["kamar","wajan","pet"],keys:"kamar peeth pet wajan dhanush",
+ benefit:"Peeth, kamar aur jaangh majboot ho sakti hai; seena khulta hai aur shareer mein urja aati hai.",
+ fig:[58,62,["70,66 104,92","70,66 118,52 142,66","104,92 140,66","104,92 150,104"]],
+ steps:["Pet ke bal letein, ghutne modein, haathon se takhne pakdein.","Saans lete hue seena aur jaangh zameen se uthayein, shareer dhanush jaisa bane.","Nazar saamne rakhein, gardan par zor na dein.","15–20 second ruk kar saans chhodte hue dheere se neeche aayein.","Beech mein Balasana karke aaram karein."],
+ breath:"Uthte samay saans lein, rukne par halki aam saans, neeche aate samay saans chhodein.",
+ warn:"Garbhavastha, hernia, pet/kamar ki surgery, tez kamar dard ya high BP mein na karein."},
+
+{id:"shalabhasana",hi:"Shalabhasana",en:"Locust Pose — Tiddi sthiti",level:"Madhyam",time:"15–20 second, 3 baar",secs:20,
+ cats:["kamar","wajan"],keys:"kamar peeth kulha majboot letkar",
+ benefit:"Kamar, kulhe aur peeth ke neeche ke hisse ko majbooti mil sakti hai.",
+ fig:[52,84,["64,88 104,100","64,88 40,104","104,100 168,72","104,100 162,84"]],
+ steps:["Pet ke bal letein, haath shareer ke side mein, hatheli neeche.","Saans lete hue ek pair seedha peeche uthayein, ghutna seedha rakhein.","Kulha zameen par tika rahe, shareer ek taraf jhuke nahi.","15–20 second ruk kar neeche layein, dusra pair karein.","Abhyas badhne par dono pair saath utha sakte hain."],
+ breath:"Pair uthate samay saans lein, rukne par aam saans, neeche laate samay saans chhodein.",
+ warn:"Kamar ka tez dard, garbhavastha ya pet ki surgery mein na karein."},
+
+{id:"naukasana",hi:"Naukasana",en:"Boat Pose — Naav sthiti",level:"Kathin",time:"15–30 second, 3 baar",secs:25,
+ cats:["pet","wajan"],keys:"pet core wajan naav abs",
+ benefit:"Pet ki manspeshiyon (core) ko majbooti mil sakti hai, santulan bhi sudhar sakta hai.",
+ fig:[78,52,["86,62 104,92","86,62 132,78","104,92 152,58","104,92 146,74"]],
+ steps:["Pair aage karke baithein, ghutne modein, haath peeche zameen par.","Halka peeche jhukein, reedh seedhi rakhein, seena khula.","Ek-ek karke pair uthayein; santulan bane to dono pair uthakar ghutne seedhe karein.","Haath pairon ke side mein aage phailayein.","Kamar gol ho ya dard ho to ghutne modkar aasan roop karein."],
+ breath:"Aam saans lete rahein, saans rokna nahi hai. Pet halka andar ki taraf rakhein.",
+ warn:"Kamar/gardan ka dard, garbhavastha, hernia ya haal ki pet surgery mein na karein."},
+
+{id:"gomukhasana",hi:"Gomukhasana",en:"Cow Face Pose — Gaay-mukh sthiti",level:"Madhyam",time:"30–60 second har taraf",secs:45,
+ cats:["gardan","kamar"],keys:"kandha gardan baanh kulha baithkar",
+ benefit:"Kandho, baanhon aur kulho ka tanav kam ho sakta hai; desk par kaam karne walon ke liye upyogi.",
+ fig:[100,30,["100,42 100,80","100,48 122,30 112,56","100,48 78,66 90,88","100,80 72,100 120,106","100,80 128,100 80,106"]],
+ steps:["Pair aage karke baithein. Dahina ghutna baayein ghutne ke upar rakhein, edi kulhe ke paas.","Dahina haath upar se peeche, baaya haath neeche se peeche — ungliyaan jodne ki koshish karein.","Na mile to towel pakadkar dono haathon ke beech rakhein.","Reedh seedhi, seena khula rakhein.","30–60 second ruk kar taraf badlein."],
+ breath:"Gehri saans lein; har saans chhodne par kandhe aur dheele karein.",
+ warn:"Kandhe ya ghutne mein chot/dard ho to zor na lagayein; towel wala aasan roop hi karein."},
+
+{id:"baddha",hi:"Baddha Konasana",en:"Butterfly Pose — Titli sthiti",level:"Aasan",time:"1–2 minute",secs:60,
+ cats:["pet","buzurg","neend"],keys:"kulha jaangh titli baithkar pet",
+ benefit:"Kulhe aur jaangh ke andar ke hisse ko stretch milta hai; baithkar karne wala aaramdayak asan hai.",
+ fig:[100,30,["100,42 100,80","100,50 84,84","100,50 116,84","100,80 64,102 98,108","100,80 136,102 102,108"]],
+ steps:["Baithkar dono pairon ke talwe aapas mein jodein, ghutne side mein khulein.","Haathon se panje pakdein, reedh seedhi rakhein.","Ghutno ko titli ke pankh ki tarah halke-halke upar-neeche karein.","Phir sthir hokar chahein to halka aage jhukein.","Ghutne zameen tak laane ki zabardasti na karein."],
+ breath:"Aam shaant saans. Saans chhodne par ghutne apne aap thoda aur khulne dein.",
+ warn:"Ghutne ya kulhe mein chot ho to ghutno ke neeche takiya rakhein."},
+
+{id:"supta-twist",hi:"Supta Matsyendrasana",en:"Supine Twist — Letkar kamar ghumana",level:"Aasan",time:"45–60 second har taraf",secs:50,
+ cats:["kamar","pet","neend"],keys:"kamar dard letkar twist pet pachan raat",
+ benefit:"Kamar aur reedh ka tanav kam ho sakta hai; raat ko sone se pehle karne par aaram mil sakta hai.",
+ fig:[44,92,["56,96 100,100","56,96 30,82","56,96 34,112","100,100 128,76 156,88","100,100 168,110"]],
+ steps:["Peeth ke bal letein, haath side mein kandhe ki seedh mein phailayein.","Dahina ghutna modkar baayein taraf zameen ki taraf layein.","Sir dahine taraf ghumayein (gardan mein dard ho to upar dekhein).","Dahina kandha zameen se chipkaye rakhne ki koshish karein, zor nahi.","45–60 second ruk kar beech mein aayein, dusri taraf karein."],
+ breath:"Gehri saans lein; har saans chhodne par shareer ko aur dheela chhod dein.",
+ warn:"Kamar ki gambhir samasya ya garbhavastha mein doctor ki salah ke bina na karein."},
+
+{id:"ardha",hi:"Ardha Matsyendrasana",en:"Half Spinal Twist — Baithkar aadha ghumav",level:"Madhyam",time:"30 second har taraf",secs:30,
+ cats:["kamar","pet"],keys:"reedh kamar pet baithkar twist pachan",
+ benefit:"Reedh mein lachilapan aa sakta hai aur pet ke angon ko halka dabav mil sakta hai.",
+ fig:[100,30,["100,42 100,80","100,50 74,72","100,50 128,66 118,88","100,80 70,102 124,108","100,80 126,92 104,110"]],
+ steps:["Pair aage karke baithein. Dahina pair modkar baayein ghutne ke bahar rakhein.","Baaya pair seedha rakhein ya modkar kulhe ke paas rakhein.","Saans lete hue reedh lambi karein, saans chhodte hue dahine taraf ghumein.","Baaya haath dahine ghutne par, dahina haath peeche zameen par.","30 second ruk kar dusri taraf karein."],
+ breath:"Reedh lambi karte samay saans lein, ghumte samay saans chhodein, rukne par aam saans.",
+ warn:"Slip disc, garbhavastha ya pet ki surgery mein na karein."},
+
+{id:"utkatasana",hi:"Utkatasana",en:"Chair Pose — Kursi sthiti",level:"Madhyam",time:"20–30 second, 3 baar",secs:30,
+ cats:["wajan","urja"],keys:"jaangh pair majboot wajan kursi khada",
+ benefit:"Jaangh, kulhe aur pair majboot ho sakte hain; shareer mein garmi aur urja aati hai.",
+ fig:[92,30,["98,42 112,72","98,42 84,14","98,42 112,14","112,72 96,96 98,116","112,72 112,96 114,116"]],
+ steps:["Pair saath karke khade hon, haath upar uthayein.","Saans chhodte hue ghutne modein, kulhe peeche-neeche le jayein — jaise kursi par baith rahe hon.","Ghutne panjo se aage na jayein, edi zameen par rakhein.","Reedh seedhi, seena khula, nazar saamne.","20–30 second ruk kar saans lete hue khade ho jayein."],
+ breath:"Neeche jaate samay saans chhodein, rukne par aam saans, upar aate samay saans lein.",
+ warn:"Ghutne ka tez dard, chakkar ya low BP ho to deewar ke sahare karein ya chhod dein."},
+
+{id:"virabhadrasana",hi:"Virabhadrasana (Veerabhadra)",en:"Warrior Pose — Yoddha sthiti",level:"Madhyam",time:"30 second har taraf",secs:30,
+ cats:["wajan","urja","gardan"],keys:"pair jaangh kandha majboot khada warrior",
+ benefit:"Pair, jaangh aur kandhe majboot ho sakte hain; aatm-vishwas aur santulan mein madad mil sakti hai.",
+ fig:[100,28,["100,40 100,72","100,48 62,48","100,48 138,48","100,72 74,88 72,116","100,72 132,116"]],
+ steps:["Pairon ko lagbhag 4 feet door rakhein, dahina panja bahar ghumayein.","Haath kandhe ki unchai par side mein phailayein.","Dahina ghutna modein, ghutna takhne ke upar rakhein, baaya pair seedha.","Nazar dahine haath ki taraf, kandhe dheele.","30 second ruk kar dusri taraf karein."],
+ breath:"Gehri, sthir saans lete rahein. Saans ke saath shareer ko majboot mehsoos karein.",
+ warn:"Ghutne/kulhe ki chot ya chakkar ki samasya ho to ghutna kam modein aur sahara lein."},
+
+{id:"adho",hi:"Adho Mukha Svanasana",en:"Downward Dog — Ulta V sthiti",level:"Madhyam",time:"30–60 second",secs:45,
+ cats:["gardan","kamar","urja"],keys:"kandha kamar peeche pair stretch subah",
+ benefit:"Poori peeth, kandhe aur pairon ke peeche stretch milta hai; subah ki akad door ho sakti hai.",
+ fig:[62,78,["72,84 112,58","72,84 52,114","112,58 140,114","112,58 128,114"]],
+ steps:["Ghutno aur hatheliyon par aayein, panje modkar kulhe upar-peeche uthayein.","Shareer ulta ‘V’ jaisa bane, haath aur peeth ek seedh mein.","Ghutne halke mode rakh sakte hain; edi zameen ki taraf dabayein, zabardasti nahi.","Sir baanhon ke beech dheela rakhein, gardan par zor na dein.","30–60 second ruk kar ghutno par wapas aayein."],
+ breath:"Gehri saans lein; saans chhodne par kulhe aur upar-peeche mehsoos karein.",
+ warn:"Kalai/kandhe ki chot, high BP, aankhon ki samasya ya garbhavastha ke baad ke mahino mein na karein."},
+
+{id:"shavasana",hi:"Shavasana",en:"Corpse Pose — Poora aaram",level:"Aasan",time:"3–10 minute",secs:180,
+ cats:["neend","buzurg"],keys:"aaram neend tanav relax letkar dhyaan",
+ benefit:"Shareer aur mann ko gehra aaram milta hai. Har abhyas ke ant mein aur sone se pehle upyogi.",
+ fig:[40,98,["52,100 118,102","52,100 36,112","118,102 172,108","118,102 166,116"]],
+ steps:["Peeth ke bal letein, pair halke door, panje bahar ki taraf dheele.","Haath shareer se thoda door, hatheli upar ki taraf.","Aankhein band karein, poora shareer dheela chhod dein.","Saans ko aam chalne dein, shareer ke har hisse ko aaram mehsoos karayein.","Uthte samay pehle karvat lein, phir haathon ke sahare baithein."],
+ breath:"Saans par koi zor nahi — jaise aati hai waise aane dein. Mann bhatke to dhyaan saans par wapas layein.",
+ warn:"Kamar dard ho to ghutno ke neeche takiya rakhein. Garbhavastha mein baayein karvat letein."},
+
+{id:"anulom",hi:"Anulom Vilom",en:"Alternate Nostril Breathing — Naadi shodhan",level:"Aasan",time:"3–5 minute",secs:180,
+ cats:["neend","buzurg","gardan"],keys:"saans pranayam tanav neend mann shaant bp",
+ benefit:"Mann shaant karne aur tanav kam karne mein madad mil sakti hai. Roz ka sabse saral pranayam.",
+ fig:[100,30,["100,42 100,80","100,48 122,40 108,34","100,48 82,76 92,84","100,80 68,102 118,108","100,80 132,102 82,108"]],
+ steps:["Reedh seedhi karke aaram se baithein, baaya haath ghutne par.","Dahine angoothe se dahina nathuna band karke baayein se saans lein.","Phir ungli se baaya nathuna band karke dahine se saans chhodein.","Dahine se hi saans lein, phir baayein se chhodein — ye ek chakr hua.","3–5 minute dheere-dheere karein, saans rokna nahi hai."],
+ breath:"Saans halki, bina awaaz aur bina zor ke. Ginti ka dabav na rakhein, aaramdayak lay rakhein.",
+ warn:"Sardi-jukam mein naak band ho to na karein. Chakkar aaye to ruk jayein."},
+
+{id:"bhramari",hi:"Bhramari Pranayam",en:"Bee Breath — Bhanvre jaisi goonj",level:"Aasan",time:"2–3 minute, 5–7 baar",secs:120,
+ cats:["neend","gardan"],keys:"saans pranayam tanav neend sir dard mann",
+ benefit:"Mann ko shaanti mil sakti hai aur tanav kam mehsoos ho sakta hai. Sone se pehle accha lagta hai.",
+ fig:[100,30,["100,42 100,80","100,48 80,36 86,30","100,48 120,36 114,30","100,80 68,102 118,108","100,80 132,102 82,108"]],
+ steps:["Reedh seedhi karke baithein, aankhein band karein.","Dono kaanon ko ungliyon se halke se band karein (zor se dabana nahi).","Naak se gehri saans lein.","Saans chhodte hue munh band karke ‘mmm’ ki goonj wali awaaz nikalein.","5–7 baar karein, phir kuch der shaant baithein."],
+ breath:"Saans chhodna lamba aur dheema rakhein; goonj ko sir ke andar mehsoos karein.",
+ warn:"Kaan mein dard/sankraman ho to ungli kaan par na rakhein. Chakkar aaye to ruk jayein."},
+
+{id:"kapalbhati",hi:"Kapalbhati",en:"Skull-Shining Breath — Tez saans kriya",level:"Madhyam",time:"1 minute se shuru karein",secs:60,
+ cats:["pet","wajan","urja"],keys:"pet saans kriya wajan subah urja",
+ benefit:"Pet ke hisse ko sakriyata milti hai aur subah shareer mein taazgi mehsoos ho sakti hai.",
+ fig:[100,30,["100,42 100,80","100,50 80,74 90,84","100,50 120,74 110,84","100,80 68,102 118,108","100,80 132,102 82,108"]],
+ steps:["Reedh seedhi karke baithein, haath ghutno par.","Naak se saans andar lein, phir pet ko andar kheench kar chhoti tez saans bahar nikalein.","Saans andar apne aap aane dein — zor sirf bahar nikalne par dein.","Pehle dheere, 1 minute karein. Beech mein aam saans lekar aaram karein.","Khali pet, subah karna sabse accha hai."],
+ breath:"Lay sthir rakhein, kandhe aur chehra dheela. Tez karne ki hod na lagayein.",
+ warn:"SAKHT SAVDHANI: Garbhavastha, high BP, hriday rog, hernia, pet ki surgery, mahavari ke tez dino ya chakkar ki samasya mein bilkul na karein. Dard/chakkar aaye to turant rokein."},
+
+{id:"surya",hi:"Surya Namaskar",en:"Sun Salutation — 12 sthitiyon ka kram",level:"Madhyam",time:"5–10 minute, 4–6 chakr",secs:300,
+ cats:["urja","wajan","kamar"],keys:"subah poora shareer vyayam urja wajan namaskar",
+ benefit:"Poore shareer ka vyayam ek saath ho jata hai; subah ki urja aur lachilepan mein madad mil sakti hai.",
+ fig:[100,22,["100,34 100,76","100,42 82,12","100,42 118,12","100,76 90,116","100,76 110,116"]],
+ steps:["Pranamasana: khade hokar haath jodein. Hastauttanasana: haath upar, halka peeche jhukein.","Hastapadasana: aage jhukkar haath zameen ki taraf. Ashwa Sanchalanasana: ek pair peeche, ghutna zameen par, nazar upar.","Dandasana (plank) phir Ashtanga Namaskar: ghutne, seena, thuddi zameen par. Bhujangasana: seena uthayein.","Adho Mukha Svanasana (ulta V), phir Ashwa Sanchalanasana dusre pair se aage.","Aage jhukein, phir haath upar uthakar peeche jhukein, ant mein Pranamasana. Ye ek chakr hua.","Shuruaat 2–4 chakr se karein, dheere-dheere badhayein."],
+ breath:"Har sthiti ke saath saans jodein — upar uthte/peeche jhukte samay saans lein, aage jhukte samay saans chhodein.",
+ warn:"Kamar/ghutne ka tez dard, garbhavastha, high BP ya hriday rog mein doctor ki salah ke bina na karein. Tez gati se shuruaat na karein."}
+];
+
+var CATS = [
+ {id:"sab",label:"Sab"},
+ {id:"kamar",label:"Kamar Dard"},
+ {id:"gardan",label:"Gardan-Kandha"},
+ {id:"pet",label:"Pet / Pachan"},
+ {id:"wajan",label:"Wajan"},
+ {id:"neend",label:"Neend / Tanav"},
+ {id:"urja",label:"Subah ki Urja"},
+ {id:"buzurg",label:"Buzurgon ke liye"},
+ {id:"fav",label:"♥ Mere Pasandeeda"}
+];
+
+var ROUTINES = [
+ {name:"10-Minute Subah Routine",meta:"Subah uthkar • Taazgi aur urja ke liye",mins:10,
+  items:[["anulom","2 minute"],["marjariasana","1 minute"],["tadasana","1 minute"],["surya","4 minute (2–4 chakr)"],["vrikshasana","1 minute"],["shavasana","1 minute"]]},
+ {name:"Kamar Dard Routine",meta:"Halki akad aur kamar ke aaram ke liye • Dard tez ho to pehle doctor ko dikhayein",mins:12,
+  items:[["marjariasana","2 minute"],["bhujangasana","3 baar × 20 second"],["setu","3 baar × 40 second"],["pawanmuktasana","1 minute"],["supta-twist","2 minute (dono taraf)"],["balasana","2 minute"],["shavasana","2 minute"]]},
+ {name:"Raat ko Neend Routine",meta:"Sone se 30 minute pehle • Mann aur shareer shaant karein",mins:13,
+  items:[["balasana","2 minute"],["supta-twist","2 minute (dono taraf)"],["baddha","1 minute"],["anulom","3 minute"],["bhramari","2 minute"],["shavasana","3 minute"]]},
+ {name:"Desk Workers Routine",meta:"Kursi par zyada baithne walon ke liye • Gardan, kandha aur kamar ke liye",mins:9,
+  items:[["tadasana","1 minute"],["gomukhasana","2 minute (dono taraf)"],["virabhadrasana","2 minute (dono taraf)"],["marjariasana","1 minute"],["adho","1 minute"],["anulom","2 minute"]]}
+];
+
+/* ================= Helpers ================= */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function poseById(id){for(var i=0;i<POSES.length;i++)if(POSES[i].id===id)return POSES[i];return null;}
+
+function figSVG(p,big){
+  var f=p.fig, lines="";
+  for(var i=0;i<f[2].length;i++){
+    lines+='<polyline points="'+f[2][i]+'" fill="none" stroke="#10503c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  return '<svg viewBox="0 0 200 132" role="img" aria-label="'+esc(p.hi)+' ki sthiti ka chitra">'
+    +'<circle cx="172" cy="24" r="11" fill="#e3c565" opacity="0.85"/>'
+    +'<circle cx="172" cy="24" r="17" fill="none" stroke="#c9a227" stroke-width="1.6" opacity="0.55"/>'
+    +'<ellipse cx="100" cy="120" rx="82" ry="7" fill="#c9a227" opacity="0.35"/>'
+    +'<rect x="22" y="115" width="156" height="5" rx="2.5" fill="#10503c" opacity="0.55"/>'
+    +lines
+    +'<circle cx="'+f[0]+'" cy="'+f[1]+'" r="10" fill="#f2c894" stroke="#10503c" stroke-width="3"/>'
+    +'</svg>';
+}
+
+/* ================= Favourites ================= */
+var FAV_KEY="dr-raj-yoga-favourites";
+var favs={};
+try{
+  var saved=JSON.parse(localStorage.getItem(FAV_KEY)||"[]");
+  if(Array.isArray(saved))saved.forEach(function(id){favs[id]=true;});
+}catch(e){favs={};}
+function saveFavs(){
+  try{localStorage.setItem(FAV_KEY,JSON.stringify(Object.keys(favs)));}catch(e){}
+}
+function toggleFav(id){
+  if(favs[id])delete favs[id];else favs[id]=true;
+  saveFavs();render();renderDashboard();
+  if(openId===id)fillSheet(poseById(id));
+}
+
+/* ================= Search + filter ================= */
+var activeCat="sab", query="";
+function matches(p){
+  if(activeCat==="fav"&&!favs[p.id])return false;
+  if(activeCat!=="sab"&&activeCat!=="fav"&&p.cats.indexOf(activeCat)===-1)return false;
+  if(!query)return true;
+  var hay=(p.hi+" "+p.en+" "+p.benefit+" "+p.keys+" "+p.level).toLowerCase();
+  return query.toLowerCase().split(/\s+/).every(function(w){return hay.indexOf(w)!==-1;});
+}
+function levelClass(l){return l==="Aasan"?"level-asan":(l==="Madhyam"?"level-madhyam":"level-kathin");}
+
+function cardHTML(p){
+  var on=!!favs[p.id];
+  return '<article class="card">'
+    +'<div class="art">'+figSVG(p)
+    +'<button type="button" class="fav-btn'+(on?" on":"")+'" data-fav="'+p.id+'" aria-pressed="'+on+'" aria-label="'+esc(p.hi)+' ko pasandeeda mein '+(on?"se hatayein":"jodein")+'">'+(on?"♥":"♡")+'</button>'
+    +'</div><div class="body">'
+    +'<h3>'+esc(p.hi)+'</h3><div class="eng">'+esc(p.en)+'</div>'
+    +'<div class="badges"><span class="badge '+levelClass(p.level)+'">'+esc(p.level)+'</span>'
+    +'<span class="badge">⏱ '+esc(p.time)+'</span></div>'
+    +'<p class="benefit">'+esc(p.benefit)+'</p>'
+    +'<button type="button" class="open-btn" data-open="'+p.id+'">Step-by-Step Guide Dekhein →</button>'
+    +'</div></article>';
+}
+
+function render(){
+  var list=POSES.filter(matches);
+  $("grid").innerHTML=list.map(cardHTML).join("");
+  $("empty").hidden=list.length>0;
+  $("grid").style.display=list.length?"":"none";
+  var catLabel="";CATS.forEach(function(c){if(c.id===activeCat)catLabel=c.label;});
+  $("resultCount").textContent=list.length+" asan dikh rahe hain"
+    +(activeCat!=="sab"?" • "+catLabel:"")
+    +(query?' • "'+query+'" ke liye':"");
+  var chips=$("chips").children;
+  for(var i=0;i<chips.length;i++)
+    chips[i].setAttribute("aria-pressed",chips[i].getAttribute("data-cat")===activeCat?"true":"false");
+}
+
+function buildChips(){
+  $("chips").innerHTML=CATS.map(function(c){
+    var label=c.id==="fav"?'<span class="heart">♥</span> Mere Pasandeeda':esc(c.label);
+    return '<button type="button" class="chip" data-cat="'+c.id+'" aria-pressed="false">'+label+'</button>';
+  }).join("");
+  $("chips").addEventListener("click",function(e){
+    var b=e.target.closest("[data-cat]");if(!b)return;
+    activeCat=b.getAttribute("data-cat");render();
+  });
+}
+
+/* ================= Detail sheet ================= */
+var openId=null,lastFocus=null;
+function fillSheet(p){
+  var on=!!favs[p.id];
+  $("sheet").innerHTML=
+    '<div class="art">'+figSVG(p,true)
+    +'<button type="button" class="sheet-close" id="sheetClose" aria-label="Band karein">✕</button></div>'
+    +'<div class="inner"><h2 id="sheetTitle">'+esc(p.hi)+'</h2><p class="eng">'+esc(p.en)+'</p>'
+    +'<div class="badges"><span class="badge '+levelClass(p.level)+'">'+esc(p.level)+'</span>'
+    +'<span class="badge">⏱ '+esc(p.time)+'</span></div>'
+    +'<h4>Fayde</h4><p>'+esc(p.benefit)+'</p>'
+    +'<h4>Kaise karein — step by step</h4><ol class="steps">'
+    +p.steps.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ol>"
+    +'<h4>Saans ka tareeka</h4><p>'+esc(p.breath)+'</p>'
+    +'<h4>Kisey nahi karna chahiye — savdhani</h4><p class="warn">'+esc(p.warn)+'</p>'
+    +'<div class="sheet-actions">'
+    +'<button type="button" class="open-btn" id="sheetTimer">⏱ Timer lagakar abhyas karein ('+p.secs+' second)</button>'
+    +'<button type="button" class="fav-wide'+(on?" on":"")+'" id="sheetFav" aria-pressed="'+on+'">'+(on?"♥ Pasandeeda hai":"♡ Pasandeeda banayein")+'</button>'
+    +'</div></div>';
+  $("sheetClose").addEventListener("click",closeSheet);
+  $("sheetFav").addEventListener("click",function(){toggleFav(p.id);});
+  $("sheetTimer").addEventListener("click",function(){
+    closeSheet();setTimer(p.secs,p.hi+" — abhyas karein");
+    document.getElementById("timer").scrollIntoView({behavior:"smooth"});
+  });
+}
+function openSheet(id){
+  var p=poseById(id);if(!p)return;
+  openId=id;lastFocus=document.activeElement;
+  fillSheet(p);
+  $("sheetBack").classList.add("open");
+  document.body.style.overflow="hidden";
+  $("sheet").scrollTop=0;
+  var c=$("sheetClose");if(c)c.focus();
+}
+function closeSheet(){
+  openId=null;
+  $("sheetBack").classList.remove("open");
+  document.body.style.overflow="";
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+$("sheetBack").addEventListener("click",function(e){if(e.target===this)closeSheet();});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&openId)closeSheet();
+});
+document.addEventListener("click",function(e){
+  var fav=e.target.closest("[data-fav]");
+  if(fav){toggleFav(fav.getAttribute("data-fav"));return;}
+  var op=e.target.closest("[data-open]");
+  if(op){openSheet(op.getAttribute("data-open"));}
+});
+
+/* ================= Search wiring ================= */
+$("search").addEventListener("input",function(){
+  query=this.value.trim();
+  $("clearSearch").classList.toggle("show",!!query);
+  render();
+});
+$("clearSearch").addEventListener("click",function(){
+  $("search").value="";query="";
+  this.classList.remove("show");render();$("search").focus();
+});
+$("resetFilters").addEventListener("click",function(){
+  $("search").value="";query="";activeCat="sab";
+  $("clearSearch").classList.remove("show");render();
+});
+
+/* ================= Routines ================= */
+function buildRoutines(){
+  $("routineGrid").innerHTML=ROUTINES.map(function(r,ri){
+    var lis=r.items.map(function(it){
+      var p=poseById(it[0]);
+      return '<li><button type="button" data-open="'+p.id+'">'+esc(p.hi)+'</button> <span>— '+esc(it[1])+'</span></li>';
+    }).join("");
+    return '<article class="routine"><h3>'+esc(r.name)+'</h3>'
+      +'<p class="r-meta">'+esc(r.meta)+'</p><ol>'+lis+'</ol>'
+      +'<button type="button" class="r-start" data-routine="'+ri+'">⏱ '+r.mins+' minute ka timer lagakar shuru karein</button></article>';
+  }).join("");
+  $("routineGrid").addEventListener("click",function(e){
+    var b=e.target.closest("[data-routine]");if(!b)return;
+    var r=ROUTINES[+b.getAttribute("data-routine")];
+    setTimer(r.mins*60,r.name+" chal raha hai");
+    document.getElementById("timer").scrollIntoView({behavior:"smooth"});
+    startTimer();
+  });
+}
+
+/* ================= Aaj ka abhyas ================= */
+function buildToday(){
+  var now=new Date();
+  var dayNum=Math.floor((now-new Date(now.getFullYear(),0,0))/86400000);
+  var p=POSES[dayNum%POSES.length];
+  $("todayBox").innerHTML='<div><div class="t-label">Aaj ka Abhyas</div>'
+    +'<div class="t-name">'+esc(p.hi)+'</div><p>'+esc(p.benefit)+'</p></div>'
+    +'<button type="button" data-open="'+p.id+'">Aaj ye karein →</button>';
+}
+
+/* ================= Timer ================= */
+var PRESETS=[[30,"30 second"],[60,"1 minute"],[120,"2 minute"],[300,"5 minute"],[600,"10 minute"]];
+var total=60,left=60,tickId=null,endAt=0,audioCtx=null;
+var CIRC=2*Math.PI*92;
+$("ringFg").style.strokeDasharray=CIRC;
+function fmt(s){s=Math.max(0,Math.ceil(s));
+  return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function paintTimer(){
+  $("ringTime").textContent=fmt(left);
+  $("ringFg").style.strokeDashoffset=total?CIRC*(1-left/total):0;
+  var ps=$("presets").children;
+  for(var i=0;i<ps.length;i++)
+    ps[i].setAttribute("aria-pressed",+ps[i].getAttribute("data-secs")===total?"true":"false");
+}
+function setTimer(secs,label){
+  stopTick();total=secs;left=secs;
+  $("ringLabel").textContent=label||"Samay chunein aur shuru karein";
+  $("doneMsg").classList.remove("show");
+  $("timerToggle").textContent="▶ Shuru karein";
+  paintTimer();
+}
+function stopTick(){if(tickId){clearInterval(tickId);tickId=null;}}
+function beep(){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    [0,0.45,0.9].forEach(function(off){
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="sine";o.frequency.value=880;
+      g.gain.setValueAtTime(0.0001,audioCtx.currentTime+off);
+      g.gain.exponentialRampToValueAtTime(0.25,audioCtx.currentTime+off+0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+off+0.4);
+      o.connect(g);g.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime+off);o.stop(audioCtx.currentTime+off+0.45);
+    });
+    if(navigator.vibrate)navigator.vibrate([200,100,200]);
+  }catch(e){}
+}
+function startTimer(){
+  if(left<=0)left=total;
+  endAt=Date.now()+left*1000;
+  $("doneMsg").classList.remove("show");
+  $("timerToggle").textContent="⏸ Rokein (Pause)";
+  stopTick();
+  tickId=setInterval(function(){
+    left=(endAt-Date.now())/1000;
+    if(left<=0){
+      left=0;stopTick();paintTimer();
+      $("timerToggle").textContent="▶ Phir se shuru karein";
+      $("ringLabel").textContent="Samay pura ho gaya";
+      $("doneMsg").classList.add("show");
+      beep();return;
+    }
+    paintTimer();
+  },200);
+}
+$("timerToggle").addEventListener("click",function(){
+  if(tickId){ /* pause */
+    left=Math.max(0,(endAt-Date.now())/1000);
+    stopTick();paintTimer();
+    this.textContent="▶ Aage badhayein";
+  }else startTimer();
+});
+$("timerReset").addEventListener("click",function(){setTimer(total);});
+function buildPresets(){
+  $("presets").innerHTML=PRESETS.map(function(pr){
+    return '<button type="button" class="preset" data-secs="'+pr[0]+'" aria-pressed="false">'+pr[1]+'</button>';
+  }).join("");
+  $("presets").addEventListener("click",function(e){
+    var b=e.target.closest("[data-secs]");if(!b)return;
+    setTimer(+b.getAttribute("data-secs"));
+  });
+}
+
+/* ================= Profile + Dashboard + Ask Doctor ================= */
+var PROFILE_KEY="dr-raj-yoga-profile";
+var PRACTICE_KEY="dr-raj-yoga-practice";
+var ISSUES=["Kamar dard","Gardan-kandha dard","Pet / pachan","Wajan zyada","Wajan kam",
+  "Neend / tanav","BP","Sugar","Thyroid","Ghutne dard","Koi nahi"];
+var GOALS=["Wajan kam karna","Dard kam karna","Neend acchi karna","Urja badhana","Lacheelapan badhana"];
+var SUGGEST={
+ "Kamar dard":["marjariasana","bhujangasana","setu","supta-twist","balasana","pawanmuktasana"],
+ "Gardan-kandha dard":["gomukhasana","marjariasana","adho","balasana","bhramari"],
+ "Pet / pachan":["pawanmuktasana","vajrasana","ardha","paschimottanasana","supta-twist","baddha"],
+ "Wajan zyada":["surya","virabhadrasana","utkatasana","trikonasana","naukasana","kapalbhati"],
+ "Wajan kam":["vajrasana","setu","virabhadrasana","tadasana","anulom","shavasana"],
+ "Neend / tanav":["balasana","anulom","bhramari","shavasana","supta-twist","baddha"],
+ "BP":["anulom","bhramari","shavasana","balasana","vajrasana","tadasana"],
+ "Sugar":["trikonasana","virabhadrasana","setu","vajrasana","anulom","marjariasana"],
+ "Thyroid":["anulom","bhramari","setu","balasana","gomukhasana","shavasana"],
+ "Ghutne dard":["setu","supta-twist","pawanmuktasana","tadasana","anulom","shavasana"],
+ "Koi nahi":["surya","tadasana","vrikshasana","trikonasana","anulom","shavasana"]
+};
+var GOAL_SUGGEST={
+ "Wajan kam karna":SUGGEST["Wajan zyada"],
+ "Dard kam karna":["marjariasana","setu","balasana","supta-twist","gomukhasana"],
+ "Neend acchi karna":SUGGEST["Neend / tanav"],
+ "Urja badhana":["surya","tadasana","virabhadrasana","utkatasana","kapalbhati"],
+ "Lacheelapan badhana":["trikonasana","paschimottanasana","baddha","adho","ardha"]
+};
+var BP_AVOID=["kapalbhati","surya","dhanurasana","naukasana","adho"];
+var DEFAULT_CHECK=["anulom","marjariasana","tadasana","balasana","shavasana"];
+
+var profile=null;
+try{profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"null");}catch(e){profile=null;}
+var practice={};
+try{practice=JSON.parse(localStorage.getItem(PRACTICE_KEY)||"{}")||{};}catch(e){practice={};}
+var pfIssueSel={},pfGoalSel="";
+
+function store(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+function dateKey(d){
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function todayKey(){return dateKey(new Date());}
+function validMobile(v){
+  var d=String(v||"").replace(/\D/g,"");
+  if(d.length===12&&d.indexOf("91")===0)d=d.slice(2);
+  if(d.length===11&&d.charAt(0)==="0")d=d.slice(1);
+  return d.length===10;
+}
+function bmiOf(p){
+  if(!p||!p.wajan||!p.lambai)return null;
+  var m=p.lambai/100;return p.wajan/(m*m);
+}
+function bmiCat(b){
+  if(b<18.5)return{label:"Kam",note:"Aapka wajan lambai ke hisaab se kam taraf hai. Santulit khana aur halka majbooti wala abhyas faydemand ho sakta hai. Wajan bina wajah ghat raha ho to doctor ko zarur dikhayein."};
+  if(b<25)return{label:"Normal",note:"Aapka wajan lambai ke hisaab se theek range mein hai. Roz ka halka abhyas aur santulit khana ise banaye rakhne mein madad karega."};
+  if(b<30)return{label:"Zyada",note:"Aapka wajan lambai ke hisaab se thoda zyada taraf hai. Ghabrayein nahi — roz 20–30 minute chalna, halka yoga aur khane mein mithaas/tale hue ki kami se dheere-dheere sudhaar ho sakta hai."};
+  return{label:"Bahut zyada",note:"Aapka wajan lambai ke hisaab se kaafi zyada taraf hai. Halke abhyas se shuruaat karein, ghutno par zor wale asan na karein, aur ek baar doctor se salah lekar apne liye sahi plan banwayein."};
+}
+function suggestedPoses(){
+  var ids=[],seen={};
+  function add(list){(list||[]).forEach(function(id){
+    if(!seen[id]&&poseById(id)){seen[id]=true;ids.push(id);}});}
+  if(profile&&profile.issues&&profile.issues.length){
+    profile.issues.forEach(function(i){add(SUGGEST[i]);});
+  }else if(profile&&profile.goal&&GOAL_SUGGEST[profile.goal]){
+    add(GOAL_SUGGEST[profile.goal]);
+  }else{
+    add(DEFAULT_CHECK);add(SUGGEST["Koi nahi"]);
+  }
+  if(profile&&profile.issues&&profile.issues.indexOf("BP")!==-1){
+    ids=ids.filter(function(id){return BP_AVOID.indexOf(id)===-1;});
+  }
+  return ids.slice(0,6).map(poseById);
+}
+function practiceStats(){
+  var weekDays=0,weekTotal=0,i,d,k;
+  for(i=0;i<7;i++){
+    d=new Date();d.setDate(d.getDate()-i);k=dateKey(d);
+    if(practice[k]&&practice[k].length){weekDays++;weekTotal+=practice[k].length;}
+  }
+  var streak=0;d=new Date();
+  if(!practice[dateKey(d)]||!practice[dateKey(d)].length)d.setDate(d.getDate()-1);
+  while(practice[dateKey(d)]&&practice[dateKey(d)].length){
+    streak++;d.setDate(d.getDate()-1);
+  }
+  return{weekDays:weekDays,weekTotal:weekTotal,streak:streak};
+}
+
+/* ---------- Profile form ---------- */
+function buildPickChips(){
+  $("pfIssues").innerHTML=ISSUES.map(function(i){
+    return '<button type="button" class="pick" data-issue="'+esc(i)+'" aria-pressed="false">'+esc(i)+'</button>';
+  }).join("");
+  $("pfGoal").innerHTML=GOALS.map(function(g){
+    return '<button type="button" class="pick" data-goal="'+esc(g)+'" aria-pressed="false">'+esc(g)+'</button>';
+  }).join("");
+  $("pfIssues").addEventListener("click",function(e){
+    var b=e.target.closest("[data-issue]");if(!b)return;
+    var v=b.getAttribute("data-issue");
+    if(v==="Koi nahi"){pfIssueSel=pfIssueSel[v]?{}:{"Koi nahi":true};}
+    else{
+      delete pfIssueSel["Koi nahi"];
+      if(pfIssueSel[v])delete pfIssueSel[v];else pfIssueSel[v]=true;
+    }
+    paintPickChips();
+  });
+  $("pfGoal").addEventListener("click",function(e){
+    var b=e.target.closest("[data-goal]");if(!b)return;
+    var v=b.getAttribute("data-goal");
+    pfGoalSel=(pfGoalSel===v)?"":v;
+    paintPickChips();
+  });
+}
+function paintPickChips(){
+  var i,els=$("pfIssues").children;
+  for(i=0;i<els.length;i++)
+    els[i].setAttribute("aria-pressed",pfIssueSel[els[i].getAttribute("data-issue")]?"true":"false");
+  els=$("pfGoal").children;
+  for(i=0;i<els.length;i++)
+    els[i].setAttribute("aria-pressed",pfGoalSel===els[i].getAttribute("data-goal")?"true":"false");
+}
+function fillProfileForm(p){
+  p=p||{};
+  $("pfName").value=p.naam||"";$("pfAge").value=p.umar||"";
+  $("pfGender").value=p.ling||"";$("pfMobile").value=p.mobile||"";
+  $("pfWeight").value=p.wajan||"";$("pfHeight").value=p.lambai||"";
+  pfIssueSel={};(p.issues||[]).forEach(function(i){pfIssueSel[i]=true;});
+  pfGoalSel=p.goal||"";paintPickChips();
+  ["pfName","pfAge","pfMobile","pfWeight","pfHeight"].forEach(function(id){
+    $(id).removeAttribute("aria-invalid");});
+  $("profileError").className="form-error";$("profileOk").className="form-ok";
+}
+function showProfileView(savedMsg){
+  var has=!!profile;
+  $("profileView").hidden=!has;
+  $("profileForm").hidden=has;
+  if(!has){fillProfileForm(null);return;}
+  $("profileAvatar").textContent=(profile.naam||"R").trim().charAt(0).toUpperCase();
+  $("profileViewName").textContent=profile.naam;
+  var meta=[profile.umar+" saal"];
+  if(profile.ling)meta.push(profile.ling);
+  meta.push(profile.wajan+" kg",profile.lambai+" cm");
+  if(profile.goal)meta.push("Goal: "+profile.goal);
+  $("profileViewMeta").textContent=meta.join(" • ");
+  $("profileViewIssues").innerHTML=(profile.issues||[]).map(function(i){
+    return '<span class="badge">'+esc(i)+'</span>';}).join("");
+  var ok=$("profileSavedOk");
+  ok.textContent=savedMsg||"";
+  ok.className="form-ok"+(savedMsg?" show":"");
+  var del=$("deleteProfileBtn");
+  del.textContent="Profile Delete Karein";del.removeAttribute("data-armed");
+}
+function prefillAsk(){
+  if(!profile)return;
+  if(!$("afName").value)$("afName").value=profile.naam||"";
+  if(!$("afAge").value)$("afAge").value=profile.umar||"";
+  if(!$("afMobile").value)$("afMobile").value=profile.mobile||"";
+}
+function wireProfile(){
+  buildPickChips();
+  $("profileForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var naam=$("pfName").value.trim(),umar=parseInt($("pfAge").value,10),
+      wajan=parseFloat($("pfWeight").value),lambai=parseFloat($("pfHeight").value),
+      mobile=$("pfMobile").value.trim(),errs=[],firstBad=null;
+    function bad(id,msg){errs.push(msg);$(id).setAttribute("aria-invalid","true");
+      if(!firstBad)firstBad=$(id);}
+    ["pfName","pfAge","pfMobile","pfWeight","pfHeight"].forEach(function(id){
+      $(id).removeAttribute("aria-invalid");});
+    if(!naam)bad("pfName","Apna naam likhein.");
+    if(!(umar>=3&&umar<=120))bad("pfAge","Sahi umar likhein (3 se 120 saal).");
+    if(!(wajan>=10&&wajan<=300))bad("pfWeight","Sahi wajan kg mein likhein.");
+    if(!(lambai>=80&&lambai<=250))bad("pfHeight","Sahi lambai cm mein likhein (jaise 170).");
+    if(mobile&&!validMobile(mobile))bad("pfMobile","Mobile number 10 ank ka likhein, ya khali chhod dein.");
+    var errBox=$("profileError");
+    if(errs.length){
+      errBox.textContent=errs.join(" ");errBox.className="form-error show";
+      if(firstBad)firstBad.focus();return;
+    }
+    errBox.className="form-error";
+    profile={naam:naam,umar:umar,ling:$("pfGender").value,wajan:wajan,lambai:lambai,
+      mobile:mobile,issues:Object.keys(pfIssueSel),goal:pfGoalSel};
+    store(PROFILE_KEY,profile);
+    showProfileView("Profile save ho gayi. Neeche dashboard mein aapka BMI aur sujhaye gaye asan dekhein.");
+    renderDashboard();prefillAsk();
+  });
+  $("editProfileBtn").addEventListener("click",function(){
+    fillProfileForm(profile);
+    $("profileView").hidden=true;$("profileForm").hidden=false;
+    $("cancelProfileBtn").hidden=false;
+    $("saveProfileBtn").textContent="Profile Update Karein";
+    $("pfName").focus();
+  });
+  $("cancelProfileBtn").addEventListener("click",function(){
+    $("cancelProfileBtn").hidden=true;
+    $("saveProfileBtn").textContent="Profile Save Karein";
+    showProfileView("");
+  });
+  $("deleteProfileBtn").addEventListener("click",function(){
+    if(!this.getAttribute("data-armed")){
+      this.setAttribute("data-armed","1");
+      this.textContent="Pakka delete karein? Phir se dabayein";
+      var btn=this;
+      setTimeout(function(){btn.removeAttribute("data-armed");
+        btn.textContent="Profile Delete Karein";},4000);
+      return;
+    }
+    profile=null;
+    try{localStorage.removeItem(PROFILE_KEY);}catch(e){}
+    $("cancelProfileBtn").hidden=true;
+    $("saveProfileBtn").textContent="Profile Save Karein";
+    showProfileView("");renderDashboard();
+  });
+  showProfileView("");
+}
+
+/* ---------- Dashboard ---------- */
+function renderDashboard(){
+  var panel=$("dashboardPanel");if(!panel)return;
+  var stats=practiceStats(),favCount=Object.keys(favs).length;
+  var poses=suggestedPoses();
+  var checkIds=poses.slice(0,5).map(function(p){return p.id;});
+  var doneToday=practice[todayKey()]||[];
+  var html="";
+  if(profile){
+    var meta=[profile.umar+" saal"];
+    if(profile.ling)meta.push(profile.ling);
+    meta.push(profile.wajan+" kg",profile.lambai+" cm");
+    if(profile.goal)meta.push("Goal: "+profile.goal);
+    html+='<div class="profile-summary"><div class="avatar" aria-hidden="true">'
+      +esc((profile.naam||"R").trim().charAt(0).toUpperCase())+'</div><div>'
+      +'<h3 style="margin:0;font-size:1.4rem">Namaste, '+esc(profile.naam)+'</h3>'
+      +'<p>'+esc(meta.join(" • "))+'</p></div></div>';
+    if(profile.issues&&profile.issues.length){
+      html+='<div class="issue-tags">'+profile.issues.map(function(i){
+        return '<span class="badge">'+esc(i)+'</span>';}).join("")+'</div>';
+    }
+    var b=bmiOf(profile);
+    if(b){
+      var cat=bmiCat(b),pct=Math.max(2,Math.min(98,(b-14)/26*100));
+      html+='<div class="bmi-box"><h3>Aapka BMI: '+b.toFixed(1)+' — '+cat.label+'</h3>'
+        +'<div class="bmi-bar"><i style="flex:4.5"></i><i style="flex:6.5"></i>'
+        +'<i style="flex:5"></i><i style="flex:10"></i>'
+        +'<span class="bmi-marker" style="left:'+pct+'%">'+b.toFixed(1)+'</span></div>'
+        +'<div class="bmi-labels"><span style="flex:4.5">Kam</span><span style="flex:6.5">Normal</span>'
+        +'<span style="flex:5">Zyada</span><span style="flex:10">Bahut zyada</span></div>'
+        +'<p>'+esc(cat.note)+'</p>'
+        +'<p>BMI sirf ek aam andaza hai, bimari ki jaanch nahi. Sahi salah ke liye doctor se baat karein.</p></div>';
+    }
+  }else{
+    html+='<p style="margin:0"><b>Abhi aapki profile nahi bani hai.</b> Upar '
+      +'<a href="#profile">Meri Profile</a> mein apni jaankari bharein — phir yahan aapka BMI aur '
+      +'aapki samasya ke hisaab se sujhaye gaye asan dikhenge. Tab tak roz ke aam asan neeche diye hain.</p>';
+  }
+  html+='<div class="dash-stats">'
+    +'<div class="stat-tile"><b>'+stats.streak+'</b><span>Din ki lagatar streak</span></div>'
+    +'<div class="stat-tile"><b>'+stats.weekDays+' / 7</b><span>Is hafte abhyas wale din</span></div>'
+    +'<div class="stat-tile"><b>'+stats.weekTotal+'</b><span>Is hafte pure kiye asan</span></div>'
+    +'<div class="stat-tile"><b>'+favCount+'</b><span>Mere pasandeeda asan</span></div></div>';
+  if(favCount){
+    html+='<div class="form-actions"><button type="button" class="btn-ghost" id="dashFavBtn">'
+      +'♥ Pasandeeda asan dekhein</button></div>';
+  }
+  html+='<h3 class="dash-sub">Aapke liye sujhaye gaye asan</h3>'
+    +'<p class="dash-note">'
+    +(profile&&profile.issues&&profile.issues.length
+      ?"Aapki chuni hui samasya ke hisaab se. Har asan ki savdhani padhkar hi abhyas karein."
+      :"Roz ke aam abhyas ke liye. Profile banane par ye aapki samasya ke hisaab se badal jayenge.")
+    +'</p>';
+  if(profile&&profile.issues&&profile.issues.some(function(i){
+      return["BP","Sugar","Thyroid"].indexOf(i)!==-1;})){
+    html+='<p class="dash-note"><b>Note:</b> BP, Sugar ya Thyroid mein yoga dawa ka vikalp nahi hai. '
+      +'Dawa band na karein aur abhyas shuru karne se pehle apne doctor se salah lein.</p>';
+  }
+  html+='<div class="suggest-grid">'+poses.map(function(p){
+    return '<div class="suggest"><h4>'+esc(p.hi)+'</h4>'
+      +'<div class="badges"><span class="badge '+levelClass(p.level)+'">'+esc(p.level)+'</span>'
+      +'<span class="badge">⏱ '+esc(p.time)+'</span></div>'
+      +'<p>'+esc(p.benefit)+'</p>'
+      +'<button type="button" data-open="'+p.id+'">Guide Dekhein →</button></div>';
+  }).join("")+'</div>';
+  var din=["Ravivar","Somvar","Mangalvar","Budhvar","Guruvar","Shukravar","Shanivar"];
+  var mahine=["Janvari","Farvari","March","April","May","June","July","August","September","October","November","December"];
+  var now=new Date();
+  html+='<h3 class="dash-sub">Aaj ka abhyas — '+din[now.getDay()]+', '+now.getDate()+' '+mahine[now.getMonth()]+'</h3>'
+    +'<p class="dash-note">Jo asan pura ho jaye, uspar sahi ka nishan lagayein. '
+    +'Aapka record sirf aapke phone mein save hota hai.</p>'
+    +'<div class="check-list">'+checkIds.map(function(id){
+      var p=poseById(id),done=doneToday.indexOf(id)!==-1;
+      return '<div class="check-item'+(done?" done":"")+'">'
+        +'<input type="checkbox" id="chk-'+id+'" data-check="'+id+'"'+(done?" checked":"")+'>'
+        +'<div><label class="c-name" for="chk-'+id+'">'+esc(p.hi)+'</label>'
+        +'<div class="c-meta">'+esc(p.level)+' • '+esc(p.time)+'</div></div>'
+        +'<button type="button" class="c-open" data-open="'+id+'">Guide</button></div>';
+    }).join("")+'</div>';
+  var doneCount=checkIds.filter(function(id){return doneToday.indexOf(id)!==-1;}).length;
+  html+='<p class="dash-note" style="margin-top:12px" aria-live="polite">'
+    +(doneCount===checkIds.length&&checkIds.length
+      ?"<b>Shabash!</b> Aaj ka poora abhyas pura ho gaya. Kal phir milte hain."
+      :"Aaj "+doneCount+" / "+checkIds.length+" asan pure hue. Dheere-dheere, bina zor lagaye aage badhein.")
+    +'</p>';
+  panel.innerHTML=html;
+}
+function wireDashboard(){
+  $("dashboardPanel").addEventListener("change",function(e){
+    var box=e.target.closest("[data-check]");if(!box)return;
+    var id=box.getAttribute("data-check"),k=todayKey();
+    if(!practice[k])practice[k]=[];
+    if(box.checked){
+      if(practice[k].indexOf(id)===-1)practice[k].push(id);
+    }else{
+      practice[k]=practice[k].filter(function(x){return x!==id;});
+      if(!practice[k].length)delete practice[k];
+    }
+    store(PRACTICE_KEY,practice);
+    renderDashboard();
+    var again=$("chk-"+id);if(again)again.focus();
+  });
+  $("dashboardPanel").addEventListener("click",function(e){
+    if(e.target.closest("#dashFavBtn")){
+      activeCat="fav";render();
+      document.getElementById("library").scrollIntoView({behavior:"smooth"});
+    }
+  });
+}
+
+/* ---------- Ask Doctor ---------- */
+function wireAsk(){
+  prefillAsk();
+  $("askForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var naam=$("afName").value.trim(),umar=parseInt($("afAge").value,10),
+      mobile=$("afMobile").value.trim(),sheher=$("afCity").value.trim(),
+      samasya=$("afProblem").value.trim(),kabse=$("afSince").value,
+      dawa=$("afMedicine").value.trim(),samay=$("afTime").value;
+    var errs=[],firstBad=null;
+    function bad(id,msg){errs.push(msg);$(id).setAttribute("aria-invalid","true");
+      if(!firstBad)firstBad=$(id);}
+    ["afName","afAge","afMobile","afProblem"].forEach(function(id){
+      $(id).removeAttribute("aria-invalid");});
+    if(!naam)bad("afName","Apna naam likhein.");
+    if(!(umar>=3&&umar<=120))bad("afAge","Sahi umar likhein (3 se 120 saal).");
+    if(!validMobile(mobile))bad("afMobile","Sahi 10 ank ka mobile number likhein.");
+    if(samasya.length<10)bad("afProblem","Apni samasya thodi detail mein likhein (kam se kam 10 akshar).");
+    var errBox=$("askError");
+    if(errs.length){
+      errBox.textContent=errs.join(" ");errBox.className="form-error show";
+      $("msgPreview").className="msg-preview";
+      if(firstBad)firstBad.focus();return;
+    }
+    errBox.className="form-error";
+    var lines=["Namaste Dr. Raj ji, mujhe apni health samasya par aapki salah chahiye.","",
+      "Naam: "+naam,"Umar: "+umar+" saal","Mobile: "+mobile];
+    if(sheher)lines.push("Sheher: "+sheher);
+    if(profile){
+      if(profile.wajan&&profile.lambai)
+        lines.push("Wajan: "+profile.wajan+" kg, Lambai: "+profile.lambai+" cm");
+      if(profile.issues&&profile.issues.length)
+        lines.push("Profile mein chuni samasyaayein: "+profile.issues.join(", "));
+    }
+    lines.push("","Meri samasya: "+samasya);
+    if(kabse)lines.push("Kab se hai: "+kabse);
+    lines.push("Dawa: "+(dawa||"Koi dawa nahi chal rahi"));
+    if(samay)lines.push("Baat karne ka pasandeeda samay: "+samay);
+    lines.push("","Dhanyavaad.","— "+naam+" (Dr Raj Yoga Library website se)");
+    var msg=lines.join("\n");
+    $("msgText").textContent=msg;
+    $("sendWhatsApp").href="https://wa.me/918619796593?text="+encodeURIComponent(msg);
+    $("sendEmail").href="mailto:bajiyaraj7@gmail.com?subject="
+      +encodeURIComponent("Doctor se Salah — "+naam+" ("+umar+" saal)")
+      +"&body="+encodeURIComponent(msg);
+    var prev=$("msgPreview");
+    prev.className="msg-preview show";
+    prev.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}
+
+/* ================= Init ================= */
+$("statCount").textContent=POSES.length;
+buildChips();buildRoutines();buildToday();buildPresets();
+wireProfile();wireDashboard();wireAsk();renderDashboard();
+setTimer(60);render();
+</script>
+</body>
+</html>
