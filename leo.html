@@ -590,6 +590,247 @@
     .quick-btn,.chip,.follow-chip,.cta,.head-btn,.send,.mic,.dash-reset,.slot,
     .composer input,.appt-form input,.appt-form textarea,.appt-form select{transition:none}
   }
+
+  /* ============================================================
+     Liquid Glass UI — sheeshe jaisi pardarshi satah, backdrop blur,
+     kinaro par chamak, naram parchaai. Rang wahi deep green + gold,
+     text ki padhai pehle jaisi saaf. Blur sirf badi satahon par hai,
+     taaki mobile par page slow na ho.
+     ============================================================ */
+  :root{
+    --glass:rgba(255,255,255,.55);
+    --glass-strong:rgba(255,255,255,.72);
+    --glass-soft:rgba(255,255,255,.38);
+    --glass-border:rgba(255,255,255,.65);
+    --glass-edge:rgba(201,162,39,.35);
+    --glass-shadow:0 18px 45px rgba(6,35,27,.16),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.25);
+    --glass-shadow-sm:0 6px 18px rgba(6,35,27,.10),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(255,255,255,.3);
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --glass:rgba(18,54,42,.55);
+      --glass-strong:rgba(14,48,37,.72);
+      --glass-soft:rgba(18,54,42,.38);
+      --glass-border:rgba(232,207,122,.28);
+      --glass-edge:rgba(201,162,39,.4);
+      --glass-shadow:0 18px 45px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.05);
+      --glass-shadow-sm:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.05);
+    }
+  }
+
+  /* Peeche halki rang-birangi roshni, taaki sheesha sach me sheesha lage */
+  body{
+    background:
+      radial-gradient(720px 460px at 92% -6%, rgba(201,162,39,.22), transparent 62%),
+      radial-gradient(680px 520px at -12% 30%, rgba(20,98,74,.20), transparent 62%),
+      radial-gradient(760px 560px at 108% 78%, rgba(20,98,74,.16), transparent 62%),
+      var(--page);
+    background-attachment:fixed;
+  }
+
+  /* --- Hero ke sheeshe hisse --- */
+  .leo-mark{
+    background:linear-gradient(145deg,rgba(20,84,63,.72),rgba(7,42,31,.72));
+    -webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);
+    border-color:rgba(232,207,122,.75);
+    box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.12);
+  }
+  .badge{
+    background:rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .notice{
+    background:rgba(255,255,255,.10);
+    -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 28px rgba(0,0,0,.22);
+  }
+
+  /* --- Chat card: bada sheesha --- */
+  .chat-card{
+    background:var(--glass-strong);
+    -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+    border-color:var(--glass-border);
+    box-shadow:var(--glass-shadow);
+  }
+  .chat-head{
+    background:linear-gradient(120deg,rgba(10,53,39,.86),rgba(20,98,74,.82));
+    -webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
+    border-bottom:1px solid rgba(232,207,122,.45);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .avatar{
+    background:rgba(6,35,27,.72);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .head-btn{
+    background:rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-color:rgba(255,255,255,.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .quick-menu,.chips,.composer,.chat-foot{background:transparent}
+  .quick-menu{border-bottom-color:var(--glass-edge)}
+
+  /* --- Button aur chip: chhote sheeshe --- */
+  .quick-btn,.chip,.follow-chip{
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);
+    border-color:var(--glass-border);
+    box-shadow:var(--glass-shadow-sm);
+  }
+  .quick-btn.primary,.chip.primary{
+    background:linear-gradient(145deg,rgba(232,207,122,.92),rgba(201,162,39,.92));
+    border-color:rgba(255,243,196,.8);
+    box-shadow:0 8px 20px rgba(201,162,39,.35),inset 0 1px 0 rgba(255,255,255,.75);
+  }
+  .cta{
+    background:linear-gradient(145deg,rgba(20,98,74,.92),rgba(10,53,39,.94));
+    border-color:rgba(232,207,122,.55);
+    box-shadow:0 8px 20px rgba(14,74,54,.3),inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .cta.gold{
+    background:linear-gradient(145deg,rgba(232,207,122,.95),rgba(201,162,39,.95));
+    border-color:rgba(255,243,196,.85);
+    box-shadow:0 8px 20px rgba(201,162,39,.35),inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .cta.ghost{
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    box-shadow:var(--glass-shadow-sm);
+  }
+  .send{
+    background:linear-gradient(145deg,rgba(20,98,74,.95),rgba(10,53,39,.96));
+    border:1px solid rgba(232,207,122,.55);
+    box-shadow:0 8px 20px rgba(14,74,54,.35),inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .mic{
+    background:rgba(251,243,217,.75);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    box-shadow:var(--glass-shadow-sm);
+  }
+  @media(prefers-color-scheme:dark){.mic{background:rgba(44,39,15,.75)}}
+  .dash-reset{
+    background:var(--glass-soft);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-color:var(--glass-border);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .appt-form button[type=submit]{
+    background:linear-gradient(120deg,rgba(14,74,54,.94),rgba(20,98,74,.92));
+    border:1px solid rgba(232,207,122,.5);
+    box-shadow:0 10px 24px rgba(14,74,54,.3),inset 0 1px 0 rgba(255,255,255,.4);
+  }
+
+  /* --- Chat bubble: sheeshe ke gubbare --- */
+  .messages{
+    background:
+      radial-gradient(460px 260px at 100% 0%, rgba(201,162,39,.20), transparent 62%),
+      radial-gradient(420px 300px at 0% 88%, rgba(20,98,74,.20), transparent 62%),
+      var(--green-50);
+  }
+  .msg.leo .bubble{
+    background:var(--glass-strong);
+    -webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);
+    border-color:var(--glass-border);
+    box-shadow:var(--glass-shadow-sm);
+  }
+  .msg.user .bubble{
+    background:linear-gradient(145deg,rgba(20,98,74,.92),rgba(10,53,39,.95));
+    -webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);
+    border:1px solid rgba(232,207,122,.45);
+    box-shadow:0 8px 20px rgba(14,74,54,.32),inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .bubble.alert{
+    background:rgba(254,240,238,.85);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  @media(prefers-color-scheme:dark){.bubble.alert{background:rgba(58,23,19,.85)}}
+  .follow-row{border-top-color:var(--glass-edge)}
+
+  /* --- Likhne aur form wale hisse --- */
+  .composer input,.appt-form input,.appt-form textarea,.appt-form select{
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
+    border-color:var(--glass-border);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 2px 6px rgba(6,35,27,.06);
+  }
+  .slot{
+    background:var(--glass-soft);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-color:var(--glass-border);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .slot:has(input:checked){
+    background:rgba(251,243,217,.85);
+    border-color:var(--gold);
+  }
+  @media(prefers-color-scheme:dark){.slot:has(input:checked){background:rgba(44,39,15,.85)}}
+  .summary-box,.dash-summary{
+    background:rgba(251,243,217,.72);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  @media(prefers-color-scheme:dark){
+    .summary-box,.dash-summary{background:rgba(44,39,15,.72)}
+  }
+
+  /* --- Side panel, card aur dashboard --- */
+  .panel,.exp{
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);
+    border-color:var(--glass-border);
+    box-shadow:var(--glass-shadow);
+  }
+  .exp{border-top:1px solid var(--glass-border);box-shadow:var(--glass-shadow-sm),inset 0 2px 0 rgba(201,162,39,.75)}
+  .handover{
+    background:linear-gradient(120deg,rgba(10,53,39,.9),rgba(20,98,74,.86));
+    -webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);
+    border:1px solid rgba(232,207,122,.5);
+    box-shadow:0 12px 28px rgba(6,35,27,.3),inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .link-card,.stat,.today-list li{
+    background:var(--glass-soft);
+    -webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);
+    border-color:var(--glass-border);
+    box-shadow:var(--glass-shadow-sm);
+  }
+  .stat{border-top:1px solid var(--glass-border);box-shadow:var(--glass-shadow-sm),inset 0 2px 0 rgba(201,162,39,.8)}
+  .link-card .ic{
+    background:rgba(227,240,233,.75);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  @media(prefers-color-scheme:dark){.link-card .ic{background:rgba(18,60,46,.75)}}
+  .tool,.eco span{
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border:1px solid var(--glass-border);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .phase-no{
+    background:linear-gradient(145deg,rgba(20,84,63,.92),rgba(7,42,31,.95));
+    box-shadow:0 6px 16px rgba(6,35,27,.3),inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .safety .tick{
+    background:rgba(251,243,217,.8);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  @media(prefers-color-scheme:dark){.safety .tick{background:rgba(44,39,15,.8)}}
+  .top-list .tcount{
+    background:rgba(251,243,217,.8);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  @media(prefers-color-scheme:dark){.top-list .tcount{background:rgba(44,39,15,.8)}}
+
+  /* Chhoti screen par blur halka, taaki scroll naram rahe */
+  @media(max-width:640px){
+    .chat-card,.panel,.exp{
+      -webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);
+    }
+    .msg.leo .bubble,.msg.user .bubble,.quick-btn{
+      -webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);
+    }
+  }
 </style>
 </head>
 <body>
@@ -1804,19 +2045,21 @@
 })();
 </script>
 <script>
-/* Premium effects: soft click sound, scroll reveal, 3D tilt + chamak.
+/* Premium effects: taptic sound, scroll reveal, 3D tilt + chamak.
    Chat/appointment/dashboard ke asal code se alag hai — kuch tootta nahi. */
 (function(){
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* ---------- Halki soft click sound, band/chalu button ke saath ---------- */
+  /* ---------- Taptic jaisa halka premium "tuk", band/chalu button ke saath ---------- */
   var soundOn = true;
   var audioCtx = null;
   var soundBtn = document.getElementById("soundBtn");
   function tick(){
     if(!soundOn) return;
+    /* Phone par halki si vibration, dabane ka ehsaas asli lage */
+    try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){}
     try{
       var AC = window.AudioContext || window.webkitAudioContext;
       if(!AC) return;
@@ -1825,16 +2068,23 @@
       var t = audioCtx.currentTime;
       var osc = audioCtx.createOscillator();
       var gain = audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(760, t);
-      osc.frequency.exponentialRampToValueAtTime(520, t + 0.08);
+      var filter = audioCtx.createBiquadFilter();
+      /* Neeche ki naram dhun, tez kinare filter se kat jate hain */
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(300, t);
+      osc.frequency.exponentialRampToValueAtTime(165, t + 0.05);
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(850, t);
+      filter.Q.value = 0.6;
+      /* Bahut kam volume, naram shuruaat, jaldi khatm — chhota sa "tuk" */
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.045, t + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
-      osc.connect(gain);
+      gain.gain.exponentialRampToValueAtTime(0.055, t + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+      osc.connect(filter);
+      filter.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(t);
-      osc.stop(t + 0.12);
+      osc.stop(t + 0.085);
     }catch(e){ /* sound na baje to bhi sab chalta rahe */ }
   }
   document.addEventListener("click", function(ev){
