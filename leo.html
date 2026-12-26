@@ -795,69 +795,6 @@
     </div>
   </section>
 
-  <!-- ============ PLAN ============ -->
-  <section class="section" aria-labelledby="planH">
-    <h2 id="planH">LEO ka <span class="gold">aage ka plan</span></h2>
-    <p class="sub">Ye chat demo pehla kadam hai. LEO kadam-dar-kadam poora personal intelligence system banega — pehle chhota, pakka version, phir ek-ek module.</p>
-    <ol class="phases">
-      <li>
-        <span class="phase-no" aria-hidden="true">1</span>
-        <div>
-          <h3>WhatsApp connection</h3>
-          <p>Naya dedicated number, official Meta WhatsApp Cloud API se jodna — personal number surakshit, number band hone ka khatra nahi.</p>
-          <div class="tools"><span class="tool">WhatsApp Cloud API</span><span class="tool">Dedicated number</span><span class="tool">Webhook</span></div>
-        </div>
-      </li>
-      <li>
-        <span class="phase-no" aria-hidden="true">2</span>
-        <div>
-          <h3>AI brain setup</h3>
-          <p>LEO ka dimaag taiyaar karna — Hindi, English aur Hinglish mein natural jawab, clinic ki jaankari ke saath.</p>
-          <div class="tools"><span class="tool">Ollama</span><span class="tool">LangGraph</span><span class="tool">n8n automation</span></div>
-        </div>
-      </li>
-      <li>
-        <span class="phase-no" aria-hidden="true">3</span>
-        <div>
-          <h3>Memory system</h3>
-          <p>Pichhli baat-cheet ka context yaad rakhna, har user ke alag record, aur memory delete karne ka option.</p>
-          <div class="tools"><span class="tool">PostgreSQL</span><span class="tool">pgvector</span><span class="tool">Privacy control</span></div>
-        </div>
-      </li>
-      <li>
-        <span class="phase-no" aria-hidden="true">4</span>
-        <div>
-          <h3>Skills aur tools</h3>
-          <p>Har skill ek alag module — web research, document reading, calculator, coding assistant aur automation workflows.</p>
-          <div class="tools"><span class="tool">Web research</span><span class="tool">Documents</span><span class="tool">MCP integrations</span></div>
-        </div>
-      </li>
-      <li>
-        <span class="phase-no" aria-hidden="true">5</span>
-        <div>
-          <h3>Testing aur deployment</h3>
-          <p>WhatsApp par test messages, alag-alag bhasha aur memory testing, phir server par 24×7 chalna aur uptime monitoring.</p>
-          <div class="tools"><span class="tool">Language testing</span><span class="tool">Server</span><span class="tool">Uptime monitoring</span></div>
-        </div>
-      </li>
-    </ol>
-
-    <h3 style="margin:26px 0 4px;font-family:Georgia,serif;font-size:19px">Future ecosystem modules</h3>
-    <p class="sub" style="margin-bottom:12px">Aakhir mein LEO sirf WhatsApp par reply nahi karega — woh central AI assistant banega:</p>
-    <div class="eco">
-      <span><b>◆</b>WhatsApp AI assistant</span>
-      <span><b>◆</b>Voice assistant</span>
-      <span><b>◆</b>Web research engine</span>
-      <span><b>◆</b>Image &amp; video studio</span>
-      <span><b>◆</b>Document manager</span>
-      <span><b>◆</b>Computer automation</span>
-      <span><b>◆</b>Coding assistant</span>
-      <span><b>◆</b>Long-term memory</span>
-      <span><b>◆</b>Skills marketplace</span>
-      <span><b>◆</b>Multiple AI agents</span>
-    </div>
-  </section>
-
   <footer>
     <b>LEO AI Prototype</b> · Dr. Raj Kumar Bajiya (B.N.Y.S., Consultant Naturopathy Physician)<br>
     LEO ek AI assistant hai — jaankari aur appointment mein madad ke liye. Ilaaj ki salah ke liye doctor se consultation lein.
@@ -1537,7 +1474,6 @@
     if(has(t, ["leo kya","tum kaun","aap kaun","who are you","ai ho","robot","aage ka plan","leo ke baare"])){
       return {topic:"LEO ke Baare Mein", html: namePrefix() +
         "<p>Main <b>LEO</b> hoon — Dr. Raj ka personal AI assistant, abhi prototype roop mein. Main clinic jaankari, sevaaon ki jaankari aur appointment request mein madad karta hoon.</p>" +
-        "<p>Aage LEO official WhatsApp number par aayega, memory aur nayi skills ke saath. Neeche <b>“LEO ka aage ka plan”</b> section mein poora roadmap diya hai.</p>" +
         "<p>Yaad rahe — main AI assistant hoon, doctor nahi.</p>",
         follows:[F_SERVICES,F_APPT,F_DOCTOR]};
     }
