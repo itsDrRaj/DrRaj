@@ -80,6 +80,34 @@
         pointer-events: none;
       }
 
+      /* Sound on/off toggle */
+      .sound-toggle {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 3;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        border-radius: 50%;
+        background: rgba(212, 175, 55, 0.07);
+        color: var(--gold-bright);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: background-color 0.15s ease, transform 0.1s ease;
+      }
+      .sound-toggle:hover { background: rgba(212, 175, 55, 0.16); }
+      .sound-toggle:active { transform: scale(0.92); }
+      .sound-toggle:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+      .sound-toggle svg { width: 20px; height: 20px; display: block; }
+      .sound-toggle .icon-off { display: none; }
+      .sound-toggle[aria-pressed="false"] { color: var(--cream-dim); }
+      .sound-toggle[aria-pressed="false"] .icon-on { display: none; }
+      .sound-toggle[aria-pressed="false"] .icon-off { display: block; }
+
       header { text-align: center; }
 
       .monogram {
@@ -116,8 +144,26 @@
         line-height: 1.18;
         letter-spacing: 0.01em;
         text-wrap: balance;
+        /* Halki sunehri chamak naam par dheere-dheere ghumti hai */
+        background: linear-gradient(100deg,
+          var(--cream) 38%,
+          var(--gold-bright) 50%,
+          #fff3cf 54%,
+          var(--gold-bright) 58%,
+          var(--cream) 70%);
+        background-size: 220% 100%;
+        background-position: 120% 0;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        animation: gold-shine 7s ease-in-out infinite;
       }
-      h1 .degree { color: var(--gold-bright); white-space: nowrap; }
+      h1 .degree { white-space: nowrap; }
+      @keyframes gold-shine {
+        0%, 55% { background-position: 120% 0; }
+        90%, 100% { background-position: -20% 0; }
+      }
 
       .role {
         margin: 9px 0 0;
@@ -149,6 +195,9 @@
       .btn {
         appearance: none;
         -webkit-appearance: none;
+        position: relative;
+        overflow: hidden;
+        transform-style: preserve-3d;
         display: flex;
         align-items: center;
         gap: 15px;
@@ -164,10 +213,46 @@
         text-decoration: none;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
-        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.2s ease, transform 0.18s ease-out;
       }
-      .btn:hover { background: var(--card-hover); border-color: rgba(212, 175, 55, 0.65); }
-      .btn:active { transform: scale(0.985); }
+      /* Ungli/mouse ke peeche halki roshni (3D tilt ke saath) */
+      .btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(232, 199, 102, 0.16), transparent 65%);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+      }
+      .btn:hover::before, .btn.pressed::before { opacity: 1; }
+      /* Dabane par chamak ki lehar */
+      .btn::after {
+        content: "";
+        position: absolute;
+        top: -20%;
+        bottom: -20%;
+        left: 0;
+        width: 45%;
+        background: linear-gradient(100deg, transparent, rgba(255, 243, 207, 0.35), transparent);
+        transform: translateX(-160%) skewX(-18deg);
+        z-index: 2;
+        pointer-events: none;
+      }
+      .btn.pressed::after { animation: shine-sweep 0.45s ease-out; }
+      @keyframes shine-sweep {
+        from { transform: translateX(-160%) skewX(-18deg); }
+        to { transform: translateX(320%) skewX(-18deg); }
+      }
+      .btn:hover { background: var(--card-hover); border-color: rgba(212, 175, 55, 0.65); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32); }
+      /* Button press: andar dhase */
+      .btn:active, .btn.pressed {
+        transform: perspective(700px) scale(0.97) translateY(1px);
+        box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+      .btn > * { position: relative; z-index: 1; }
       .btn:focus-visible {
         outline: 2px solid var(--gold-bright);
         outline-offset: 3px;
@@ -226,6 +311,113 @@
         color: var(--gold-bright);
       }
 
+      .btn.primary::before {
+        background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(255, 255, 255, 0.35), transparent 65%);
+      }
+
+      /* Entry animation: sab dheere-dheere ubhar kar aata hai */
+      @keyframes rise-in {
+        from { opacity: 0; transform: translateY(16px) scale(0.99); }
+        to { opacity: 1; transform: none; }
+      }
+      header > *, nav .btn {
+        animation: rise-in 0.55s cubic-bezier(0.22, 0.8, 0.32, 1) backwards;
+      }
+      header h1 {
+        animation:
+          rise-in 0.55s cubic-bezier(0.22, 0.8, 0.32, 1) 0.07s backwards,
+          gold-shine 7s ease-in-out 1.2s infinite;
+      }
+      header .role { animation-delay: 0.14s; }
+      header .rule { animation-delay: 0.2s; }
+      nav .btn:nth-child(1) { animation-delay: 0.22s; }
+      nav .btn:nth-child(2) { animation-delay: 0.28s; }
+      nav .btn:nth-child(3) { animation-delay: 0.34s; }
+      nav .btn:nth-child(4) { animation-delay: 0.4s; }
+      nav .btn:nth-child(5) { animation-delay: 0.46s; }
+      nav .btn:nth-child(6) { animation-delay: 0.52s; }
+      nav .btn:nth-child(7) { animation-delay: 0.58s; }
+
+      /* Sundar popup (Save Contact ke baad) */
+      .popup-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: none;
+        place-items: center;
+        padding: 22px;
+        background: rgba(2, 30, 21, 0.58);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        perspective: 800px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+      }
+      .popup-backdrop.show { opacity: 1; visibility: visible; }
+      .popup {
+        width: 100%;
+        max-width: 340px;
+        text-align: center;
+        padding: 30px 26px 24px;
+        border: 1.5px solid var(--gold-dim);
+        border-radius: 20px;
+        background: linear-gradient(165deg, var(--green-700), var(--green-900) 70%);
+        box-shadow:
+          inset 0 0 0 5px rgba(5, 61, 43, 0.9),
+          inset 0 0 0 6px rgba(212, 175, 55, 0.3),
+          0 24px 50px rgba(0, 0, 0, 0.5);
+        transform: translateY(18px) scale(0.95) rotateX(7deg);
+        transition: transform 0.32s cubic-bezier(0.22, 0.9, 0.32, 1.15);
+      }
+      .popup-backdrop.show .popup { transform: none; }
+      .popup-check {
+        width: 62px;
+        height: 62px;
+        margin: 0 auto 16px;
+        border: 1.5px solid var(--gold);
+        border-radius: 50%;
+        background: rgba(212, 175, 55, 0.12);
+        display: grid;
+        place-items: center;
+        color: var(--gold-bright);
+      }
+      .popup-check svg { width: 30px; height: 30px; display: block; }
+      .popup h2 {
+        margin: 0 0 8px;
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: 22px;
+        color: var(--cream);
+      }
+      .popup p {
+        margin: 0 0 20px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--cream-dim);
+      }
+      .popup p strong { color: var(--cream); }
+      .popup-close {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 100%;
+        min-height: 50px;
+        border: 1px solid var(--gold-bright);
+        border-radius: 13px;
+        background: linear-gradient(160deg, var(--gold-bright), var(--gold) 55%, #b8912a);
+        color: #21300f;
+        font-family: var(--sans);
+        font-size: 16px;
+        font-weight: 650;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.1s ease, box-shadow 0.15s ease;
+      }
+      .popup-close:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+      .popup-close:active { transform: scale(0.97) translateY(1px); box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.25); }
+      .popup-close:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+
       @media (min-width: 640px) {
         body { padding-top: 28px; }
         .frame { min-height: auto; margin-top: 2vh; }
@@ -233,13 +425,28 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .btn { transition: none; }
-        .btn:active { transform: none; }
+        .btn, .popup, .popup-backdrop, .sound-toggle, .popup-close { transition: none; }
+        .btn:active, .btn.pressed, .sound-toggle:active, .popup-close:active { transform: none !important; }
+        header > *, header h1, nav .btn { animation: none; }
+        h1 { animation: none; background-position: 50% 0; }
+        .btn.pressed::after { animation: none; }
+        .popup { transform: none; }
       }
     </style>
   </head>
   <body>
     <main class="frame">
+      <button class="sound-toggle" type="button" id="soundToggle" aria-pressed="true" aria-label="Click sound band karein" title="Click sound on/off">
+        <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/>
+          <path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/>
+        </svg>
+        <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/>
+          <path d="m15.5 9.5 5 5m0-5-5 5"/>
+        </svg>
+      </button>
+
       <header>
         <div class="monogram" aria-hidden="true"><span>R</span></div>
         <h1>Dr. Raj Kumar Bajiya <span class="degree">| B.N.Y.S.</span></h1>
@@ -365,10 +572,133 @@
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </main>
 
+    <div class="popup-backdrop" id="popupBackdrop">
+      <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle" aria-describedby="popupText">
+        <div class="popup-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m4.5 12.5 5 5 10-11"/>
+          </svg>
+        </div>
+        <h2 id="popupTitle">Contact taiyaar hai</h2>
+        <p id="popupText">Contact file download ho gayi hai. Use kholkar <strong>Save</strong> kar lein — Dr. Raj ka naam, number aur email aapke phone mein save ho jayega.</p>
+        <button class="popup-close" type="button" id="popupClose">Theek hai</button>
+      </div>
+    </div>
+
     <script>
       (function () {
         var button = document.getElementById("saveContact");
         var status = document.getElementById("status");
+        var backdrop = document.getElementById("popupBackdrop");
+        var popupClose = document.getElementById("popupClose");
+        var soundToggle = document.getElementById("soundToggle");
+        var buttons = Array.prototype.slice.call(document.querySelectorAll(".btn"));
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---- Halki soft click sound (WebAudio, koi file nahi — page fast rehta hai) ---- */
+        var soundOn = true;
+        var audioCtx = null;
+        function playClick() {
+          if (!soundOn) return;
+          try {
+            if (!audioCtx) {
+              var Ctx = window.AudioContext || window.webkitAudioContext;
+              if (!Ctx) return;
+              audioCtx = new Ctx();
+            }
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            var t = audioCtx.currentTime;
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(640, t);
+            osc.frequency.exponentialRampToValueAtTime(360, t + 0.07);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(0.055, t + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.1);
+          } catch (e) { /* sound na baje to bhi page chalta rahe */ }
+        }
+
+        soundToggle.addEventListener("click", function () {
+          soundOn = !soundOn;
+          soundToggle.setAttribute("aria-pressed", soundOn ? "true" : "false");
+          soundToggle.setAttribute("aria-label", soundOn ? "Click sound band karein" : "Click sound chalu karein");
+          if (soundOn) playClick();
+        });
+
+        /* ---- Button press effect + click sound ---- */
+        buttons.concat([popupClose]).forEach(function (el) {
+          el.addEventListener("pointerdown", function () {
+            el.classList.add("pressed");
+            playClick();
+          });
+          ["pointerup", "pointercancel", "pointerleave", "blur"].forEach(function (evt) {
+            el.addEventListener(evt, function () { el.classList.remove("pressed"); });
+          });
+        });
+
+        /* ---- 3D card tilt: mouse hover par, aur touch par dabane/drag karne par
+                (scroll roke bina — scroll shuru hote hi tilt reset ho jaata hai) ---- */
+        if (!reducedMotion) {
+          buttons.forEach(function (el) {
+            var ticking = false;
+            function applyTilt(e) {
+              var r = el.getBoundingClientRect();
+              var px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+              var py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+              el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+              el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+              var rotateY = (px - 0.5) * 7;
+              var rotateX = (0.5 - py) * 9;
+              var press = el.classList.contains("pressed")
+                ? " scale(0.97) translateY(1px)"
+                : " translateY(-1px)";
+              el.style.transform =
+                "perspective(700px) rotateX(" + rotateX.toFixed(2) + "deg)" +
+                " rotateY(" + rotateY.toFixed(2) + "deg)" + press;
+            }
+            el.addEventListener("pointerdown", applyTilt);
+            el.addEventListener("pointermove", function (e) {
+              /* Mouse: hover par tilt. Touch/pen: sirf dabaye hue drag par. */
+              if (e.pointerType !== "mouse" && e.buttons === 0) return;
+              if (ticking) return;
+              ticking = true;
+              window.requestAnimationFrame(function () {
+                ticking = false;
+                applyTilt(e);
+              });
+            });
+            ["pointerup", "pointercancel", "pointerleave"].forEach(function (evt) {
+              el.addEventListener(evt, function () { el.style.transform = ""; });
+            });
+          });
+        }
+
+        /* ---- Popup kholna / band karna ---- */
+        function openPopup() {
+          backdrop.style.display = "grid";
+          void backdrop.offsetWidth; /* transition chalane ke liye reflow */
+          backdrop.classList.add("show");
+          popupClose.focus();
+        }
+        function closePopup() {
+          backdrop.classList.remove("show");
+          window.setTimeout(function () {
+            if (!backdrop.classList.contains("show")) backdrop.style.display = "none";
+          }, 280);
+          button.focus();
+        }
+        popupClose.addEventListener("click", closePopup);
+        backdrop.addEventListener("click", function (e) {
+          if (e.target === backdrop) closePopup();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && backdrop.classList.contains("show")) closePopup();
+        });
 
         button.addEventListener("click", function () {
           var vcard = [
@@ -394,6 +724,7 @@
           window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
 
           status.textContent = "Contact file taiyaar hai — use kholkar Save kar lein.";
+          openPopup();
         });
       })();
     </script>
