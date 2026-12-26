@@ -374,6 +374,94 @@ footer .f-note{color:#b9cfb6;font-size:.9rem;margin:18px 0 0}
   padding:12px 18px;font-weight:800}
 .sheet .fav-wide.on{color:#d93a55;border-color:#f3b7c2}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ================= Premium effects (halke, fast) ================= */
+/* Page khulte hi smooth entry */
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-photo{animation:riseIn .8s cubic-bezier(.22,.9,.3,1) both,photoGlow 4.5s ease-in-out 1s infinite}
+.hero .doc{animation:riseIn .7s cubic-bezier(.22,.9,.3,1) .08s both}
+.hero h1{animation:riseIn .7s cubic-bezier(.22,.9,.3,1) .16s both}
+.hero p.lead{animation:riseIn .7s cubic-bezier(.22,.9,.3,1) .26s both}
+.hero-stats{animation:riseIn .7s cubic-bezier(.22,.9,.3,1) .36s both}
+.hero-actions{animation:riseIn .7s cubic-bezier(.22,.9,.3,1) .46s both}
+.today{animation:riseIn .7s cubic-bezier(.22,.9,.3,1) .56s both}
+@keyframes photoGlow{
+  0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 6px rgba(212,175,55,.16)}
+  50%{box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 0 10px rgba(212,175,55,.3),0 0 34px rgba(212,175,55,.45)}
+}
+/* Naam / heading par sunehri chamak (shimmer) */
+.hero h1 .gold,footer .f-name{
+  background:linear-gradient(100deg,#b98a1d 0%,var(--gold2) 28%,#fff3c4 50%,var(--gold2) 72%,#b98a1d 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:goldShine 4.2s ease-in-out infinite}
+@keyframes goldShine{0%{background-position:110% 0}55%,100%{background-position:-110% 0}}
+.sec-head h2{position:relative;display:inline-block;padding-bottom:8px}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2),transparent);transform-origin:left}
+.sec-head.reveal h2::after{transform:scaleX(0);transition:transform .9s cubic-bezier(.22,.9,.3,1) .25s}
+.sec-head.reveal.in h2::after,.sec-head.revealed h2::after{transform:scaleX(1)}
+/* Scroll par card ubhar kar aana (card pehle se chhupa nahi rehta;
+   animation screen mein aane se thoda pehle shuru ho jata hai) */
+.reveal.in{animation:riseIn .65s cubic-bezier(.22,.9,.3,1) both}
+@media print{.reveal{opacity:1!important;animation:none!important}}
+/* 3D tilt + halki chamak (glare) */
+.card,.routine,.suggest,.stat-tile{position:relative;transform-style:preserve-3d}
+.routine,.suggest,.stat-tile{overflow:hidden}
+.card::after,.routine::after,.suggest::after,.stat-tile::after{content:"";position:absolute;inset:0;
+  pointer-events:none;border-radius:inherit;opacity:var(--glare,0);transition:opacity .35s ease;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(227,197,101,.22),rgba(255,255,255,.06) 42%,transparent 65%)}
+.tilting{transition:transform .12s ease-out;will-change:transform}
+.tilt-reset{transition:transform .5s cubic-bezier(.22,.9,.3,1)}
+.card:hover,.routine:hover{border-color:rgba(201,162,39,.55)}
+/* Button press + shine sweep */
+button,a{transition:transform .16s ease,box-shadow .25s ease,background-color .25s ease,border-color .25s ease}
+.open-btn,.today button,.routine .r-start,.hero-actions a,.btn-main,.btn-wa,.btn-mail,
+.t-main,.suggest button,.empty button,.switch-nav a.main,.sheet .open-btn{
+  position:relative;overflow:hidden;isolation:isolate}
+.open-btn::after,.today button::after,.routine .r-start::after,.hero-actions a::after,
+.btn-main::after,.btn-wa::after,.btn-mail::after,.t-main::after,.suggest button::after,
+.empty button::after,.switch-nav a.main::after{
+  content:"";position:absolute;top:0;bottom:0;left:-80%;width:55%;z-index:1;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-22deg);transition:left .55s ease}
+.open-btn:hover::after,.today button:hover::after,.routine .r-start:hover::after,
+.hero-actions a:hover::after,.btn-main:hover::after,.btn-wa:hover::after,.btn-mail:hover::after,
+.t-main:hover::after,.suggest button:hover::after,.empty button:hover::after,
+.switch-nav a.main:hover::after{left:130%}
+.open-btn:active,.today button:active,.routine .r-start:active,.hero-actions a:active,
+.btn-main:active,.btn-wa:active,.btn-mail:active,.t-main:active,.t-reset:active,
+.suggest button:active,.empty button:active,.chip:active,.pick:active,.preset:active,
+.switch-nav a:active,.fav-btn:active,.clear-btn:active,.btn-ghost:active,.btn-danger:active{
+  transform:scale(.955);box-shadow:0 4px 14px rgba(11,61,46,.28)}
+.chip,.pick,.preset{transition:transform .16s ease,background-color .25s ease,border-color .25s ease,color .25s ease}
+.chip[aria-pressed="true"],.pick[aria-pressed="true"],.preset[aria-pressed="true"]{
+  box-shadow:0 6px 16px rgba(11,61,46,.3)}
+.fav-btn{transition:transform .18s ease,color .25s ease,border-color .25s ease,background-color .25s ease;z-index:2}
+.fav-btn:hover{transform:scale(1.1)}
+/* Detail sheet pop hokar khulna */
+@keyframes sheetPop{from{opacity:0;transform:translateY(46px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes backFade{from{opacity:0}to{opacity:1}}
+.sheet-back.open{animation:backFade .3s ease both}
+.sheet-back.open .sheet{animation:sheetPop .42s cubic-bezier(.22,.9,.3,1) both}
+/* Sticky nav par scroll shadow */
+.switch-nav{transition:box-shadow .3s ease}
+.switch-nav.scrolled{box-shadow:0 10px 26px rgba(11,61,46,.2)}
+/* Sound band/chalu button */
+.sound-btn{position:fixed;right:16px;z-index:55;width:50px;height:50px;border-radius:50%;
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border:2px solid rgba(212,175,55,.75);background:rgba(11,61,46,.92);color:#fff;font-size:1.25rem;
+  display:flex;align-items:center;justify-content:center;padding:0;line-height:1;
+  box-shadow:0 10px 26px rgba(11,61,46,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sound-btn:hover{transform:scale(1.07)}
+.sound-btn:active{transform:scale(.92)}
+.sound-btn.off{opacity:.72}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important}
+  .reveal{opacity:1!important}
+  .sec-head.reveal h2::after{transform:scaleX(1)}
+  .hero h1 .gold,footer .f-name{-webkit-text-fill-color:var(--gold2);color:var(--gold2)}
+}
 </style>
 </head>
 <body>
@@ -732,6 +820,9 @@ footer .f-note{color:#b9cfb6;font-size:.9rem;margin:18px 0 0}
     <p class="f-note">Roz thoda abhyas, sahi khana aur sahi tareeka — yahi sehat ki asli kunji hai. Apna khyaal rakhein.</p>
   </div>
 </footer>
+
+<button type="button" class="sound-btn" id="soundBtn" aria-pressed="true"
+  aria-label="Click ki awaaz band karein" title="Click ki awaaz band/chalu karein">🔊</button>
 
 <div class="sheet-back" id="sheetBack" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet" id="sheet"></div>
@@ -2016,6 +2107,142 @@ $("dietStatCount").textContent=DIETS.length;
 buildChips();buildRoutines();buildToday();buildPresets();buildDiet();
 wireProfile();wireDashboard();wireAsk();renderDashboard();renderDiet();
 setTimer(60);render();
+
+/* ================= Premium effects =================
+   Halke effects: 3D tilt + chamak, soft click sound,
+   scroll par card ubharna, sticky nav shadow.
+   Sirf transform/opacity use hota hai, isliye page slow nahi hota. */
+(function(){
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Soft click sound (band/chalu button ke saath) ---- */
+  var soundOn=true,clickCtx=null;
+  var soundBtn=document.getElementById("soundBtn");
+  function softClick(){
+    if(!soundOn)return;
+    try{
+      if(!clickCtx)clickCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(clickCtx.state==="suspended")clickCtx.resume();
+      var t=clickCtx.currentTime;
+      var o=clickCtx.createOscillator(),g=clickCtx.createGain();
+      o.type="sine";
+      o.frequency.setValueAtTime(720,t);
+      o.frequency.exponentialRampToValueAtTime(500,t+0.07);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.045,t+0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
+      o.connect(g);g.connect(clickCtx.destination);
+      o.start(t);o.stop(t+0.1);
+    }catch(e){}
+  }
+  if(soundBtn){
+    soundBtn.addEventListener("click",function(){
+      soundOn=!soundOn;
+      soundBtn.textContent=soundOn?"🔊":"🔇";
+      soundBtn.classList.toggle("off",!soundOn);
+      soundBtn.setAttribute("aria-pressed",soundOn?"true":"false");
+      soundBtn.setAttribute("aria-label",soundOn?"Click ki awaaz band karein":"Click ki awaaz chalu karein");
+      if(soundOn)softClick();
+    });
+  }
+  document.addEventListener("pointerdown",function(e){
+    if(e.target.closest("#soundBtn"))return;
+    if(e.target.closest("button,a[href],.check-item"))softClick();
+  },{passive:true});
+
+  /* ---- Sticky nav shadow scroll par ---- */
+  var nav=document.querySelector(".switch-nav"),navTick=false;
+  function navShadow(){
+    navTick=false;
+    if(nav)nav.classList.toggle("scrolled",window.scrollY>10);
+  }
+  window.addEventListener("scroll",function(){
+    if(!navTick){navTick=true;requestAnimationFrame(navShadow);}
+  },{passive:true});
+  navShadow();
+
+  if(reduced)return;
+
+  /* ---- Scroll par card ubhar kar aana (sirf pehli baar ke card) ---- */
+  var revealEls=document.querySelectorAll(
+    ".sec-head,.card,.routine,.timer-box,.panel,.plan-wrap,.diet-note,.safety,.diet-disclaimer");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      var batch=0;
+      entries.forEach(function(en){
+        if(!en.isIntersecting)return;
+        var el=en.target;
+        io.unobserve(el);
+        el.style.animationDelay=Math.min(batch*70,350)+"ms";
+        batch++;
+        el.classList.add("in");
+        el.addEventListener("animationend",function done(){
+          el.classList.remove("reveal","in");
+          el.classList.add("revealed");
+          el.style.animationDelay="";
+          el.removeEventListener("animationend",done);
+        });
+      });
+    },{threshold:0.05,rootMargin:"0px 0px 16% 0px"});
+    revealEls.forEach(function(el){el.classList.add("reveal");io.observe(el);});
+  }
+
+  /* ---- 3D card tilt + halki chamak (mouse aur ungli dono) ---- */
+  var TILT_SEL=".card,.routine,.suggest,.stat-tile";
+  var current=null,rect=null,rafId=null,lastX=0,lastY=0,touchEl=null;
+  function applyTilt(el,x,y){
+    var r=rect||el.getBoundingClientRect();
+    var px=(x-r.left)/r.width,py=(y-r.top)/r.height;
+    px=Math.max(0,Math.min(1,px));py=Math.max(0,Math.min(1,py));
+    var max=el.classList.contains("card")||el.classList.contains("routine")?6:4;
+    el.style.transform="perspective(900px) rotateX("+((0.5-py)*max).toFixed(2)+"deg)"
+      +" rotateY("+((px-0.5)*max).toFixed(2)+"deg) translateY(-3px)";
+    el.style.setProperty("--mx",(px*100).toFixed(1)+"%");
+    el.style.setProperty("--my",(py*100).toFixed(1)+"%");
+    el.style.setProperty("--glare","1");
+  }
+  function resetTilt(el){
+    if(!el)return;
+    el.classList.remove("tilting");
+    el.classList.add("tilt-reset");
+    el.style.transform="";
+    el.style.setProperty("--glare","0");
+    setTimeout(function(){el.classList.remove("tilt-reset");},520);
+  }
+  document.addEventListener("pointermove",function(e){
+    if(e.pointerType==="touch")return; /* touch par scroll rukna nahi chahiye */
+    lastX=e.clientX;lastY=e.clientY;
+    if(rafId)return;
+    rafId=requestAnimationFrame(function(){
+      rafId=null;
+      var el=document.elementFromPoint(lastX,lastY);
+      el=el&&el.closest?el.closest(TILT_SEL):null;
+      if(el!==current){
+        resetTilt(current);
+        current=el;
+        rect=current?current.getBoundingClientRect():null;
+        if(current){current.classList.remove("tilt-reset");current.classList.add("tilting");}
+      }
+      if(current)applyTilt(current,lastX,lastY);
+    });
+  },{passive:true});
+  document.addEventListener("pointerdown",function(e){
+    if(e.pointerType!=="touch")return;
+    var el=e.target.closest?e.target.closest(TILT_SEL):null;
+    if(!el)return;
+    touchEl=el;rect=el.getBoundingClientRect();
+    el.classList.remove("tilt-reset");el.classList.add("tilting");
+    applyTilt(el,e.clientX,e.clientY);
+  },{passive:true});
+  function endTouch(){
+    if(touchEl){resetTilt(touchEl);touchEl=null;}
+    if(current){resetTilt(current);current=null;rect=null;}
+  }
+  document.addEventListener("pointerup",endTouch,{passive:true});
+  document.addEventListener("pointercancel",endTouch,{passive:true});
+  document.addEventListener("pointerleave",endTouch,{passive:true});
+  window.addEventListener("scroll",function(){rect=null;},{passive:true});
+})();
 </script>
 </body>
 </html>
