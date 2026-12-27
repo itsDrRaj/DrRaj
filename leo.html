@@ -1155,10 +1155,25 @@
   function namePrefix(){
     return visitorName ? "<p><b>" + esc(visitorName) + " ji,</b></p>" : "";
   }
-  function ctxLine(){
-    return lastHealth
-      ? "<p>Aap <b>" + esc(lastHealth.topic) + "</b> ke baare me poochh rahe the — usi sambandh me:</p>"
-      : "";
+  /* Purana sandarbh sirf tab, jab sawaal sach me usi se juda ho
+     ("iska kharcha kitna hai", "ye kab karwana chahiye").
+     Sawaal me naya vishay saaf likha ho to wahi vishay aayega,
+     aur aam sawaal ("Fees kitni hai?") me purana vishay nahi ghusega. */
+  function ctxLine(t){
+    var explicit = t ? explicitHealthTopic(t) : null;
+    if(explicit){
+      return pick(
+        "<p>Regarding <b>" + esc(explicit.topic) + "</b>:</p>",
+        "<p><b>" + esc(explicit.topic) + "</b> के संबंध में:</p>",
+        "<p><b>" + esc(explicit.topic) + "</b> ke sambandh me:</p>");
+    }
+    if(lastHealth && t && refersToPrevious(t)){
+      return pick(
+        "<p>You were asking about <b>" + esc(lastHealth.topic) + "</b> — in that connection:</p>",
+        "<p>आप <b>" + esc(lastHealth.topic) + "</b> के बारे में पूछ रहे थे — उसी संबंध में:</p>",
+        "<p>Aap <b>" + esc(lastHealth.topic) + "</b> ke baare me poochh rahe the — usi sambandh me:</p>");
+    }
+    return "";
   }
 
   /* ---------- Dashboard (sab kuch sirf isi phone par, bahar nahi jata) ---------- */
@@ -1532,7 +1547,7 @@
       keys:["kamar","kammer","kammr","back pain","backache","reedh","spine","slip disc","disc problem","कमर","पीठ दर्द"],
       general:"Kamar dard bahut aam hai — galat posture, zyada der baithna, bhaari vajan uthana ya maanspeshiyon ka tanav iski aam wajahen hoti hain. Asli wajah jaanch se hi pata chalti hai, main diagnosis nahi kar sakta.",
       madad:"Dr. Raj ki khaas expertise <b>complete spine &amp; joints care</b> hai — DTS traction &amp; adjustments, chiropractic, physiotherapy aur sahi posture ki salaah ke saath.",
-      savdhaani:"Agar dard ke saath <b>pair mein kamzori, sunn-pan badhna, ya peshaab/pakhana par niyantran mein dikkat</b> ho, ya girne/chot ke baad dard shuru hua ho — to der na karein, turant hospital jaayein.",
+      savdhaani:"<b>Laal sanket:</b> pair mein kamzori ya sunnpan badhna, peshab/pakhana par niyantran mein dikkat, tez bukhar ke saath kamar dard, ya girne/chot ke baad shuru hua dard — inmein se kuch bhi ho to der na karein, turant doctor/hospital jaayein.",
       follows:[F_APPT,{label:"Gardan dard",q:"Gardan dard ke baare mein batao"},{label:"Cupping therapy",q:"Cupping therapy ke baare mein batao"},F_FEES] },
     { topic:"Gardan Dard",
       keys:["gardan","gardhan","neck pain","neck stiffness","gardan akad","cervical","गर्दन"],
@@ -1731,7 +1746,7 @@
 
   /* ---------- Ghar par savdhaani wale upaay (har sehat jawab mein) ---------- */
   var HOME_CARE = {
-    "Kamar Dard":"Dard badhane wali harkat aur bhaari vajan uthane se bachein, zyada der ek hi jagah na baithein, halki sair karein. Garam sek kuch logo ko araam deta hai — lekin sunn-pan wali jagah par garam sek na karein.",
+    "Kamar Dard":"Kuch samay araam karein, lekin poora din bistar par lete na rahein — dard sehne layak halki chaal/sair aur halki exercise jaari rakhein. Garam sek kuch logo ko araam deta hai, lekin sunnpan wali jagah par ya haal ki chot/sujan par garam sek na karein. Baithte samay kamar seedhi rakhein, pair farsh par rakhein aur har 30 minute mein uth kar halka chalein. Bhaari vajan uthane aur dard badhane wali harkat se bachein.",
     "Gardan Dard":"Mobile/laptop aankh ke star par rakhein, har 30 minute mein gardan ko halka ghumayein, takiya zyada uncha na rakhein. Garam sek se akdan mein araam mil sakta hai.",
     "Sciatica":"Zyada der baithne se bachein, halki sair karein, bhaari vajan na uthayein. Dard badhane wali exercise khud se na karein.",
     "Ghutne ka Dard":"Seedhi aur ukdu baithna kam karein, vajan santulit rakhein, halki exercise doctor ki salah se karein. Sujan ho to pair uncha rakh kar araam karein.",
@@ -1815,7 +1830,7 @@
 
   /* Mukhya vishayon ke English / Devanagari jawab (aam jaankari + savdhaani) */
   var TOPIC_EN = {
-    "Kamar Dard":["Back pain is very common — posture, long sitting, heavy lifting or muscle strain are frequent reasons. The exact cause is known only after examination; I cannot diagnose.","If there is <b>weakness in the leg, increasing numbness, or trouble controlling urine/stool</b>, or pain after a fall/injury, go to a hospital at once."],
+    "Kamar Dard":["Back pain is very common — posture, long sitting, heavy lifting or muscle strain are frequent reasons. The exact cause is known only after examination; I cannot diagnose.","<b>Red flags:</b> weakness in the leg or increasing numbness, trouble controlling urine/stool, back pain with high fever, or pain that started after a fall/injury — if any of these is present, see a doctor/hospital at once."],
     "Gardan Dard":["Neck pain or stiffness often comes from long hours on mobile/laptop, a wrong pillow or stress. It can sometimes spread to the shoulder or arm.","If <b>numbness, tingling or weakness</b> in the arm is increasing, or pain followed an injury, see a doctor first. Do not forcefully twist your neck."],
     "Sciatica":["In sciatica, pain can travel from the back through the hip down the leg, sometimes with tingling or numbness. It may be due to pressure on a nerve, but the exact cause needs examination.","<b>Increasing leg weakness, numbness in both legs, or loss of bladder/bowel control</b> are emergency signs — go to a hospital immediately."],
     "Ghutne ka Dard":["Knee pain can increase with age, extra weight, old injury, stairs or standing long. Stiffness or sounds in the knee are common — the real cause needs examination.","<b>Severe swelling, redness, fever, or inability to bear weight after injury</b> needs a hospital/doctor visit first."],
@@ -1837,7 +1852,7 @@
     "Yoga":["The <b>Yoga + Diet Library</b> has 25 asanas with a Hindi guide, plus a Diet Library: <a target=\"_blank\" rel=\"noopener\" href=\"" + LINKS.yoga + "\">Open Yoga + Diet Library</a>","With pain, BP, pregnancy or recent injury/surgery, ask a doctor before starting asanas. Stop if pain increases."]
   };
   var TOPIC_HI = {
-    "Kamar Dard":["कमर दर्द बहुत आम है — गलत posture, ज़्यादा देर बैठना, भारी वज़न उठाना या मांसपेशियों का तनाव इसकी आम वजहें हैं। असली वजह जाँच से ही पता चलती है, मैं diagnosis नहीं कर सकता।","दर्द के साथ <b>पैर में कमज़ोरी, सुन्न-पन बढ़ना, या पेशाब/पाखाना पर नियंत्रण में दिक्कत</b> हो, या गिरने/चोट के बाद दर्द शुरू हुआ हो — तो तुरंत अस्पताल जाएँ।"],
+    "Kamar Dard":["कमर दर्द बहुत आम है — गलत posture, ज़्यादा देर बैठना, भारी वज़न उठाना या मांसपेशियों का तनाव इसकी आम वजहें हैं। असली वजह जाँच से ही पता चलती है, मैं diagnosis नहीं कर सकता।","<b>लाल संकेत:</b> पैर में कमज़ोरी या सुन्न-पन बढ़ना, पेशाब/पाखाना पर नियंत्रण में दिक्कत, तेज़ बुखार के साथ कमर दर्द, या गिरने/चोट के बाद शुरू हुआ दर्द — इनमें से कुछ भी हो तो देर न करें, तुरंत डॉक्टर/अस्पताल जाएँ।"],
     "Gardan Dard":["गर्दन का दर्द या अकड़ना अक्सर मोबाइल/लैपटॉप पर ज़्यादा देर झुककर काम करने, गलत तकिए या तनाव से होता है। कभी-कभी यह कंधे या बाँह तक भी जा सकता है।","बाँह में <b>सुन्न-पन, झनझनाहट या कमज़ोरी</b> बढ़ रही हो, या चोट के बाद दर्द हो, तो पहले डॉक्टर को दिखाएँ। खुद गर्दन को ज़ोर से न घुमाएँ।"],
     "Sciatica":["Sciatica में दर्द कमर से शुरू होकर कूल्हे और पैर तक जा सकता है, साथ में झनझनाहट या सुन्न-पन भी हो सकता है। यह नस पर दबाव की वजह से हो सकता है, लेकिन पक्की वजह जाँच से ही पता चलती है।","पैर में <b>कमज़ोरी बढ़ना, दोनों पैरों में सुन्न-पन, या पेशाब/पाखाना पर नियंत्रण में दिक्कत</b> हो तो तुरंत अस्पताल जाएँ — ये emergency के संकेत हो सकते हैं।"],
     "Ghutne ka Dard":["घुटने का दर्द उम्र, ज़्यादा वज़न, पुरानी चोट, सीढ़ी चढ़ने या ज़्यादा देर खड़े रहने से बढ़ सकता है। असली वजह जाँच से ही साफ़ होती है।","घुटने में <b>तेज़ सूजन, लाली, बुखार, या चोट के बाद पैर पर वज़न न पड़ना</b> हो तो पहले अस्पताल/डॉक्टर को दिखाएँ।"],
@@ -1866,7 +1881,9 @@
       return {topic:h.topic, healthObj:h, html: namePrefix() +
         "<p>" + TOPIC_EN[h.topic][0] + "</p>" +
         "<p><b>How Dr. Raj can help:</b> This is among Dr. Raj's areas of expertise. After examining your condition, he will advise what is right for you. I give information only — no diagnosis or guaranteed cure.</p>" +
-        "<p><b>At home, with care:</b> Rest, drink enough water, sleep well, and avoid movements that worsen the problem.</p>" +
+        "<p><b>At home, with care:</b> " + (h.topic === "Kamar Dard"
+          ? "Rest for a while, but do not stay in bed all day — keep up gentle walking and light exercise as tolerated. A warm compress helps some people, but not on a numb area or a fresh injury/swelling. Sit with your back straight and feet on the floor, and get up and walk a little every 30 minutes. Avoid heavy lifting and movements that worsen the pain."
+          : "Rest, drink enough water, sleep well, and avoid movements that worsen the problem.") + "</p>" +
         "<p><b>Caution:</b> " + TOPIC_EN[h.topic][1] + "</p>" +
         "<p>Shall I prepare an <b>appointment request</b> for you? Tap the button below, or write <b>“appointment”</b>.</p>",
         follows:[F_APPT_EN, F_FEES_EN, F_DOCTOR_EN]};
@@ -1875,7 +1892,9 @@
       return {topic:h.topic, healthObj:h, html: namePrefix() +
         "<p>" + TOPIC_HI[h.topic][0] + "</p>" +
         "<p><b>क्या मदद मिल सकती है:</b> यह विषय Dr. Raj की expertise में है। आपकी स्थिति देखकर वे सही सलाह देंगे। मैं सिर्फ़ जानकारी देता हूँ — diagnosis या पक्का दावा नहीं करता।</p>" +
-        "<p><b>घर पर सावधानी से:</b> आराम करें, पर्याप्त पानी पिएँ, नींद पूरी लें और समस्या बढ़ाने वाली हरकत से बचें।</p>" +
+        "<p><b>घर पर सावधानी से:</b> " + (h.topic === "Kamar Dard"
+          ? "कुछ समय आराम करें, लेकिन पूरा दिन बिस्तर पर लेटे न रहें — दर्द सहने लायक हल्की चाल/सैर और हल्की exercise जारी रखें। गरम सेक कुछ लोगों को आराम देता है, लेकिन सुन्न-पन वाली जगह पर या हाल की चोट/सूजन पर गरम सेक न करें। बैठते समय कमर सीधी रखें, पैर फ़र्श पर रखें और हर 30 मिनट में उठकर हल्का चलें। भारी वज़न उठाने और दर्द बढ़ाने वाली हरकत से बचें।"
+          : "आराम करें, पर्याप्त पानी पिएँ, नींद पूरी लें और समस्या बढ़ाने वाली हरकत से बचें।") + "</p>" +
         "<p><b>सावधानी:</b> " + TOPIC_HI[h.topic][1] + "</p>" +
         "<p>क्या मैं आपके लिए <b>appointment request</b> तैयार करूँ? नीचे button दबाएँ, या chat में <b>“appointment”</b> लिखें।</p>",
         follows:[F_APPT_HI, F_FEES_HI, F_DOCTOR_HI]};
@@ -1904,7 +1923,34 @@
     }
     if(!exact && has(t, h.keys)) score = 3; /* galat spelling par halka match */
     if(score > 0) score += (TOPIC_PRIORITY[h.topic] || 0);
+    /* Bukhar kamar/gardan/sir dard ke saath laal sanket ho sakta hai —
+       wahan mukhya vishay dard hi rahe, bukhar use daba na de. */
+    if(score > 0 && h.topic === "Sardi, Khansi, Bukhar" &&
+       has(t, ["kamar","back pain","gardan","sir dard"]) && !has(t, ["sardi","khansi"])){
+      score = Math.max(1, score - 4);
+    }
     return score;
+  }
+
+  /* Sawaal me saaf likha vishay kaun sa hai (na ho to null).
+     "kya khayein" jaisa aam follow-up shabdon ko vishay nahi maante,
+     warna "isme kya khayein?" purane vishay se hatt kar Diet ban jayega. */
+  function explicitHealthTopic(t){
+    var tt = String(t).replace(/kya khayein/g, " ").replace(/kya khana/g, " ");
+    var best = null, bestScore = 0, i, sc;
+    for(i = 0; i < HEALTH.length; i++){
+      sc = healthScore(tt, HEALTH[i]);
+      if(sc > bestScore){ best = HEALTH[i]; bestScore = sc; }
+    }
+    return bestScore > 0 ? best : null;
+  }
+  /* Sawaal purane vishay ki ore ishara karta hai kya?
+     ("iska kharcha kitna hai", "ye kab karwana chahiye", "for this") */
+  function refersToPrevious(t){
+    return has(t, ["iska","is ka","uska","us ka","iske","uske","is ke liye","us ke liye",
+      "isko","usko","isme","is me","ye kab","ye therapy","is therapy","ye ilaaj","is ilaaj",
+      "for this","for that","this treatment","that treatment","does it cost","get it done",
+      "इसका","उसका","इसे"]);
   }
 
   var EMERGENCY = ["chest pain","seene me dard","seene mein dard","sine me dard","saans phool","saans lene mein","sans lene mein","breathing problem","breathless","behosh","unconscious","heart attack","stroke","lakwa","khoon beh","bleeding","emergency","ambulance","seizure","mirgi ka daura","suicide","khudkushi","सीने में दर्द","बेहोश"];
@@ -1932,6 +1978,13 @@
     /* Naam yaad rakhna (sirf is chat ke liye) */
     var foundName = extractName(raw);
     if(foundName) visitorName = foundName;
+
+    /* Sawaal me naya vishay saaf likha hai kya? Ho to jawab usi naye
+       vishay ka hoga — purana vishay zabardasti nahi ghusega.
+       Jaise pehle Hijama, phir "Mujhe kamar dard hai, kya karun?" —
+       "kya karun" ke kaaran ye Hijama ka follow-up nahi banega. */
+    var explicitTopic = explicitHealthTopic(t);
+    var isNewTopic = !!(explicitTopic && lastHealth && explicitTopic.topic !== lastHealth.topic);
 
     /* 1. Emergency — sabse pehle */
     if(has(t, EMERGENCY)){
@@ -1963,7 +2016,7 @@
 
     /* 3. Dawa / diagnosis ki maang */
     if(has(t, MEDICINE)){
-      return {topic:"Dawa / Diagnosis", html: namePrefix() + pick(
+      return {topic:"Dawa / Diagnosis", healthObj:explicitTopic || undefined, html: namePrefix() + pick(
         "<p>I understand you want quick relief. But I am LEO, an <b>AI assistant</b> — I <b>do not diagnose and do not prescribe medicines</b>. Taking medicine without examination can be harmful.</p><p>For correct advice, consult Dr. Raj.</p><p>Shall I prepare an <b>appointment request</b>? Tap below, or write <b>“appointment”</b>.</p>",
         "<p>समझ सकता हूँ, आपको जल्दी आराम चाहिए। लेकिन मैं LEO एक <b>AI assistant</b> हूँ — मैं <b>diagnosis नहीं करता और दवा prescribe नहीं करता</b>। बिना जाँच के दवा लेना नुकसानदेह हो सकता है।</p><p>सही सलाह के लिए Dr. Raj से consultation लें।</p><p>क्या मैं <b>appointment request</b> तैयार करूँ? नीचे button दबाएँ, या <b>“appointment”</b> लिखें।</p>",
         "<p>Samajh sakta hoon, aapko jaldi araam chahiye. Lekin main LEO ek <b>AI assistant</b> hoon — main <b>diagnosis nahi karta aur dawa prescribe nahi karta</b>. Bina jaanch ke dawa lena nuksaandeh ho sakta hai.</p>" +
@@ -1971,7 +2024,7 @@
         follows: pick([F_APPT_EN,F_DOCTOR_EN],[F_APPT_HI,F_DOCTOR_HI],[F_APPT,F_DOCTOR,F_SERVICES])};
     }
     if(has(t, CURE)){
-      return {topic:"Guarantee Sawaal", html: namePrefix() + pick(
+      return {topic:"Guarantee Sawaal", healthObj:explicitTopic || undefined, html: namePrefix() + pick(
         "<p>Honestly — no treatment can <b>guarantee a complete cure</b>, and LEO never makes such a claim.</p><p>Dr. Raj will see your condition and advise the right path.</p><p>Shall I prepare an <b>appointment request</b>?</p>",
         "<p>मैं ईमानदारी से कहूँगा — कोई भी इलाज <b>पक्का ठीक होने की guarantee</b> नहीं दे सकता, और LEO ऐसा दावा कभी नहीं करता।</p><p>Dr. Raj आपकी स्थिति देखकर सही रास्ता बताएँगे।</p><p>क्या मैं <b>appointment request</b> तैयार करूँ?</p>",
         "<p>Main imaandaari se kahunga — koi bhi ilaaj <b>pakka theek hone ki guarantee</b> nahi de sakta, aur LEO aisa daava kabhi nahi karta.</p>" +
@@ -1999,8 +2052,9 @@
         follows:[F_APPT,F_SERVICES]};
     }
 
-    /* 5. Follow-up sawaal — pichhle vishay se jodkar ("iska ilaaj kya hai?") */
-    if(lastHealth && has(t, ["iska ilaaj","is ka ilaaj","uska ilaaj","is ke liye ilaaj","iska treatment","ye theek kaise","theek kaise hoga","kya karun","kya karna chahiye","ghar par kya","upay batao","upay kya","kitne din","kitna samay lagega","kab theek hoga","parhez","isme kya khayein","is me kya khayein","aur batao","detail me batao","aur jaankari","kyun hota hai","kyun hoti hai","kaise bachein","bachav kaise","sek karun","garam sek","aram karun","exercise karun","kya khayein","kya na khayein","kab doctor ko dikhayein","kab dikhana chahiye","khatra hai","gambheer hai","theek ho jayega","araam milega"])){
+    /* 5. Follow-up sawaal — pichhle vishay se jodkar ("iska ilaaj kya hai?"),
+       lekin sirf tab jab sawaal kisi naye vishay ka na ho. */
+    if(lastHealth && !isNewTopic && has(t, ["iska ilaaj","is ka ilaaj","uska ilaaj","is ke liye ilaaj","iska treatment","ye theek kaise","theek kaise hoga","kya karun","kya karna chahiye","ghar par kya","upay batao","upay kya","kitne din","kitna samay lagega","kab theek hoga","parhez","isme kya khayein","is me kya khayein","aur batao","detail me batao","aur jaankari","kyun hota hai","kyun hoti hai","kaise bachein","bachav kaise","sek karun","garam sek","aram karun","exercise karun","kya khayein","kya na khayein","kab doctor ko dikhayein","kab dikhana chahiye","khatra hai","gambheer hai","theek ho jayega","araam milega","kab karwana chahiye","kab karwana","kab karvana","kab karwayein","ye kab karwana","when should i get","when to get it"])){
       var lh = lastHealth;
       var samayNote = has(t, ["kitne din","kitna samay lagega","kab theek hoga"])
         ? "<p>Kitna samay lagega, ye sthiti aur jaanch par nirbhar karta hai — main din gin kar pakka daava nahi kar sakta. Dr. Raj jaanch ke baad sahi andaaz batayenge.</p>"
@@ -2016,10 +2070,11 @@
 
     /* 6. Appointment */
     if(has(t, ["appointment","book karna","book karo","slot","milna hai","dikhaana hai","dikhana hai","consultation lena","number lagana","parchi","अपॉइंटमेंट"])){
-      return {appt:true, topic:"Appointment", html: namePrefix() + pick(
+      var apptTopic = explicitTopic || lastHealth;
+      return {appt:true, topic:"Appointment", healthObj:explicitTopic || undefined, html: namePrefix() + pick(
         "<p>Please fill the short form below — name, mobile, <b>choose your problem</b>, date and preferred time. A <b>WhatsApp message</b> will be ready; send it and Dr. Raj will confirm the time.</p>",
         "<p>Appointment request के लिए नीचे छोटा सा form भर दें — नाम, mobile, <b>समस्या चुनें</b>, तारीख़ और पसंदीदा समय। Form भरते ही <b>WhatsApp message तैयार</b> हो जाएगा; उसे भेज दें, Dr. Raj समय confirm कर देंगे।</p>",
-        (lastHealth ? "<p><b>" + esc(lastHealth.topic) + "</b> ke liye appointment — bilkul sahi kadam hai.</p>" : "") +
+        (apptTopic ? "<p><b>" + esc(apptTopic.topic) + "</b> ke liye appointment — bilkul sahi kadam hai.</p>" : "") +
         "<p>Appointment request ke liye neeche chhota sa form bhar dein — naam, mobile, <b>samasya chunein</b>, taareekh aur pasandeeda samay. Form bharte hi <b>WhatsApp message taiyaar</b> ho jayega; use bhej dein, Dr. Raj samay confirm kar denge.</p>")};
     }
 
@@ -2177,7 +2232,7 @@
       if(wantsTiming) asked.push(pick("timing","timing","timing"));
       if(wantsLocation) asked.push(pick("location","पता","location"));
       var askedText = asked.join(", ");
-      return {topic:"Fees/Timing/Location", html: namePrefix() + ctxLine() + pick(
+      return {topic:"Fees/Timing/Location", healthObj:explicitTopic || undefined, html: namePrefix() + ctxLine(t) + pick(
         "<p>About <b>" + askedText + "</b> — this is confirmed according to the treatment and the day, so I will not guess and give wrong information here.</p><p><b>Please ask on WhatsApp</b> — Dr. Raj will give you the correct " + askedText + ".</p>",
         "<p><b>" + askedText + "</b> के बारे में — यह इलाज और दिन के हिसाब से confirm होता है, इसलिए मैं यहाँ अंदाज़ से गलत जानकारी नहीं दूँगा।</p><p><b>सही " + askedText + " confirm करने के लिए WhatsApp करें</b> — Dr. Raj आपको साफ़ जानकारी देंगे।</p>",
         "<p><b>" + askedText + "</b> ke baare mein — ye ilaaj aur din ke hisaab se confirm hota hai, isliye main yahan andaaz se galat jaankari nahi dunga.</p><p><b>Sahi " + askedText + " confirm karne ke liye WhatsApp karein</b> — Dr. Raj aapko saaf jaankari denge.</p>") +
