@@ -377,6 +377,35 @@
   .insta-btn .t1{font-weight:800;font-size:1.08rem;line-height:1.3}
   .insta-btn .t2{font-size:.92rem;opacity:.92}
   .insta-btn .arrow{margin-left:auto;font-size:1.3rem;font-weight:800}
+  .yt-btn{
+    display:flex;align-items:center;gap:16px;text-decoration:none;
+    background:linear-gradient(120deg,#b31217,#e62117 55%,#ff4e45);
+    color:#fff;border-radius:18px;padding:18px 22px;min-height:72px;
+    transition:transform .15s ease;
+  }
+  .yt-btn:active{transform:scale(.985)}
+  .yt-btn .t1{font-weight:800;font-size:1.08rem;line-height:1.3}
+  .yt-btn .t2{font-size:.92rem;opacity:.92}
+  .yt-btn .arrow{margin-left:auto;font-size:1.3rem;font-weight:800}
+
+  /* Sehat Lekh */
+  .sehat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .sehat-card{
+    display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);
+    border-radius:24px;padding:24px 24px 22px;
+    transition:transform .15s ease,border-color .15s ease;
+  }
+  .sehat-card:hover{border-color:var(--teal)}
+  .sehat-card:active{transform:scale(.985)}
+  .sehat-card .sehat-ic{
+    width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+    background:var(--leaf-soft);color:var(--teal-deep);margin-bottom:6px;
+  }
+  .sehat-card h3{font-size:1.22rem;font-weight:700;line-height:1.35}
+  .sehat-card p{color:var(--ink-2);font-size:.98rem;flex:1}
+  .sehat-card .sehat-read{font-weight:800;color:var(--teal-deep);font-size:.96rem}
+  .sehat-more{margin-top:22px;text-align:center}
+  @media (max-width:860px){.sehat-grid{grid-template-columns:1fr}}
   .contact-btn{
     display:flex;align-items:center;gap:16px;text-decoration:none;
     border-radius:18px;padding:16px 22px;min-height:68px;
@@ -449,17 +478,17 @@
   [data-tilt].tilting::after,.treat.tilting::after{opacity:1}
 
   /* Button press: dips in, with a shine sweep */
-  .btn,.contact-btn,.insta-btn,.filter-btn,.nav-links a,.appt-close{
+  .btn,.contact-btn,.insta-btn,.yt-btn,.sehat-card,.filter-btn,.nav-links a,.appt-close{
     position:relative;overflow:hidden;
     transition:transform .13s ease,background .15s ease,border-color .15s ease,color .15s ease;
   }
-  .btn::after,.contact-btn::after,.insta-btn::after,.filter-btn::after{
+  .btn::after,.contact-btn::after,.insta-btn::after,.yt-btn::after,.filter-btn::after{
     content:"";position:absolute;top:0;left:-85%;width:45%;height:100%;pointer-events:none;
     background:linear-gradient(105deg,transparent,rgba(255,255,255,.38),transparent);
     transform:skewX(-20deg);transition:left .55s ease;
   }
-  .btn:hover::after,.contact-btn:hover::after,.insta-btn:hover::after,.filter-btn:hover::after{left:135%}
-  .btn:active,.contact-btn:active,.insta-btn:active,.filter-btn:active,.nav-links a:active{
+  .btn:hover::after,.contact-btn:hover::after,.insta-btn:hover::after,.yt-btn:hover::after,.filter-btn:hover::after{left:135%}
+  .btn:active,.contact-btn:active,.insta-btn:active,.yt-btn:active,.filter-btn:active,.nav-links a:active{
     transform:scale(.962) translateY(1px);
   }
   a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -680,7 +709,7 @@
   @media (max-width:720px){body{background-attachment:scroll}}
 
   /* Sheeshe wali satah — ek hi recipe sab card/panel par */
-  .pill,.reg-badge,.treat,.cert-card,.contact-card,
+  .pill,.reg-badge,.treat,.cert-card,.contact-card,.sehat-card,
   .appt-card,.cert-lightbox,.leo-panel,.btn-ghost,.filter-btn,
   .sound-btn,.mail-btn,.save-btn,.loc-row,.focus-row span{
     background:var(--glass);
@@ -755,6 +784,10 @@
   .insta-btn{
     border:1px solid rgba(255,255,255,.5);
     box-shadow:0 12px 26px rgba(190,60,90,.30),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.14);
+  }
+  .yt-btn{
+    border:1px solid rgba(255,255,255,.5);
+    box-shadow:0 12px 26px rgba(200,30,25,.30),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.14);
   }
   .loc-row{border-style:dashed;border-color:color-mix(in srgb,var(--teal) 38%,transparent)}
 
@@ -904,6 +937,7 @@
       <a href="#expertise">Expertise</a>
       <a href="#experience">Experience</a>
       <a href="#certificates">Certificates</a>
+      <a href="#sehat-lekh">Sehat Lekh</a>
       <a class="nav-cta" href="#contact">Contact</a>
       <button class="sound-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="Turn click sound off" title="Click sound on/off">
         <svg class="ic-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
@@ -940,6 +974,10 @@
           <a class="btn btn-ghost" href="https://www.instagram.com/its_dr_rajbajiya" target="_blank" rel="noopener">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
             Follow on Instagram
+          </a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/@its_dr_rajbajiya" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
+            Watch on YouTube
           </a>
         </div>
       </div>
@@ -1204,6 +1242,49 @@
     </div>
   </section>
 
+  <!-- Sehat Lekh -->
+  <section id="sehat-lekh" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Sehat Lekh</span>
+        <h2>Sehat ki jaankari, aasan Hindi mein</h2>
+        <p>Yoga, diet aur natural healing par mere lekh — bina bade daavon ke, sirf wohi baat jo aapki sehat ke liye sach mein kaam ki ho.</p>
+      </div>
+      <div class="sehat-grid">
+        <a class="sehat-card reveal" data-tilt data-tilt-max="3" href="https://itsdrraj.github.io/DrRaj/articles.html" target="_blank" rel="noopener" aria-label="Sehat Lekh padhein: Kamar dard mein kya karein">
+          <span class="sehat-ic" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </span>
+          <h3>Kamar dard mein kya karein</h3>
+          <p>Kamar dard ke aam kaaran, roz ki aadat mein chhote badlaav, aur kab doctor ko dikhana zaruri hai.</p>
+          <span class="sehat-read">Lekh padhein &rarr;</span>
+        </a>
+        <a class="sehat-card reveal" data-tilt data-tilt-max="3" href="https://itsdrraj.github.io/DrRaj/articles.html" target="_blank" rel="noopener" aria-label="Sehat Lekh padhein: Cupping therapy kya hai">
+          <span class="sehat-ic" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </span>
+          <h3>Cupping therapy kya hai</h3>
+          <p>Cupping kaise kaam karti hai, kin ke liye upyogi ho sakti hai, aur kin ke liye nahi — sahi jaankari.</p>
+          <span class="sehat-read">Lekh padhein &rarr;</span>
+        </a>
+        <a class="sehat-card reveal" data-tilt data-tilt-max="3" href="https://itsdrraj.github.io/DrRaj/articles.html" target="_blank" rel="noopener" aria-label="Sehat Lekh padhein: Subah gunguna paani">
+          <span class="sehat-ic" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </span>
+          <h3>Subah gunguna paani</h3>
+          <p>Subah gunguna paani peene ke fayde, sahi tareeka aur kin baaton ka dhyaan rakhein.</p>
+          <span class="sehat-read">Lekh padhein &rarr;</span>
+        </a>
+      </div>
+      <div class="sehat-more reveal">
+        <a class="btn btn-primary" href="https://itsdrraj.github.io/DrRaj/articles.html" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          Saare Sehat Lekh Padhein
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact -->
   <section id="contact" style="padding-top:0">
     <div class="wrap">
@@ -1213,7 +1294,7 @@
           <h2>Let&rsquo;s talk about your health</h2>
           <p>
             For enquiries and appointments, call or WhatsApp me, or write to me by email.
-            You can also connect with me on Instagram, where I regularly share guidance on
+            You can also connect with me on Instagram and YouTube, where I regularly share guidance on
             spine, joint and pain care, diet and everyday wellness.
           </p>
           <button class="btn btn-gold contact-appt" type="button" data-open-appt>
@@ -1259,6 +1340,14 @@
             <span>
               <span class="t1">@its_dr_rajbajiya</span><br />
               <span class="t2">Follow &amp; message on Instagram</span>
+            </span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="yt-btn" href="https://www.youtube.com/@its_dr_rajbajiya" target="_blank" rel="noopener" aria-label="Watch Dr. Raj Kumar Bajiya on YouTube, its_dr_rajbajiya">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
+            <span>
+              <span class="t1">@its_dr_rajbajiya</span><br />
+              <span class="t2">Watch &amp; subscribe on YouTube</span>
             </span>
             <span class="arrow" aria-hidden="true">&rarr;</span>
           </a>
@@ -1326,7 +1415,7 @@
   <div class="wrap foot-in">
     <div class="foot-name">Dr. Raj Kumar Bajiya</div>
     <div class="foot-meta">B.N.Y.S. (2023) &middot; Consultant Naturopathy Physician &middot; Reg. No. 00389, Board of Indian Medicine, Jaipur &middot; Rajasthan, India</div>
-    <div class="foot-meta"><a href="tel:+918619796593">+91 86197 96593</a> &middot; <a href="mailto:Bajiyaraj7@gmail.com">Bajiyaraj7@gmail.com</a></div>
+    <div class="foot-meta"><a href="tel:+918619796593">+91 86197 96593</a> &middot; <a href="mailto:Bajiyaraj7@gmail.com">Bajiyaraj7@gmail.com</a> &middot; <a href="https://www.instagram.com/its_dr_rajbajiya" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.youtube.com/@its_dr_rajbajiya" target="_blank" rel="noopener">YouTube</a> &middot; <a href="https://itsdrraj.github.io/DrRaj/articles.html" target="_blank" rel="noopener">Sehat Lekh</a></div>
     <p class="foot-note">
       This website shares general information about Dr. Bajiya&rsquo;s practice and areas of
       expertise. It is not a substitute for personal medical advice, diagnosis or treatment —
