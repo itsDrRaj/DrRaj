@@ -1960,5 +1960,159 @@
   }
 })();
 </script>
+<!-- ===== Naya design sudhaar v2 (1 Jan 2027 test — live nahi) =====
+     Design System / 8pt Grid / Type Scale / 60-30-10 / Three.js Hero /
+     GSAP ScrollTrigger / Micro Interactions. Halka rakha gaya hai. -->
+<style>
+  /* 8pt grid + type scale: spacing 8 ke gunank mein, heading santulan */
+  section{padding:clamp(56px,8vw,88px) 0}
+  h2{font-size:clamp(1.75rem,3.6vw,2.375rem);line-height:1.15;letter-spacing:-.01em;margin-bottom:16px}
+  .hero h1{line-height:1.08}
+  .hero .lede{line-height:1.65}
+  /* Micro interactions: halka hover lift + press, focus saaf dikhe */
+  .btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 65%,transparent);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){
+    .btn{transition:none}.btn:hover{transform:none}
+  }
+  /* Three.js leaf ring canvas — hero ke peeche, content ke neeche */
+  .hero{isolation:isolate}
+  #rajLeafRing{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55}
+  #rajLeafRing canvas{display:block;width:100%;height:100%}
+  @media (max-width:720px){#rajLeafRing{opacity:.3}}
+  /* GSAP reveal: JS band ho to content hamesha dikhe (koi chhupana nahi) */
+  .raj-reveal{will-change:transform,opacity}
+</style>
+<script>
+/* GSAP: pehle CDN (live GitHub Pages), na mile to local copy (test) */
+window.__rajGsapReady = new Promise(function(resolve){
+  function load(src){return new Promise(function(res,rej){var el=document.createElement("script");el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el);});}
+  load("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js")
+    .then(function(){return load("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js");})
+    .catch(function(){return load("lib-v2/gsap.min.js").then(function(){return load("lib-v2/ScrollTrigger.min.js");});})
+    .then(resolve).catch(resolve);
+});
+</script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* GSAP ScrollTrigger reveal — halka fade-up, sirf jab GSAP load ho */
+  function initReveal(){
+    if (reduced || !window.gsap || !window.ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
+    document.querySelectorAll("main section, .cover-banner figure").forEach(function(el){
+      el.classList.add("raj-reveal");
+      gsap.fromTo(el,{y:24,opacity:0},{
+        y:0,opacity:1,duration:.7,ease:"power2.out",
+        scrollTrigger:{trigger:el,start:"top 88%",once:true}
+      });
+    });
+  }
+  if (window.__rajGsapReady) window.__rajGsapReady.then(initReveal); else initReveal();
+
+  /* Three.js leaf ring — hero ke peeche, halka */
+  var hero = document.querySelector(".hero");
+  if (!hero) return;
+  var holder = document.createElement("div");
+  holder.id = "rajLeafRing"; holder.setAttribute("aria-hidden","true");
+  hero.insertBefore(holder, hero.firstChild);
+
+  var isMobile = window.matchMedia("(max-width: 720px)").matches;
+  import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js")
+    .catch(function(){ return import("./lib-v2/three.module.js"); })
+    .then(function(THREE){
+    var w = hero.clientWidth, h = hero.clientHeight;
+    var renderer = new THREE.WebGLRenderer({alpha:true, antialias:!isMobile});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, isMobile?1.25:1.75));
+    renderer.setSize(w,h);
+    holder.appendChild(renderer.domElement);
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(45, w/h, .1, 100);
+    camera.position.z = 9;
+    var group = new THREE.Group();
+    /* Sunehra ring (60-30-10 ka 10% accent) */
+    var ring = new THREE.Mesh(
+      new THREE.TorusGeometry(2.15,.045,16,90),
+      new THREE.MeshStandardMaterial({color:0xc08a2d,metalness:.75,roughness:.3,transparent:true,opacity:.9})
+    );
+    group.add(ring);
+    var ring2 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.45,.02,12,90),
+      new THREE.MeshStandardMaterial({color:0x0c7a66,metalness:.3,roughness:.5,transparent:true,opacity:.55})
+    );
+    group.add(ring2);
+    /* Hara patta (leaf) — aakar curve se */
+    var shape = new THREE.Shape();
+    shape.moveTo(0,-1.15);
+    shape.bezierCurveTo(.95,-.55,.95,.75,0,1.35);
+    shape.bezierCurveTo(-.95,.75,-.95,-.55,0,-1.15);
+    var leaf = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(shape,{depth:.07,bevelEnabled:true,bevelSize:.04,bevelThickness:.03,bevelSegments:2,curveSegments:24}),
+      new THREE.MeshStandardMaterial({color:0x2e9e63,metalness:.1,roughness:.45,transparent:true,opacity:.92})
+    );
+    leaf.rotation.z = -.35;
+    group.add(leaf);
+    /* Sunehre kan (particles) — mobile par kam */
+    var count = isMobile ? 60 : 140;
+    var pos = new Float32Array(count*3);
+    for (var i=0;i<count;i++){
+      var a = Math.random()*Math.PI*2, r = 2.7+Math.random()*1.6;
+      pos[i*3]=Math.cos(a)*r; pos[i*3+1]=Math.sin(a)*r*.8; pos[i*3+2]=(Math.random()-.5)*1.4;
+    }
+    var pg = new THREE.BufferGeometry();
+    pg.setAttribute("position", new THREE.BufferAttribute(pos,3));
+    var points = new THREE.Points(pg,new THREE.PointsMaterial({color:0xc08a2d,size:.045,transparent:true,opacity:.75}));
+    group.add(points);
+    scene.add(new THREE.AmbientLight(0xffffff,.85));
+    var dir = new THREE.DirectionalLight(0xffffff,1.6); dir.position.set(4,5,6); scene.add(dir);
+    /* Dayein taraf rakho taaki naam/padhna aasan rahe */
+    group.position.x = isMobile ? 1.75 : 2.55;
+    group.position.y = isMobile ? 1.85 : .15;
+    var scale = isMobile ? .55 : 1;
+    group.scale.setScalar(scale);
+    scene.add(group);
+
+    var tx=0, ty=0, mx=0, my=0, visible=true, raf=null;
+    if (!reduced && !isMobile){
+      hero.addEventListener("pointermove",function(e){
+        var r = hero.getBoundingClientRect();
+        tx = ((e.clientX-r.left)/r.width-.5)*.5;
+        ty = ((e.clientY-r.top)/r.height-.5)*.35;
+      },{passive:true});
+    }
+    function frame(t){
+      raf = requestAnimationFrame(frame);
+      if (!visible) return;
+      mx += (tx-mx)*.045; my += (ty-my)*.045;
+      group.rotation.y = mx + Math.sin(t*.00035)*.16;
+      group.rotation.x = -my + Math.cos(t*.0003)*.07;
+      ring.rotation.z = t*.00012;
+      ring2.rotation.z = -t*.00009;
+      points.rotation.z = t*.00005;
+      renderer.render(scene,camera);
+    }
+    if (reduced){ renderer.render(scene,camera); }
+    else {
+      raf = requestAnimationFrame(frame);
+      new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(hero);
+      document.addEventListener("visibilitychange",function(){ visible = !document.hidden; });
+    }
+    var resizeT;
+    window.addEventListener("resize",function(){
+      clearTimeout(resizeT);
+      resizeT = setTimeout(function(){
+        var w2=hero.clientWidth,h2=hero.clientHeight;
+        camera.aspect=w2/h2; camera.updateProjectionMatrix();
+        renderer.setSize(w2,h2);
+        if (reduced) renderer.render(scene,camera);
+      },180);
+    },{passive:true});
+  }).catch(function(){ /* Three.js na load ho to page waise hi chalega */ });
+})();
+</script>
+
 </body>
 </html>
